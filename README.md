@@ -18,7 +18,11 @@
 | [docs/architecture.md](docs/architecture.md) | 五大系统、十个功能模块及接口 |
 | [docs/camera-requirements.md](docs/camera-requirements.md) | M7.1 摄影需求、变焦和软件替代等价性（讨论记录） |
 | [docs/sensor-tradeoffs.md](docs/sensor-tradeoffs.md) | M7.2 D1–D4 传感器规格、成像物理、具体报价与候选基线 |
+| [docs/lens-tradeoffs.md](docs/lens-tradeoffs.md) | M7.2 D5 焦距、视场角、畸变、裁切/变焦与光学候选型号 |
+| [hardware/sensor-candidates.csv](hardware/sensor-candidates.csv) | 传感器原生模式、像素尺寸与动态范围的可追溯资料 |
 | [hardware/sensor-quotes.csv](hardware/sensor-quotes.csv) | 摄像模组与配套处理板的独立公开报价，含 SKU、来源、币种、日期与限制 |
+| [hardware/optics-candidates.csv](hardware/optics-candidates.csv) | 原配镜头的整模组、独立定焦、可变焦的候选型号及规格/适配限制 |
+| [hardware/optics-quotes.csv](hardware/optics-quotes.csv) | 独立镜头独立报价及询价线索；与完整模组报价区分 |
 | [docs/decisions.md](docs/decisions.md) | 设计讨论、候选方案与决策状态 |
 | [hardware/bom.csv](hardware/bom.csv) | 候选物料及成本、质量、功耗预算 |
 | [hardware/](hardware/) | 选型、机械结构、电路与测量资料 |
@@ -28,6 +32,6 @@
 
 ## 工作约定
 
-每次讨论先记录问题和约束，再比较方案；确认后更新相关文档和 BOM，并提交 Git 变更。待研究、候选、待验证、已确认四种状态应明确区分。所有报价、规格及测量值均需带来源或实验记录；不把论坛参数、设计目标或仿真结果当作实测性能。
+每次讨论先记录问题和约束，再比较方案；按一组相互关联的决策集中整理文档和 Git 提交，或按用户要求同步，不必为每轮短讨论单独提交。只有明确选定配置后才冻结 BOM 指标或成交价，阶段性共识与实际选定区分。待研究、候选、待验证、已确认四种状态应明确区分。所有报价、规格及测量值均需带来源或实验记录；不把论坛参数、设计目标或仿真结果当作实测性能。
 
 项目暂未确定对外开源许可。依赖第三方开源项目时应遵循其各自许可证。
