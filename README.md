@@ -16,6 +16,7 @@
 |---|---|
 | [docs/requirements.md](docs/requirements.md) | 已明确的任务需求与待确认指标 |
 | [docs/architecture.md](docs/architecture.md) | 五大系统、十个功能模块及接口 |
+| [docs/camera-requirements.md](docs/camera-requirements.md) | M7.1 摄影需求、变焦和软件替代等价性（讨论记录） |
 | [docs/decisions.md](docs/decisions.md) | 设计讨论、候选方案与决策状态 |
 | [hardware/bom.csv](hardware/bom.csv) | 候选物料及成本、质量、功耗预算 |
 | [hardware/](hardware/) | 选型、机械结构、电路与测量资料 |
