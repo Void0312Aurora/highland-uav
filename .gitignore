@@ -1,0 +1,40 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*credentials*.json
+
+# Python / tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+
+# Build output
+build/
+dist/
+*.o
+*.elf
+*.bin
+*.hex
+
+# Raw recordings and bulky experiment data (document separately)
+data/raw/
+data/private/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.ulg
+*.tlog
+
+# OS
+.DS_Store
+Thumbs.db
