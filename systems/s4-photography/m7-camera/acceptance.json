@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "profiles": [
     {
       "id": "M7",
@@ -16,6 +16,10 @@
     {
       "id": "ACC-CAM-02",
       "group": "camera",
+      "category": "performance",
+      "related_categories": [
+        "resources"
+      ],
       "kind": "target",
       "due_gate": "mission",
       "title": "最终录像规格",
@@ -38,6 +42,7 @@
     {
       "id": "ACC-CAM-03",
       "group": "camera",
+      "category": "performance",
       "kind": "target",
       "due_gate": "mission",
       "title": "采集像素、裁切与可用画质",
@@ -61,6 +66,12 @@
     {
       "id": "ACC-CAM-04",
       "group": "camera",
+      "category": "performance",
+      "related_categories": [
+        "functionality",
+        "resources",
+        "reliability"
+      ],
       "kind": "target",
       "due_gate": "mission",
       "title": "实时预览、延迟及录像共存",
@@ -85,6 +96,10 @@
     {
       "id": "ACC-CAM-05",
       "group": "camera",
+      "category": "functionality",
+      "related_categories": [
+        "performance"
+      ],
       "kind": "target",
       "due_gate": "mission",
       "title": "静态照片",
@@ -101,6 +116,7 @@
     {
       "id": "ACC-CAM-06",
       "group": "camera",
+      "category": "performance",
       "kind": "target",
       "due_gate": "mission",
       "title": "最终成片视场及稳像画质",
@@ -123,6 +139,12 @@
     {
       "id": "ACC-CAM-07",
       "group": "camera",
+      "category": "extensibility",
+      "related_categories": [
+        "economics",
+        "performance",
+        "compatibility"
+      ],
       "kind": "preference",
       "due_gate": "proposal",
       "title": "手动对焦、固定光圈与条件性 ND",
@@ -140,6 +162,12 @@
     {
       "id": "ACC-CAM-08",
       "group": "camera",
+      "category": "economics",
+      "related_categories": [
+        "compatibility",
+        "resources",
+        "extensibility"
+      ],
       "kind": "preference",
       "due_gate": "proposal",
       "title": "摄像复用、ISP、驱动及替换成本",
@@ -158,6 +186,10 @@
     {
       "id": "ACC-CAM-09",
       "group": "camera",
+      "category": "performance",
+      "related_categories": [
+        "functionality"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "软件替代的等价性",
@@ -179,6 +211,12 @@
     {
       "id": "ACC-CAM-10",
       "group": "camera",
+      "category": "performance",
+      "related_categories": [
+        "resources",
+        "economics",
+        "extensibility"
+      ],
       "kind": "preference",
       "due_gate": "proposal",
       "title": "云台、增稳与变焦方案",
@@ -196,6 +234,12 @@
     {
       "id": "ACC-CAM-12",
       "group": "camera",
+      "category": "reliability",
+      "related_categories": [
+        "environment",
+        "performance",
+        "resources"
+      ],
       "kind": "hard",
       "due_gate": "mission",
       "title": "摄影持续性与高原强光验证",

@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 from tools.check_acceptance import (
-    ROOT, DEFAULT_BASELINE, Invalid, assess, effective_rules, load_baseline, read_json,
+    ROOT, DEFAULT_BASELINE, CATEGORY_IDS, Invalid, assess, category_rows, effective_rules, load_baseline, read_json,
     template, validate_baseline,
 )
 
@@ -18,6 +18,12 @@ class AcceptanceTests(unittest.TestCase):
 
     def item(self, review, rid):
         return next(x for x in review["items"] if x["id"] == rid)
+
+    def profile(self, baseline, pid):
+        return next(p for p in baseline["profiles"] if p["id"] == pid)
+
+    def rule(self, baseline, rid):
+        return next(r for r in baseline["requirements"] if r["id"] == rid)
 
     def test_baseline_and_hierarchy(self):
         profiles, _ = validate_baseline(self.baseline)
@@ -94,6 +100,138 @@ class AcceptanceTests(unittest.TestCase):
         self.assertIn("ACC-DEV-BOARD-03", ids)
         self.assertNotIn("ACC-DEV-CAM-03", ids)
 
+    def test_category_catalog_and_explicit_p01_review(self):
+        self.assertEqual([c["id"] for c in self.baseline["categories"]], list(CATEGORY_IDS))
+        rows = category_rows(self.baseline, "P01")
+        self.assertEqual(len(rows), 8 * len(CATEGORY_IDS))
+        self.assertTrue(all(row["explicit"] for row in rows))
+        for row in rows:
+            if row["state"] == "defined":
+                self.assertTrue(row["rule_ids"])
+            else:
+                self.assertFalse(row["rule_ids"])
+        # These are definition states, not bench or procurement passes.
+        states = {(r["profile_id"], r["category"]): r["state"] for r in rows}
+        self.assertEqual(states[("P01-SD", "environment")], "defined")
+        self.assertEqual(states[("P01-BOARD", "environment")], "not_started")
+        self.assertEqual(states[("P01-READER", "resources")], "not_applicable")
+
+    def test_missing_or_unknown_category_tag_rejected(self):
+        rule = self.rule(self.baseline, "ACC-DEV-BOARD-01")
+        rule.pop("category")
+        with self.assertRaisesRegex(Invalid, "primary category"):
+            validate_baseline(self.baseline)
+        rule["category"] = "unknown-dimension"
+        with self.assertRaisesRegex(Invalid, "primary category"):
+            validate_baseline(self.baseline)
+
+    def test_duplicate_cross_category_tag_rejected(self):
+        rule = self.rule(self.baseline, "ACC-DEV-BOARD-01")
+        rule["related_categories"].append(rule["category"])
+        with self.assertRaisesRegex(Invalid, "duplicate category"):
+            validate_baseline(self.baseline)
+
+    def test_active_profile_must_review_every_category(self):
+        self.profile(self.baseline, "P01-BOARD")["category_coverage"].pop("environment")
+        with self.assertRaisesRegex(Invalid, "incomplete category coverage"):
+            validate_baseline(self.baseline)
+
+    def test_defined_category_requires_scope_specific_matching_rule(self):
+        # P01 itself now has an environment requirement. It does not
+        # automatically define this component's own environment dimension.
+        self.profile(self.baseline, "P01-BOARD")["category_coverage"]["environment"] = {
+            "state": "defined", "rationale": "synthetic without matching rule",
+        }
+        with self.assertRaisesRegex(Invalid, "defined category needs"):
+            validate_baseline(self.baseline)
+
+    def test_not_applicable_cannot_hide_cascaded_compliance(self):
+        self.profile(self.baseline, "P01-BOARD")["category_coverage"]["compliance"] = {
+            "state": "not_applicable", "rationale": "synthetic",
+            "revisit_when": "synthetic", "sources": ["docs/compliance.md"],
+        }
+        with self.assertRaisesRegex(Invalid, "cannot hide existing requirements"):
+            validate_baseline(self.baseline)
+
+    def test_not_started_cannot_hide_local_safety(self):
+        self.profile(self.baseline, "P01-CAMERA")["category_coverage"]["safety"] = {
+            "state": "not_started", "rationale": "synthetic",
+            "due_gate": "outdoor", "next_action": "synthetic",
+        }
+        with self.assertRaisesRegex(Invalid, "cannot hide existing requirements"):
+            validate_baseline(self.baseline)
+
+    def test_not_started_requires_stage_and_next_action(self):
+        row = self.profile(self.baseline, "P01-BOARD")["category_coverage"]["environment"]
+        row["due_gate"] = "undefined"
+        with self.assertRaisesRegex(Invalid, "not_started requires"):
+            validate_baseline(self.baseline)
+        row["due_gate"] = "outdoor"
+        row["next_action"] = ""
+        with self.assertRaisesRegex(Invalid, "not_started requires"):
+            validate_baseline(self.baseline)
+
+    def test_not_applicable_requires_reason_source_and_revisit(self):
+        row = self.profile(self.baseline, "P01-READER")["category_coverage"]["environment"]
+        row["revisit_when"] = ""
+        with self.assertRaisesRegex(Invalid, "revisit_when"):
+            validate_baseline(self.baseline)
+        row["revisit_when"] = "synthetic"
+        row["sources"] = []
+        with self.assertRaisesRegex(Invalid, "missing sources"):
+            validate_baseline(self.baseline)
+
+    def test_category_metadata_cannot_override_derived_scope(self):
+        row = self.profile(self.baseline, "P01-BOARD")["category_coverage"]["environment"]
+        row["explicit"] = False
+        with self.assertRaisesRegex(Invalid, "unexpected or missing category fields"):
+            validate_baseline(self.baseline)
+
+    def test_planned_profile_categories_are_unreviewed_not_nonapplicable(self):
+        rows = category_rows(self.baseline, "M8")
+        self.assertEqual(len(rows), len(CATEGORY_IDS))
+        self.assertTrue(all(row["state"] == "not_started" and not row["explicit"] for row in rows))
+        # Common inherited obligations continue to be collected by effective_rules.
+        _, _, rules = effective_rules(self.baseline, "M8")
+        self.assertIn("ACC-PRJ-05", {rule["id"] for rule in rules})
+
+    def test_partial_profile_keeps_existing_tagged_rules_without_inferring_coverage(self):
+        rows = category_rows(self.baseline, "M7")
+        row = next(r for r in rows if r["profile_id"] == "M7" and r["category"] == "performance")
+        self.assertEqual(row["state"], "not_started")
+        self.assertFalse(row["explicit"])
+        self.assertIn("ACC-CAM-02", row["rule_ids"])
+
+    def test_category_gap_due_now_blocks_even_when_current_requirements_do_not(self):
+        before = assess(self.baseline, self.proposal)
+        self.assertFalse(before["category_blocked"])
+        self.assertTrue(any(gap["profile_id"] == "P01-BOARD" and gap["category"] == "environment"
+                            for gap in before["category_deferred"]))
+        self.profile(self.baseline, "P01-BOARD")["category_coverage"]["environment"]["due_gate"] = "proposal"
+        after = assess(self.baseline, self.proposal)
+        self.assertEqual(after["result"], "BLOCKED")
+        self.assertEqual(after["blocked"], [])  # only category definition gap
+        self.assertTrue(any(gap["profile_id"] == "P01-BOARD" and gap["category"] == "environment"
+                            for gap in after["category_blocked"]))
+
+    def test_nonapplicable_support_dimensions_do_not_block(self):
+        result = assess(self.baseline, self.proposal)
+        self.assertGreater(result["category_counts"]["not_applicable"], 0)
+        self.assertFalse(any(gap["profile_id"] == "P01-READER"
+                             for gap in result["category_blocked"] + result["category_deferred"]))
+
+    def test_purchase_environment_screen_due_but_flight_resources_not_due(self):
+        review = read_json(ROOT / "data/acceptance/p01-purchase.json")
+        result = assess(self.baseline, review)
+        self.assertEqual(result["result"], "BLOCKED")
+        self.assertIn("ACC-P01-05", result["blocked"])
+        self.assertNotIn("ACC-DEV-BOARD-04", result["blocked"])
+        self.assertIn("ACC-DEV-BOARD-04", result["deferred"])
+        self.assertIn("ACC-DEV-BOARD-05", result["deferred"])
+        self.assertIn("ACC-DEV-SD-04", result["deferred"])
+        self.assertFalse(result["category_blocked"])
+        self.assertIn("ACC-CAM-04", result["deferred"])
+
     def test_current_proposal_conditional_not_bench_pass(self):
         result = assess(self.baseline, self.proposal)
         self.assertEqual(result["result"], "CONDITIONAL")
@@ -130,6 +268,14 @@ class AcceptanceTests(unittest.TestCase):
         item.update(status="pass", evidence=[{"type": "vendor", "ref": "synthetic"}])
         with self.assertRaisesRegex(Invalid, "pass requires"):
             assess(self.baseline, self.proposal)
+
+    def test_new_component_safety_and_resource_rules_require_actual_evidence(self):
+        for rid in ("ACC-DEV-BOARD-04", "ACC-DEV-CAM-04", "ACC-P01-06", "ACC-DEV-SD-04"):
+            with self.subTest(rid=rid):
+                review = copy.deepcopy(self.proposal)
+                self.item(review, rid).update(status="pass", evidence=[{"type": "vendor", "ref": "synthetic"}])
+                with self.assertRaisesRegex(Invalid, "pass requires"):
+                    assess(self.baseline, review)
 
     def test_pass_with_no_evidence_is_invalid(self):
         self.item(self.proposal, "ACC-PRJ-02")["evidence"] = []
@@ -169,6 +315,8 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(result["result"], "BLOCKED")
         self.assertIn("ACC-ENV-01", result["blocked"])
         self.assertIn("S1", result["incomplete_profiles"])
+        self.assertTrue(any(gap["profile_id"] == "P01-CAMERA" and gap["category"] == "environment"
+                            for gap in result["category_blocked"]))
 
     def test_component_cannot_be_a_flight_permission_review(self):
         self.proposal.update(gate="outdoor", operation_ref="synthetic")

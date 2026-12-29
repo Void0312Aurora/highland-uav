@@ -1,6 +1,6 @@
 {
   "baseline_id": "HUA-ACCEPTANCE",
-  "baseline_revision": "0.1",
+  "baseline_revision": "0.2",
   "configuration_id": "P01-CANDIDATE-2026-12-29-v01",
   "profile_id": "P01",
   "gate": "proposal",
@@ -9,14 +9,16 @@
     "prototypes/p01-camera/purchase-list.csv",
     "prototypes/p01-camera/selection.md",
     "docs/decisions.md",
-    "prototypes/p01-camera/work-plan.md"
+    "prototypes/p01-camera/work-plan.md",
+    "prototypes/p01-camera/acceptance.json",
+    "data/acceptance/p01-category-review.md"
   ],
-  "limitations": "仅用户暂定的非飞行 P01 有线台架候选方案：Mini A + SC3336 B（A M 仅推荐）。未确认订单/到货、实际接口、卡槽/转接、数据线、实物性能；整机 BOM、机载接口、最终任务指标均未冻结。不授权购买、无线发射、安装飞行或宣称合规。",
+  "limitations": "仅用户暂定的非飞行 P01 有线台架候选方案：Mini A + SC3336 B（A M 仅推荐）。未确认订单/到货、实际接口、卡槽/转接、数据线、实物性能；整机 BOM、机载接口、最终任务指标均未冻结。不授权购买、无线发射、安装飞行或宣称合规。 V0.2 新增横向类别、补漏及阶段复核；沿用此前公开资料与报价（非本次新询价），实物/实际采购证据未增加。类别已建立不表示已通过；尚未开展的潜在机载环境要求必须按阶段补足。",
   "items": [
     {
       "id": "ACC-PRJ-01",
       "status": "pass",
-      "rationale": "仅方案阶段：P01 功能边界、依赖及拟购配置已记录；不代表整机。",
+      "rationale": "仅方案阶段：P01 功能边界、依赖及拟购配置已记录；不代表整机。 本轮仅增补类别与缺失要求；非飞行候选版本、预算口径、机载接口和任务阈值不变。",
       "evidence": [
         {
           "type": "document",
@@ -29,6 +31,10 @@
         {
           "type": "decision",
           "ref": "docs/decisions.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
       "next_action": ""
@@ -84,7 +90,7 @@
     {
       "id": "ACC-PRJ-05",
       "status": "pass",
-      "rationale": "仅方案资料：现有采购和实验记录明确参考来源/日期及未执行状态，采用文档链接、未把厂商 SDK 作为本项目自有代码；公开仓库约束已经记录。",
+      "rationale": "仅方案资料：现有采购和实验记录明确参考来源/日期及未执行状态，采用文档链接、未把厂商 SDK 作为本项目自有代码；公开仓库约束已经记录。 新类别矩阵是要求定义/适用性记录，不是实物、法规或采购通过证据。",
       "evidence": [
         {
           "type": "document",
@@ -101,14 +107,18 @@
         {
           "type": "document",
           "ref": "data/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
       "next_action": ""
     },
     {
-      "id": "ACC-CAM-01",
-      "status": "pending",
-      "rationale": "E01–E04 尚无实际执行、出图或录像结果。",
+      "id": "ACC-REG-09",
+      "status": "not_applicable",
+      "rationale": "本配置仅本地 USB/PC 有线台架，不包含飞行无线发射/图传设备；P03 无线等实际配置届时重审。本结论不豁免整机、无线设备或飞行法规。",
       "evidence": [
         {
           "type": "document",
@@ -116,10 +126,10 @@
         },
         {
           "type": "document",
-          "ref": "data/prototypes/p01-camera/README.md"
+          "ref": "docs/compliance.md"
         }
       ],
-      "next_action": "设备及条件确认后执行 E01–E04，保存台架及重复记录。"
+      "next_action": ""
     },
     {
       "id": "ACC-CAM-02",
@@ -152,6 +162,26 @@
         }
       ],
       "next_action": "实际读取采集模式与有效画幅，测裁切/画质并明确允许损失。"
+    },
+    {
+      "id": "ACC-CAM-04",
+      "status": "pending",
+      "rationale": "M7 已有预览参考；P01-E05 涉及有线预览和录像尝试，故补显式继承；实际预览/并发/端到端延迟尚无证据，具体阈值未确认。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/requirements.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        }
+      ],
+      "next_action": "E05 和 P03 用实际模式、样片/日志验证真实预览、录像共存和端到端延迟等资源；用户确认可接受指标。不是初次出图或采购硬门槛。"
     },
     {
       "id": "ACC-CAM-05",
@@ -250,9 +280,9 @@
       "next_action": "E05 测候选持续写入、光照及资源，后续集成后在真实安全任务边界验证。"
     },
     {
-      "id": "ACC-REG-09",
-      "status": "not_applicable",
-      "rationale": "本配置仅本地 USB/PC 有线台架，不包含飞行无线发射/图传设备；P03 无线等实际配置届时重审。本结论不豁免整机、无线设备或飞行法规。",
+      "id": "ACC-CAM-01",
+      "status": "pending",
+      "rationale": "E01–E04 尚无实际执行、出图或录像结果。",
       "evidence": [
         {
           "type": "document",
@@ -260,10 +290,10 @@
         },
         {
           "type": "document",
-          "ref": "docs/compliance.md"
+          "ref": "data/prototypes/p01-camera/README.md"
         }
       ],
-      "next_action": ""
+      "next_action": "设备及条件确认后执行 E01–E04，保存台架及重复记录。"
     },
     {
       "id": "ACC-P01-01",
@@ -284,7 +314,7 @@
     {
       "id": "ACC-P01-02",
       "status": "pending",
-      "rationale": "参考价格与拟购已记录，但 A M 选项、到手价格、包装、可复用卡/槽/线材/实际 PC 条件未确认。",
+      "rationale": "参考价格与拟购已记录，但 A M 选项、到手价格、包装、可复用卡/槽/线材/实际 PC 条件未确认。 实际选定件的室内使用边界和低温复用风险另见 ACC-P01-05，仍待确认。",
       "evidence": [
         {
           "type": "quote",
@@ -293,14 +323,18 @@
         {
           "type": "document",
           "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "付款前确认用户选择、商家付款选项及到手价、随附 FFC、已有卡/读卡和线材。"
+      "next_action": "付款前确认用户选择、商家付款选项及到手价、随附 FFC、已有卡/读卡和线材。 同时核对本轮环境/风险初筛；不将后续环境实测作为室内采购必要条件。"
     },
     {
       "id": "ACC-P01-03",
       "status": "pending",
-      "rationale": "原配安装/安全/烧录方案已写，真实台架检查与实验尚未执行。",
+      "rationale": "原配安装/安全/烧录方案已写，真实台架检查与实验尚未执行。 已补安全上电/停止及实际室内环境记录；尚未到货。",
       "evidence": [
         {
           "type": "document",
@@ -309,14 +343,18 @@
         {
           "type": "document",
           "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "到货后按安全步骤准备台架及空卡，记录 E01–E04。"
+      "next_action": "到货后按安全步骤准备台架及空卡，记录 E01–E04。 按实际厂商要求安全操作、记录实际环境和异常处理；未测不得填为通过。"
     },
     {
       "id": "ACC-P01-04",
       "status": "reviewed",
-      "rationale": "已有 E05 复用/淘汰计划和真实问题触发采购路径，40 min 等不是当前通过线。",
+      "rationale": "已有 E05 复用/淘汰计划和真实问题触发采购路径，40 min 等不是当前通过线。 新增的资源/恢复/线缆及机载环境缺项都有阶段与待补路径；E05 分项与装机前验证分开，未要求首轮购入额外工具。",
       "evidence": [
         {
           "type": "document",
@@ -325,9 +363,61 @@
         {
           "type": "document",
           "ref": "prototypes/p01-camera/selection.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
       "next_action": ""
+    },
+    {
+      "id": "ACC-P01-05",
+      "status": "pending",
+      "rationale": "上轮资料已经指出宏碁 MSC100 工作温度 0～70°C（存储 −25～85°C 不等价）；本轮未获实际卡/板/相机/FFC 选项、实际计划室内温度及工作环境边界的确认。其他器件可得到的型号级环境参数仍需核对，缺失不能宣称低温/高原通过。",
+      "evidence": [
+        {
+          "type": "vendor",
+          "ref": "https://www.acerstorage.com/products/memory-card/msc100-microsd-card/"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        }
+      ],
+      "next_action": "付款前随实选组合核对可获取的厂家工作/存储环境资料与实际计划室内温度、通风/安全条件。已知不适合本轮条件应处理；任务参考差距和未知记明复用/后验或替换取舍，用户确认；不要求现在完成低温实测。"
+    },
+    {
+      "id": "ACC-P01-06",
+      "status": "pending",
+      "rationale": "原有工作计划 E05 包含机械、电气和资源测量，但没有组合真实资源清单或实测。拟继续使用的件、实际安装、功耗/热/算力等和整机资源配额仍未知。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "docs/modular-design.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        }
+      ],
+      "next_action": "E05/载荷或供电集成前记录实际组件和组合测量方法、负载、质量/空间/平均与峰值功耗、计算存储和热等数据；组合资源计一次。未知留待确认，最迟装机/试飞前闭合实际预算，未测阶段不强买工具。"
     },
     {
       "id": "ACC-DEV-BOARD-01",
@@ -368,14 +458,58 @@
     {
       "id": "ACC-DEV-BOARD-03",
       "status": "pending",
-      "rationale": "无实际板卡、启动/ISP/编码与落盘日志。",
+      "rationale": "无实际板卡、启动/ISP/编码与落盘日志。 新版另列真实安全上电和后续机载资源（待实测）的硬项。",
       "evidence": [
         {
           "type": "document",
           "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "到货后 E01、E02、E03 并记录 E04 复现。"
+      "next_action": "到货后 E01、E02、E03 并记录 E04 复现。 E01–E04 记录稳定性、资源查询及实际输出。"
+    },
+    {
+      "id": "ACC-DEV-BOARD-04",
+      "status": "pending",
+      "rationale": "P01 通用台架安全已有计划，尚无实际板卡检查、供电/连接或安全上电停止证据。以前独立组件审查未单列该安全硬项。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        }
+      ],
+      "next_action": "到货后 E01/E02 实物检查、按厂商配套/电气要求安全连接、绝缘支撑，实际验证上电、正常停止和记录异常；异常先停止排查。"
+    },
+    {
+      "id": "ACC-DEV-BOARD-05",
+      "status": "pending",
+      "rationale": "板级有宣传规格和 E01–E04 查询、E05 资源测量计划，但实际尺寸、质量、CPU/内存/CMA、功耗及温度资源证据均未取得。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        }
+      ],
+      "next_action": "在 E05/后续资源集成时核实际板型、机械空间与典型负载资源、适用供电测量，注明组合范围；借用适当工具，不能以宣传规格推断余量。最迟试飞前核实际配额。"
     },
     {
       "id": "ACC-DEV-CAM-01",
@@ -416,14 +550,58 @@
     {
       "id": "ACC-DEV-CAM-03",
       "status": "pending",
-      "rationale": "尚无实际识别、采集日志及画面。",
+      "rationale": "尚无实际识别、采集日志及画面。 独立安全装配和后续载荷资源另有新增条目，均未验。",
       "evidence": [
         {
           "type": "document",
           "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "完成 E02 60 s 与 E04 重复，保存真实模式等。"
+      "next_action": "完成 E02 60 s 与 E04 重复，保存真实模式等。 E02/E04 保持原配、按真实条件记录异常。"
+    },
+    {
+      "id": "ACC-DEV-CAM-04",
+      "status": "pending",
+      "rationale": "现有资料有原配镜头及排线配套说明；实际模组尚未到货，无安全安装、稳固支撑或上电证据。以前独立组件审查未单列该安全硬项。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        }
+      ],
+      "next_action": "E02 断电检查模组/镜头/配套 FFC，按官方方向和安全条件连接并保存实物/出图与异常记录。保持原配，不强拆。"
+    },
+    {
+      "id": "ACC-DEV-CAM-05",
+      "status": "pending",
+      "rationale": "厂商资料中的几何规格、原配光学和 E05 测量计划不等于实际载荷质量、安装孔位/包络、调焦空间或组合电气热资源实测。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        }
+      ],
+      "next_action": "E05/P04 使用实际原配件测量质量、尺寸、固定/光学空间及适用的组合功耗热记录，核对载荷资源配额；无适用工具可先借用，不能报告虚构数值。"
     },
     {
       "id": "ACC-DEV-SD-01",
@@ -444,26 +622,58 @@
     {
       "id": "ACC-DEV-SD-02",
       "status": "pending",
-      "rationale": "实际空卡库存、选择及读卡方式/到手价待核。",
+      "rationale": "实际空卡库存、选择及读卡方式/到手价待核。 所选卡尚未确定，其工作温度（非储存温度）不能推测。",
       "evidence": [
         {
           "type": "quote",
           "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.acerstorage.com/products/memory-card/msc100-microsd-card/"
         }
       ],
-      "next_action": "盘点实际空 microSD 和兼容接口；缺则确认合适商品后下单。"
+      "next_action": "盘点实际空 microSD 和兼容接口；缺则确认合适商品后下单。 核本轮实际型号的工作环境资料（缺失记未知），与计划安全室内条件比较并确认用户低温复用取舍。"
     },
     {
       "id": "ACC-DEV-SD-03",
       "status": "pending",
-      "rationale": "无专用 microSD 的真实容量、启动或录像文件。",
+      "rationale": "无专用 microSD 的真实容量、启动或录像文件。 需明确实际专用目标卡与录像正常结束后的安全移除/再读回。",
       "evidence": [
         {
           "type": "document",
           "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "检查空卡和实际容量，E01 烧录启动、E03/04 板端录制和读回。"
+      "next_action": "检查空卡和实际容量，E01 烧录启动、E03/04 板端录制和读回。 记录真实容量、空间、文件和安全读回，避免覆盖其他数据。"
+    },
+    {
+      "id": "ACC-DEV-SD-04",
+      "status": "pending",
+      "rationale": "持续写入/异常恢复原本只在 E05 计划中；实际卡、记录时长/码率/剩余空间、工作温度、正常结束/重启/可恢复性和备份恢复数据均未获得。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        }
+      ],
+      "next_action": "E05 使用安全专用介质在实际确定负载和许可工作条件下核持续写入、完整回放、正常结束/重启、备份及可安全验证的恢复路径，记录实际环境和适用限制；不强制 40 min 参考或预购备用卡，不对用户数据做破坏性试验。装机前验证实际拟用环境。"
     },
     {
       "id": "ACC-DEV-FFC-01",
@@ -484,7 +694,7 @@
     {
       "id": "ACC-DEV-FFC-02",
       "status": "pending",
-      "rationale": "未到货、实际安装或识别出图未做。",
+      "rationale": "未到货、实际安装或识别出图未做。 实际正常布置连通、重复识别/出图和错误记录是基础，未验证排线电气带宽或机载振动。",
       "evidence": [
         {
           "type": "document",
@@ -493,9 +703,33 @@
         {
           "type": "document",
           "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "按原厂说明断电核查和插接，保存出图日志。"
+      "next_action": "按原厂说明断电核查和插接，保存出图日志。 E04 重复流程，记录连接状态与错误；不可通电插拔。"
+    },
+    {
+      "id": "ACC-DEV-FFC-03",
+      "status": "pending",
+      "rationale": "原厂匹配 FFC 仅资料可查，实际长度、布置、固定/应力与组合载荷质量未测，也无连接/识别实测。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
+        }
+      ],
+      "next_action": "E05/P04 按实际配套 FFC 安装方案核线缆空间、端口/支撑和质量，在安全的受控正常布置下复核稳定出图；未知长线规格/特殊机载环境不得直接使用。"
     },
     {
       "id": "ACC-KIT-READER-01",
@@ -516,7 +750,7 @@
     {
       "id": "ACC-KIT-READER-02",
       "status": "pending",
-      "rationale": "尚未用实际读卡方式烧录/读回实验卡。",
+      "rationale": "尚未用实际读卡方式烧录/读回实验卡。 新增实际可取得的操作大小、耗时及读写异常记录，不设购前速度门槛。",
       "evidence": [
         {
           "type": "document",
@@ -525,14 +759,18 @@
         {
           "type": "document",
           "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "核实目标盘并对专用空卡烧录，记录结果。"
+      "next_action": "核实目标盘并对专用空卡烧录，记录结果。 在专用卡安全烧录/读回时保存实际记录。"
     },
     {
       "id": "ACC-KIT-USB-01",
       "status": "pending",
-      "rationale": "已有兼容线材、数据能力、PC 口及板卡实际供电条件未知，15 元数据线仅缺则购参考。",
+      "rationale": "已有兼容线材、数据能力、PC 口及板卡实际供电条件未知，15 元数据线仅缺则购参考。 需核厂商要求与实际端口供电/数据能力，未知不假定为兼容。",
       "evidence": [
         {
           "type": "quote",
@@ -541,14 +779,18 @@
         {
           "type": "document",
           "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "盘点已有支持数据的匹配线材与 USB 供电/接口。"
+      "next_action": "盘点已有支持数据的匹配线材与 USB 供电/接口。 已有匹配方案优先，实际负载稳定性留 E01。"
     },
     {
       "id": "ACC-KIT-USB-02",
       "status": "pending",
-      "rationale": "没有真实 USB 启动与再次连接日志。",
+      "rationale": "没有真实 USB 启动与再次连接日志。 电压余量、电流或定量传输速率无实测，不能由形状/连通过度推断。",
       "evidence": [
         {
           "type": "document",
@@ -557,26 +799,34 @@
         {
           "type": "document",
           "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "按 E01 真实连接和重启验证记录。"
+      "next_action": "按 E01 真实连接和重启验证记录。 实际稳定启动/数据和重连，记录异常；无适当工具的未测量项保留。"
     },
     {
       "id": "ACC-KIT-PC-01",
       "status": "pending",
-      "rationale": "已有 PC，但实际操作系统、工具、存储空间、供电及台架条件尚未盘点。",
+      "rationale": "已有 PC，但实际操作系统、工具、存储空间、供电及台架条件尚未盘点。 实际剩余空间及软件下载/镜像解压/试验数据空间均未盘点。",
       "evidence": [
         {
           "type": "document",
           "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "开工/购买前确认操作系统、接口/工具、适用台架及安全条件，复用优先。"
+      "next_action": "开工/购买前确认操作系统、接口/工具、适用台架及安全条件，复用优先。 对照实际需要记录剩余盘空间，不提前设任意固定容量。"
     },
     {
       "id": "ACC-KIT-PC-02",
       "status": "pending",
-      "rationale": "无实际本地预览、板端文件回放或 PC 工具版本日志。",
+      "rationale": "无实际本地预览、板端文件回放或 PC 工具版本日志。 实际重复预览、回放、异常与工具版本尚无证据。",
       "evidence": [
         {
           "type": "document",
@@ -585,9 +835,13 @@
         {
           "type": "document",
           "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-category-review.md"
         }
       ],
-      "next_action": "记录实际 PC 版本，并执行 E01–E04 的调试/预览/回放。"
+      "next_action": "记录实际 PC 版本，并执行 E01–E04 的调试/预览/回放。 E04 按记录的重连/重启流程重复。"
     }
   ]
 }

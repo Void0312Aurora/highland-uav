@@ -35,6 +35,9 @@ class RepositoryLayoutTests(unittest.TestCase):
             if (ref := profile.get("configuration_ref"))
         ]
         refs += [ref for rule in baseline["requirements"] for ref in rule["sources"]]
+        refs += [ref for profile in baseline["profiles"]
+                 for entry in profile.get("category_coverage", {}).values()
+                 for ref in entry.get("sources", [])]
         for review in reviews:
             refs += review["configuration_refs"]
             refs += [e["ref"] for item in review["items"] for e in item["evidence"]]

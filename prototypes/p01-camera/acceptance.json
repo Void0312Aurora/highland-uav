@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "profiles": [
     {
       "id": "P01",
@@ -11,6 +11,7 @@
       "inherits": [
         "ACC-CAM-02",
         "ACC-CAM-03",
+        "ACC-CAM-04",
         "ACC-CAM-05",
         "ACC-CAM-06",
         "ACC-CAM-07",
@@ -19,7 +20,53 @@
         "ACC-CAM-12",
         "ACC-REG-09"
       ],
-      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "本级独立启动、真实画面、板端保存/回放与重复链路均有入门条件。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "入门出图/录制与 M7 成片、预览、视场和画质参考分阶段；E05 性能仍待实际对照。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "原配板/相机/排线和 PC、卡的有线组合依赖与变更边界；机载接口未冻结。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "实际 SKU、报价、配套/复用及整套采购关；不把参考价当成交。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "原有 E05 计划与新增实际组合资源汇总，子件数据计一次；装机前核资源配额，未测不得作余量。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "两次完整流程及后续持续性、回归和恢复；当前没有实物证据。"
+        },
+        "environment": {
+          "state": "defined",
+          "rationale": "本轮新增选定件环境边界初筛；继承任务级强光/温振/持续性验证，低温/高原实测仍待启动其后续工作。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "仅稳定绝缘有线台架、安全供电、数据和异常停止；板端安全需实物独立检查。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "通用许可/隐私/公开记录约束和无线适用性；本轮无无线发射和飞行，不能表示整机法规通过。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "配置/版本、实际日志与 E05 复用/回归；备份恢复由存储实测验证，不能认为已可维修。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "使用原配作为基准并由 E05 触发替换/扩展；不预购 ND、云台或未知接口硬件。"
+        }
+      }
     },
     {
       "id": "P01-BOARD",
@@ -33,7 +80,55 @@
         "ACC-CAM-02",
         "ACC-CAM-03"
       ],
-      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "官方候选路径及 E01–E03 板端启动、调试、采集/ISP/编码与保存。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "实际运行模式及 M7 录像/有效像素参考；不以 64 MB 或芯片宣传认定性能。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "确认实际 A/A M、CSI/镜像、原厂配套与 USB 条件；换版重审。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "A/A M 互斥、实际 SKU/价格和未来复用，Mini B 不预购。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "已有 RAM/模式/资源查询，补充 E05 实测板载资源、机械、功耗与温度；不提前冻结配额。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "实际启动、重连与 E04 复现；负载/异常后验，不声称连续飞行稳定。"
+        },
+        "environment": {
+          "state": "not_started",
+          "rationale": "整套 P01 先核本轮室内条件；尚未建立板卡级机载工作温度/温差、低压及温振环境实测条件。未知不能等同适合高原，独立安全上电硬项仍适用。",
+          "due_gate": "outdoor",
+          "next_action": "E05/确定载荷复用后按实际板型、热/供电及环境风险建立可验证的温度/温差、气压和振动等适用要求，取得安全受控验证条件；最迟试飞前完成定义并按新条目验证。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "新增组件级到货检查、绝缘、正常供电与异常停止；独立板卡审查也必须覆盖。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "继承许可与公开证据合规；本件不是已登记航空器，实际无线/涉飞用途变化重审。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "实际镜像/SDK、接线、日志和可回归接口；替换需验证，不能宣称部件可原位维修。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "A M 排针是选项，后续接口/固件或替换受兼容、资源与回归约束。"
+        }
+      }
     },
     {
       "id": "P01-CAMERA",
@@ -48,7 +143,55 @@
         "ACC-CAM-07",
         "ACC-CAM-08"
       ],
-      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "配套模组实际识别、真实出图 >=60 s，并从冷启动重复。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "原配光学与真实画幅、帧率/视场/画质参考，初次出图不证明任务画质。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "核 B/25553、原配镜头、Mini A 与匹配 FFC，改变光学/版本需重审。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "实际完整型号、配套及价格，按真实问题比较 ND/其他模组而非预购。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "新增模组实际质量、外廓、固定/光学空间及组合电气资源记录；未测不批准装机。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "E02/E04 真实画面及相机识别的重复验证；持续、高原运动等留后续。"
+        },
+        "environment": {
+          "state": "not_started",
+          "rationale": "已有光学画质/强光场景研究与 P01 室内初筛，但本模组级工作温度、冷凝、环境密封及振动的适用能力/限值尚未建立；它可能装机，不能标不适用。",
+          "due_gate": "outdoor",
+          "next_action": "E05/P04/实际机载选择后按模组、光学固定、温差和振动风险建立适用的工作边界及验证方法，区分画面性能与环境可靠性；最迟试飞前完成定义与适用验证。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "新增独立安全装配、断电连接、原配保护和异常停机条件。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "公共证据许可及隐私仍适用；未由相机台架完成航空器合规。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "原配对照、版本/日志、可逆更换和回归；不盲拆镜头。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "实际画面和原配尺寸证据触发镜头/ND/传感器替换，接口仍开放。"
+        }
+      }
     },
     {
       "id": "P01-SD",
@@ -58,7 +201,53 @@
       "state": "active",
       "scope_note": "P01-03 / P01-03A 互斥；已有兼容空卡可复用。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
       "inherits": [],
-      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "microSD 启动及板端实际写入可回放，非电脑代录。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "实际容量/写入速度/文件和回放；连续记录模式、时长及恢复按 E05 后验。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "实际卡格式、官方 Mini A SD 镜像及读写方式；不以通用 SD 外观代替兼容。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "优先已有专用空卡；缺则按确切型号、到手价和低温复用取舍选一张。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "实际可用容量/分区、写入/文件大小和空闲容量；组合质量按 P01 汇总不重复。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "E03/E04 实际文件与重复；新增 E05 持续记录、正常结束和可恢复性条件。"
+        },
+        "environment": {
+          "state": "defined",
+          "rationale": "采购核对实际卡工作/存储温度与室内条件，MSC100 已知低温差距；后续实际环境适配仍待验证。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "专用无保留数据卡、安全烧录/结束和读回；不破坏电脑/用户数据。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "通用数据、许可与公开记录约束不豁免，实验卡不用于声明航空器合规。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "新增可重建配置/镜像及实际安全恢复路径，当前无恢复实测或备件必购。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "按实际写入、系统/数据耦合和环境证据决定互斥替换或独立存储，接口未冻结。"
+        }
+      }
     },
     {
       "id": "P01-FFC",
@@ -68,7 +257,55 @@
       "state": "active",
       "scope_note": "P01-06；配套确认，无独立已核实价格。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
       "inherits": [],
-      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "配套排线实际可正常连接、识别、出图。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "只通过 E02/E04 工作链观察实际信号/数据异常，不认定电气带宽、弯折寿命。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "原厂配套、端口、插接方向与实际布置；未知引脚/规格不替换。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "卖家实包及配套计价，不因排线随附而重复计价或买未知线。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "新增实际长度、布置空间、质量与组合资源引用；不提前买长排线或假定机载契合。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "E04 重复连接/识别，后续实际布置及受控正常状态复核，未证明耐振动。"
+        },
+        "environment": {
+          "state": "not_started",
+          "rationale": "当前为固定台架匹配连接，不等于已确定机载振动、温差、环境与弯折适用边界；可能随载荷继续使用，暂不宣称环境能力。",
+          "due_gate": "outdoor",
+          "next_action": "E05/P04 确定实际安装、应力释放及工作条件后建立适用温度、振动/弯折与其他环境要求、测试方法；最迟试飞前建立并按新条目验证。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "断电插拔、外观/端口核查与应力释放；不强插或带电拔插。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "继承通用来源/许可和公开记录约束；排线自身不承担航空器合规。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "匹配规格、方向、支撑和连接状态记录，替换需实际回归。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "未来长度/布置变化须核原厂匹配、布线资源与回归，不预购未知线。"
+        }
+      }
     },
     {
       "id": "P01-READER",
@@ -78,7 +315,65 @@
       "state": "active",
       "scope_note": "P01-04；用户已有电脑 SD 槽，是否有可用 microSD 转接/读卡方式仍待盘点。 这是可复用试验条件，不计为机载组件。",
       "inherits": [],
-      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "实际识别、烧录、校验或必要读回专用卡。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "记录实际操作大小、耗时及错误；不规定新购高速设备或额外速度阈值。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "已有 SD 槽/兼容卡套或读卡器实际读写。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "先盘点复用，缺才选设备和核价。"
+        },
+        "resources": {
+          "state": "not_applicable",
+          "rationale": "只为已有 PC 在桌面烧录/读回实验卡，不随航空器或作为独立资源受限模块使用；无需独立机载质量、功耗和空间预算。读写性能、正常安全使用及主机资源检查仍适用。",
+          "revisit_when": "若读卡方式纳入机载/独立受限地面模块或出现需实测的资源约束，重建本类别。",
+          "sources": [
+            "prototypes/p01-camera/work-plan.md",
+            "prototypes/p01-camera/purchase-list.csv",
+            "prototypes/p01-camera/README.md"
+          ]
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "实际烧录/读回验证及错误记录，改变方式重核。"
+        },
+        "environment": {
+          "state": "not_applicable",
+          "rationale": "仅在适合设备的室内桌面使用，不承担本次高原、振动或其他任务环境适应能力；正常允许条件与实验操作安全仍须满足。",
+          "revisit_when": "若变为野外地面站附件、车载/机载或需在恶劣条件操作，重审环境适用性。",
+          "sources": [
+            "prototypes/p01-camera/work-plan.md",
+            "prototypes/p01-camera/purchase-list.csv",
+            "prototypes/p01-camera/README.md"
+          ]
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "核对实际实验卡/目标盘、安全操作，禁止覆盖用户数据。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "通用数据与公开证据约束仍然适用；不是飞行设备。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "记录读卡方式及工具版本/结果，变更后核实际烧录/读回。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "保留卡套/读卡器可替换方案，仅在证据表明缺失或不兼容时采购。"
+        }
+      }
     },
     {
       "id": "P01-USB",
@@ -88,7 +383,59 @@
       "state": "active",
       "scope_note": "P01-05；支持数据的兼容线材先复用，缺则购。 这是可复用试验条件，不计为机载组件。",
       "inherits": [],
-      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "实际供电和数据/调试通路，重启可重连。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "检查本轮实际供电/数据连接稳定性、异常和可取得参数；不宣称已测极限速率。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "实际 PC 端口、板端 USB-C、数据功能及安全供电规格/未知限制。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "优先复用兼容已有线材，仅缺则购。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "实验供电路径的已知端口/线材能力与实际负载条件；电压余量/电流未知保留待测，非机载电源预算。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "重启后再次连接及掉线异常记录，避免不安全的重试。"
+        },
+        "environment": {
+          "state": "not_applicable",
+          "rationale": "本对象仅室内 PC 至板卡的稳定台架连接，非机载线缆或野外图传线；不单立高原/振动等环境性能。正常使用条件和供电安全仍适用。",
+          "revisit_when": "若在车载、野外或机载实际使用该线材/电源路径，重审环境和安装条件。",
+          "sources": [
+            "prototypes/p01-camera/work-plan.md",
+            "prototypes/p01-camera/purchase-list.csv",
+            "prototypes/p01-camera/README.md"
+          ]
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "不连接未知电源/仅充电线假定数据，实际安全供电及异常停止。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "通用来源/许可和数据合规；无无线链路设备，变更用途重审。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "记录实际接口和线材、重连及故障，替换后实际检查。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "按实际端口和使用需求替换，不预购协议/供电条件未知的连接件。"
+        }
+      }
     },
     {
       "id": "P01-HOST",
@@ -98,13 +445,69 @@
       "state": "active",
       "scope_note": "P01-13 及已有电脑；仅与首轮安全运行有关，其他工具按需借用。 这是可复用试验条件，不计为机载组件。",
       "inherits": [],
-      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "已有 PC 烧录/调试、本地预览、回放与实验记录。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "真实预览/回放文件和可取得媒体元数据；不证明无线或机载延迟。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "匹配 OS、工具、USB 接口/供电及读卡/网络条件；版本实证。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "复用已有 PC/台架与免费可获取适用工具，缺项低成本解决。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "实际剩余盘空间匹配镜像/解压/工具/样片和支撑/供电条件；不提前指定固定电脑规格。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "E01–E04 重连/预览/回放重复与异常记录。"
+        },
+        "environment": {
+          "state": "not_applicable",
+          "rationale": "现有 PC 与绝缘台面仅作为受控室内 P01 工作台，不承担机载或野外作业环境资格验证。工作台安全及适合设备的室内条件仍必须核实。",
+          "revisit_when": "若转为车载、野外地面站、机载计算设备或实际工作环境改变，建立适用环境要求。",
+          "sources": [
+            "prototypes/p01-camera/work-plan.md",
+            "prototypes/p01-camera/purchase-list.csv",
+            "prototypes/p01-camera/README.md"
+          ]
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "稳定绝缘台面、正确磁盘操作、最小必要网络权限、保护个人数据和供电安全。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "不发布私人设备识别信息/账号/原始敏感文件；第三方工具许可合规。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "实际 PC、工具版本、日志与文件可追溯，变化时回归。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "必要时切换兼容 PC 或工具并重新验证，后续野外地面站另审而非预购 PC。"
+        }
+      }
     }
   ],
   "requirements": [
     {
       "id": "ACC-CAM-01",
       "group": "camera",
+      "category": "functionality",
+      "related_categories": [
+        "reliability"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "M7 基本相机链路",
@@ -125,6 +528,10 @@
       "id": "ACC-P01-01",
       "owner": "P01",
       "group": "p01",
+      "category": "functionality",
+      "related_categories": [
+        "compatibility"
+      ],
       "kind": "hard",
       "due_gate": "proposal",
       "title": "P01 的台架组合及依赖",
@@ -142,6 +549,10 @@
       "id": "ACC-P01-02",
       "owner": "P01",
       "group": "p01",
+      "category": "economics",
+      "related_categories": [
+        "compatibility"
+      ],
       "kind": "hard",
       "due_gate": "purchase",
       "title": "付款前关闭采购条件",
@@ -158,14 +569,20 @@
       "id": "ACC-P01-03",
       "owner": "P01",
       "group": "p01",
+      "category": "safety",
+      "related_categories": [
+        "reliability",
+        "maintainability"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "台架运行安全与记录",
-      "acceptance": "非飞行台架：遵照板卡供电和烧录要求，稳固绝缘、断电插拔原配 FFC、专用空卡避免破坏现有数据；记录固件、真实模式、日志和文件。没有旋翼/电池/室外飞行试验。",
-      "verification": "台架设备/连接检查、镜像与校验（可取得时）、记录入口与 E01–E04 原始结果；未执行保留待验证。",
+      "acceptance": "非飞行台架：遵照板卡供电和烧录要求，稳固绝缘、断电插拔原配 FFC、专用空卡避免破坏现有数据；记录固件、真实模式、日志和文件。没有旋翼/电池/室外飞行试验。 首次台架记录实际非飞行工作条件（可取得的室温、通风、场景）；按实际型号及厂商说明在合适的室内条件运行，异常发热、气味、短路风险或不稳定供电时停止排查，不在未经验证的高低温/振动/低压条件强行试验。",
+      "verification": "台架设备/连接检查、镜像与校验（可取得时）、记录入口与 E01–E04 原始结果；未执行保留待验证。 保存安全检查、正常/异常停止条件及可取得的环境记录；未知参数注明未测，不据此确认机载环境。",
       "sources": [
         "prototypes/p01-camera/work-plan.md",
-        "data/prototypes/p01-camera/README.md"
+        "data/prototypes/p01-camera/README.md",
+        "docs/requirements.md"
       ],
       "conditional": false,
       "cascade": false,
@@ -178,11 +595,18 @@
       "id": "ACC-P01-04",
       "owner": "P01",
       "group": "p01",
+      "category": "extensibility",
+      "related_categories": [
+        "economics",
+        "performance",
+        "resources",
+        "reliability"
+      ],
       "kind": "preference",
       "due_gate": "proposal",
       "title": "E05 复用/淘汰计划",
-      "acceptance": "完成 E01–E04 后按实际问题开展 E05：尝试 1080p30 与预览共存、候选 40 min 持续写入、强光/运动及原配光学、实际尺寸/质量/功耗等；测量不足不宣称可直接装机，不为待选配件预支。",
-      "verification": "以已有 E05 任务为后续验证计划并在审查中说明何时触发复用、软件改进或替换；不要求采购前完成实测。",
+      "acceptance": "完成 E01–E04 后按实际问题开展 E05：尝试 1080p30 与预览共存、候选 40 min 持续写入、强光/运动及原配光学、实际尺寸/质量/功耗等；测量不足不宣称可直接装机，不为待选配件预支。 对照 V0.2 新增的组件资源、恢复及装机前条目；不把 E05 参考指标升格为入门采购或 E01–E04 硬门槛。",
+      "verification": "以已有 E05 任务为后续验证计划并在审查中说明何时触发复用、软件改进或替换；不要求采购前完成实测。 按实际问题开展 E05，列清未测、测量限制及何时补足，不能把已写计划当作验证结果。",
       "sources": [
         "prototypes/p01-camera/work-plan.md",
         "prototypes/p01-camera/selection.md"
@@ -191,9 +615,63 @@
       "cascade": false
     },
     {
+      "id": "ACC-P01-05",
+      "group": "p01",
+      "category": "environment",
+      "related_categories": [
+        "safety"
+      ],
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "本轮环境边界与机载复用风险初筛",
+      "acceptance": "在确认实际购入或复用的 A/A M、SC3336 B、microSD 和原厂 FFC 时，明确本轮仅在适合器件的室内台架工作条件下使用。查记录可得到的实际型号厂商工作温度/环境限制（与存储温度、芯片级规格分开），未知如实标注；明确本轮计划环境、安全使用依据和已知不匹配情况（已知不适合当前使用条件须解决）。对 −10～40°C 等未冻结任务参考的差距写明后续复用/替换和验证路径，不把缺少整机高原能力证明变成室内 P01 采购硬门槛。",
+      "verification": "实际选定件及对应资料/缺失记录、计划室内条件、已知限制及取舍说明；如选 MSC100，明确其 0°C 工作下限与低温任务参考差距，必要时比较可信同价位备选并获用户认可。采购关只审计划和资料，实际环境试验另立，未知不得宣称通过任务环境。",
+      "sources": [
+        "docs/requirements.md",
+        "prototypes/p01-camera/work-plan.md",
+        "prototypes/p01-camera/purchase-list.csv",
+        "https://www.acerstorage.com/products/memory-card/msc100-microsd-card/"
+      ],
+      "conditional": false,
+      "owner": "P01",
+      "cascade": false
+    },
+    {
+      "id": "ACC-P01-06",
+      "group": "p01",
+      "category": "resources",
+      "related_categories": [
+        "compatibility"
+      ],
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "复用组合的资源实测及预算汇总",
+      "acceptance": "E05 或相关载荷/供电集成前对拟延续使用的真实组合汇总质量、尺寸/安装与线缆空间、功耗（可追溯平均和峰值及供电条件）、热与计算/存储资源。对应各部件记录和实际配置；分不开的电耗/质量在组合范围内测量计一次，不将未知当零或假定余量。允许先开展不依赖此缺项的台架实验；缺少资源证据与实际配额/限值闭合不得宣称可直接装机。最迟整机试飞前补足。",
+      "verification": "P01-E05/后续实际装配的部件记录及组合资源表、测量工具/条件、工作负载、已知限制/未测项和与最终资源配额的核对；通过须有真实台架/检查证据，不能以宣传规格或虚构数值代替。先借量具和合适的测量工具，未测保持待定。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "docs/modular-design.md",
+        "data/prototypes/p01-camera/README.md",
+        "docs/architecture.md"
+      ],
+      "conditional": false,
+      "pass_evidence_any": [
+        "bench",
+        "inspection"
+      ],
+      "owner": "P01",
+      "cascade": false
+    },
+    {
       "id": "ACC-DEV-BOARD-01",
       "owner": "P01-BOARD",
       "group": "p01-components",
+      "category": "compatibility",
+      "related_categories": [
+        "resources",
+        "functionality",
+        "economics"
+      ],
       "kind": "hard",
       "due_gate": "proposal",
       "title": "处理板候选配置",
@@ -212,6 +690,10 @@
       "id": "ACC-DEV-BOARD-02",
       "owner": "P01-BOARD",
       "group": "p01-components",
+      "category": "compatibility",
+      "related_categories": [
+        "economics"
+      ],
       "kind": "hard",
       "due_gate": "purchase",
       "title": "实际处理板选项与连接",
@@ -228,6 +710,13 @@
       "id": "ACC-DEV-BOARD-03",
       "owner": "P01-BOARD",
       "group": "p01-components",
+      "category": "functionality",
+      "related_categories": [
+        "performance",
+        "resources",
+        "reliability",
+        "maintainability"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "板卡启动/调试及实际处理能力",
@@ -244,9 +733,61 @@
       ]
     },
     {
+      "id": "ACC-DEV-BOARD-04",
+      "group": "p01-components",
+      "category": "safety",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "处理板独立安全上电与异常停止",
+      "acceptance": "到货确认实际板型、连接器/PCB 外观和供电端口；放于稳固非导电支撑，按厂家允许的 USB 供电/调试条件与配套相机连接。断电再装拆 FFC/改接，避免裸板短路和受力；发现异常发热、气味、疑似短路、异常供电或连接时停止并排查，不反复强制上电。首次不改装、不引入未知 GPIO 供电或电压。",
+      "verification": "E01/E02 实际板卡/连接/供电及外观检查、上电和正常停止记录；有异常保留原因与处理；购买前资料不能代替实物检查。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "prototypes/p01-camera/selection.md",
+        "data/prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "pass_evidence_any": [
+        "bench",
+        "inspection"
+      ],
+      "owner": "P01-BOARD",
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-BOARD-05",
+      "group": "p01-components",
+      "category": "resources",
+      "related_categories": [
+        "performance"
+      ],
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "处理板实际机械、工作负载、功耗与温度资源",
+      "acceptance": "如板卡用于后续实际载荷，E05/资源集成前记录实际板卡质量、外廓/接口安装空间、空闲及采集/编码/录像工作负载、可取得 CPU/内存/CMA/温度日志；按验证过的实际供电测平均与峰值等资源，注明范围、方法、环境与负载。板和其他组件共用供电时可使用明确的组合记录，只计一次；数据不足不得认定余量或可直接装机。最迟试飞前核对实际资源预算；不要求 P01 购前完成。",
+      "verification": "实际板型与安装尺寸/质量测量、运行日志、适当的供电/负载测量和预算引用。可先借工具，未测待后续补足；宣传 64 MB 或芯片规格不等于实际负载资源。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "docs/modular-design.md",
+        "data/prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "pass_evidence_any": [
+        "bench",
+        "inspection"
+      ],
+      "owner": "P01-BOARD",
+      "cascade": false
+    },
+    {
       "id": "ACC-DEV-CAM-01",
       "owner": "P01-CAMERA",
       "group": "p01-components",
+      "category": "compatibility",
+      "related_categories": [
+        "performance",
+        "economics"
+      ],
       "kind": "hard",
       "due_gate": "proposal",
       "title": "摄像模组候选与原配光学",
@@ -265,6 +806,10 @@
       "id": "ACC-DEV-CAM-02",
       "owner": "P01-CAMERA",
       "group": "p01-components",
+      "category": "compatibility",
+      "related_categories": [
+        "economics"
+      ],
       "kind": "hard",
       "due_gate": "purchase",
       "title": "实际相机版本、镜头、排线",
@@ -281,6 +826,11 @@
       "id": "ACC-DEV-CAM-03",
       "owner": "P01-CAMERA",
       "group": "p01-components",
+      "category": "functionality",
+      "related_categories": [
+        "performance",
+        "reliability"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "真实出图与基本可辨识图像",
@@ -297,9 +847,63 @@
       ]
     },
     {
+      "id": "ACC-DEV-CAM-04",
+      "group": "p01-components",
+      "category": "safety",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "摄像模组独立安装与连接安全",
+      "acceptance": "到货检查原配镜头、模组 PCB/连接器及实际匹配 FFC 外观；按厂家方向断电连接，稳固支撑、避免裸板短路、拉扯和触碰镜头/传感器区域。保持原配建立对照，不为检查螺纹、通电重插或试验 ND 强拆；异常供电、发热或连接时先停止检查。",
+      "verification": "E02 的实物检查、连接/支撑方式、正常识别/出图与异常记录。不能只凭产品照片证明安全、匹配或已运行。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "prototypes/p01-camera/selection.md",
+        "data/prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "pass_evidence_any": [
+        "bench",
+        "inspection"
+      ],
+      "owner": "P01-CAMERA",
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-CAM-05",
+      "group": "p01-components",
+      "category": "resources",
+      "related_categories": [
+        "compatibility"
+      ],
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "摄像模组实际质量、安装与光学空间",
+      "acceptance": "如模组继续用作载荷，E05/P04 前记录含原配镜头的实际质量、外廓、固定位置/安装间隙、镜头调焦和视野遮挡空间；有实际可取得的模组电气/热资源信息则记录，无法独立测功耗时关联组合实测，不能重复计价或假定零功耗。不据宣传尺寸冻结机载座/ND 接口；最迟试飞前核对实际安装/资源配额。",
+      "verification": "实际模组尺寸/质量、固定及镜头空间检查、作用范围与相关组合功耗/热记录，连到 P01 资源汇总；未测记待验证，不强拆测量。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "prototypes/p01-camera/selection.md",
+        "docs/modular-design.md",
+        "data/prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "pass_evidence_any": [
+        "bench",
+        "inspection"
+      ],
+      "owner": "P01-CAMERA",
+      "cascade": false
+    },
+    {
       "id": "ACC-DEV-SD-01",
       "owner": "P01-SD",
       "group": "p01-components",
+      "category": "compatibility",
+      "related_categories": [
+        "resources",
+        "economics",
+        "functionality"
+      ],
       "kind": "hard",
       "due_gate": "proposal",
       "title": "microSD 候选与实际用途",
@@ -316,14 +920,22 @@
       "id": "ACC-DEV-SD-02",
       "owner": "P01-SD",
       "group": "p01-components",
+      "category": "economics",
+      "related_categories": [
+        "compatibility",
+        "safety",
+        "environment"
+      ],
       "kind": "hard",
       "due_gate": "purchase",
       "title": "确认存储卡实际选项",
-      "acceptance": "优先确认/复用确有的可用实验空 microSD，或确认新卡精确型号、可靠来源与到手价、兼容读卡方式。明确启动镜像及实验存储需求，误购的全尺寸 SD 不计为可用。",
-      "verification": "记录实际选择、规格、兼容读写/复用盘点和采购确认；不改变用户其他存储数据。",
+      "acceptance": "优先确认/复用确有的可用实验空 microSD，或确认新卡精确型号、可靠来源与到手价、兼容读卡方式。明确启动镜像及实验存储需求，误购的全尺寸 SD 不计为可用。 核查实际选定卡的厂商工作温度（与存储温度分开）、资料缺失和本轮室内工作条件；已知与本轮使用条件不兼容须处理。若与 −10～40°C 项目任务参考存在差距，记录仅台架/后续复用取舍和可比备选，由用户确认实际方案；不以未冻结的低温目标自动否决暖环境台架，也不假定未知规格覆盖低温。",
+      "verification": "记录实际选择、规格、兼容读写/复用盘点和采购确认；不改变用户其他存储数据。 引用所选型号的资料/缺失记录；已知 MSC100 的低温局限及替代/复用取舍需可追溯，不以储存温度代替工作温度。",
       "sources": [
         "prototypes/p01-camera/purchase-list.csv",
-        "prototypes/p01-camera/work-plan.md"
+        "prototypes/p01-camera/work-plan.md",
+        "docs/requirements.md",
+        "https://www.acerstorage.com/products/memory-card/msc100-microsd-card/"
       ],
       "conditional": false,
       "cascade": false
@@ -332,11 +944,18 @@
       "id": "ACC-DEV-SD-03",
       "owner": "P01-SD",
       "group": "p01-components",
+      "category": "reliability",
+      "related_categories": [
+        "functionality",
+        "performance",
+        "resources",
+        "safety"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "启动与板端持续录像可回放",
-      "acceptance": "使用专用实验卡核对真实可用容量、启动、可写目录与剩余空间；E03 在板端生成至少 60 s 文件可完整回放，E04 重复。实际记录速率/大小/错误，不能用卡速标称代替测试；40 min 与异常恢复留 E05。",
-      "verification": "实际卡/镜像、容量与写入/媒体元数据、回放及重复记录，明确异常。",
+      "acceptance": "使用专用实验卡核对真实可用容量、启动、可写目录与剩余空间；E03 在板端生成至少 60 s 文件可完整回放，E04 重复。实际记录速率/大小/错误，不能用卡速标称代替测试；40 min 与异常恢复留 E05。 烧录、移除或写入前确认专用目标和用户数据边界；结束录像及正常卸载/关机后再移除，不对非实验介质做覆盖或恢复试验。",
+      "verification": "实际卡/镜像、容量与写入/媒体元数据、回放及重复记录，明确异常。 记录正常结束、读回与安全处理。",
       "sources": [
         "prototypes/p01-camera/work-plan.md"
       ],
@@ -347,9 +966,42 @@
       ]
     },
     {
+      "id": "ACC-DEV-SD-04",
+      "group": "p01-components",
+      "category": "reliability",
+      "related_categories": [
+        "maintainability",
+        "performance",
+        "resources",
+        "safety",
+        "environment"
+      ],
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "复用存储的持续记录、重启与可恢复性",
+      "acceptance": "后续拟用卡须核对实际拟用环境的工作温度边界（不把存储温度或未知规格当作允许工作条件）；按实际选定工作负载和已确认安全的使用条件开展 E05 持续写入及正常结束、重启后系统/文件的读取复核，记录连续记录所需空间、码率、错误与容量余量；40 min 仍为候选持续记录参考而非冻结任务时长。保留可重建镜像/配置的备份和可实际验证的恢复路径；无安全可恢复专用介质不做破坏性覆盖或强制掉电。不能宣称已恢复损坏录像或通过未测工况；首轮不为此必购备用卡，但实际装机前要补足可靠性/使用边界。 若机载使用温度/其他相关条件超出已证实范围，先在安全、适用条件下建立验证依据、限制任务环境或重新选型；不得以当前室内验证代替低温或高原实测。最终工作环境阈值仍待确认。",
+      "verification": "E05 或相关受控实际测试日志（真实模式、时长、字节数、错误、可解码文件/重启与恢复验证、实际环境），注明所用介质和数据边界，核对实际选定需求。缺项保留 pending；标称 U/V 等级、容量及备份文件本身不足为通过证据。 实际拟用工作温度范围与可追溯的冷/热启动、读写及持续记录证据相符（按后来确认的安全边界验证），超出已验证范围保留限制。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "data/prototypes/p01-camera/README.md",
+        "docs/modular-design.md",
+        "docs/requirements.md"
+      ],
+      "conditional": false,
+      "pass_evidence_any": [
+        "bench"
+      ],
+      "owner": "P01-SD",
+      "cascade": false
+    },
+    {
       "id": "ACC-DEV-FFC-01",
       "owner": "P01-FFC",
       "group": "p01-components",
+      "category": "compatibility",
+      "related_categories": [
+        "economics"
+      ],
       "kind": "hard",
       "due_gate": "purchase",
       "title": "原厂匹配 FFC 与配套计价",
@@ -366,11 +1018,18 @@
       "id": "ACC-DEV-FFC-02",
       "owner": "P01-FFC",
       "group": "p01-components",
+      "category": "functionality",
+      "related_categories": [
+        "compatibility",
+        "reliability",
+        "safety",
+        "performance"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "实物排线正常连接",
-      "acceptance": "到货确认配套排线端口、插接方向和外观，断电按官方说明安装，合理支撑、避免拉扯/强插；实际相机识别和稳定出图。",
-      "verification": "实物核查记录及 E02 识别/出图日志；相同物理外观不能替代匹配证明。",
+      "acceptance": "到货确认配套排线端口、插接方向和外观，断电按官方说明安装，合理支撑、避免拉扯/强插；实际相机识别和稳定出图。 E04 同一配套连接重复启动/出图，记录识别和实际数据异常；基础链路无异常才可判本阶段功能通过，不声称已测电气带宽、弯折寿命或机载振动性能。",
+      "verification": "实物核查记录及 E02 识别/出图日志；相同物理外观不能替代匹配证明。 记录配套状态和重现结果；不为试验信号故障而带电插拔排线。",
       "sources": [
         "prototypes/p01-camera/work-plan.md",
         "docs/modular-design.md"
@@ -382,9 +1041,41 @@
       ]
     },
     {
+      "id": "ACC-DEV-FFC-03",
+      "group": "p01-components",
+      "category": "resources",
+      "related_categories": [
+        "compatibility",
+        "reliability",
+        "safety"
+      ],
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "复用排线实际布置、应力与机械资源",
+      "acceptance": "如 FFC 随后用于载荷，按实际配套排线记录长度、端口/弯折与布置空间、固定和应力释放条件，实测质量或关联明确的组合质量，避免重复。依据厂家允许的连接与安装条件，在实际可用的受控正常布置下复核识别和链路稳定；不将首轮固定台架正常出图视为机载振动、反复弯折寿命或未知长排线已通过，不预买延长线。后续安装/环境验证在使用前建立。",
+      "verification": "实际 FFC 外观及布置/尺寸/支撑/质量记录、使用条件、连接和出图日志，与组合预算/接口和后续环境要求对应。待安装/测量条件不具备则保留未验证，不带电插拔。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "prototypes/p01-camera/selection.md",
+        "data/prototypes/p01-camera/README.md",
+        "docs/modular-design.md"
+      ],
+      "conditional": false,
+      "pass_evidence_any": [
+        "bench",
+        "inspection"
+      ],
+      "owner": "P01-FFC",
+      "cascade": false
+    },
+    {
       "id": "ACC-KIT-READER-01",
       "owner": "P01-READER",
       "group": "p01-components",
+      "category": "compatibility",
+      "related_categories": [
+        "economics"
+      ],
       "kind": "hard",
       "due_gate": "purchase",
       "title": "读卡方式：已有 SD 槽优先复用",
@@ -401,11 +1092,17 @@
       "id": "ACC-KIT-READER-02",
       "owner": "P01-READER",
       "group": "p01-components",
+      "category": "functionality",
+      "related_categories": [
+        "safety",
+        "performance",
+        "reliability"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "可安全烧录和读回实验卡",
-      "acceptance": "选定的读卡方式可识别专用 microSD、正确选择目标并完成镜像烧录/必要读回；不得选错盘或覆盖个人数据。",
-      "verification": "实际设备、识别/烧录记录、校验或读回结果（适用时）。",
+      "acceptance": "选定的读卡方式可识别专用 microSD、正确选择目标并完成镜像烧录/必要读回；不得选错盘或覆盖个人数据。 记录可取得的镜像/文件大小、操作耗时与读写错误（未取得如实记），不另设速度或主机功耗的硬阈值。",
+      "verification": "实际设备、识别/烧录记录、校验或读回结果（适用时）。 必要时使用实际可用的烧录校验或读回结果核实正确性。",
       "sources": [
         "prototypes/p01-camera/work-plan.md"
       ],
@@ -419,11 +1116,17 @@
       "id": "ACC-KIT-USB-01",
       "owner": "P01-USB",
       "group": "p01-components",
+      "category": "compatibility",
+      "related_categories": [
+        "safety",
+        "economics",
+        "resources"
+      ],
       "kind": "hard",
       "due_gate": "purchase",
       "title": "USB 连接：数据线与供电",
-      "acceptance": "按实际 PC 与处理板端口、厂商供电要求确认可用供电与支持数据的 USB 线；优先复用已有，不按线材外观或仅充电能力推定兼容，仅缺适用线才买。",
-      "verification": "实际 PC 口、可用线材/数据能力、供电规格和购买/复用确认；拟购参考 FIT0641 仅为条件备选。",
+      "acceptance": "按实际 PC 与处理板端口、厂商供电要求确认可用供电与支持数据的 USB 线；优先复用已有，不按线材外观或仅充电能力推定兼容，仅缺适用线才买。 记录厂商要求与实际 PC 端口/供电规格的已知值和未知限制，确定匹配的安全供电方案；不因相同 USB-C 形状假定供电能力，不为初次运行预购未知规格电源或量表。",
+      "verification": "实际 PC 口、可用线材/数据能力、供电规格和购买/复用确认；拟购参考 FIT0641 仅为条件备选。 说明资料与实际线材的供电/数据条件；实际负载是否稳定留 E01。",
       "sources": [
         "prototypes/p01-camera/purchase-list.csv",
         "prototypes/p01-camera/work-plan.md"
@@ -435,11 +1138,17 @@
       "id": "ACC-KIT-USB-02",
       "owner": "P01-USB",
       "group": "p01-components",
+      "category": "functionality",
+      "related_categories": [
+        "reliability",
+        "performance",
+        "safety"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "实际 USB 上电/调试可靠性",
-      "acceptance": "选定连接按板卡要求稳定供电并建立实际 USB 调试/必要虚拟网络连接，重启后可再次连接；避免未知适配器/电源，不因预览连接异常而改变安全条件。",
-      "verification": "实际 USB 口/供电和连接设备记录、E01 日志、重启/异常记录。",
+      "acceptance": "选定连接按板卡要求稳定供电并建立实际 USB 调试/必要虚拟网络连接，重启后可再次连接；避免未知适配器/电源，不因预览连接异常而改变安全条件。 记录连接稳定性、掉线/重连及供电异常；没有适当仪器就注明电压余量、实际电流或传输速率未测，不以连通替代定量性能。",
+      "verification": "实际 USB 口/供电和连接设备记录、E01 日志、重启/异常记录。 结合实际 PC/板卡、使用条件和错误日志确认。",
       "sources": [
         "prototypes/p01-camera/work-plan.md"
       ],
@@ -453,11 +1162,17 @@
       "id": "ACC-KIT-PC-01",
       "owner": "P01-HOST",
       "group": "p01-components",
+      "category": "resources",
+      "related_categories": [
+        "compatibility",
+        "safety",
+        "economics"
+      ],
       "kind": "hard",
       "due_gate": "purchase",
       "title": "已有电脑与安全台架准备",
-      "acceptance": "确认已有 PC 的操作系统、必要镜像/调试工具、接口、实验数据空间，稳固绝缘台面和供电条件满足 P01。缺项有明确的低成本处理方式，不增购不必要的工具。",
-      "verification": "实际 PC 环境、适用参考资料、可用物品/条件盘点；无需公开个人设备序列或账号。",
+      "acceptance": "确认已有 PC 的操作系统、必要镜像/调试工具、接口、实验数据空间，稳固绝缘台面和供电条件满足 P01。缺项有明确的低成本处理方式，不增购不必要的工具。 盘点实际可用磁盘空间，对照所需镜像下载/解压、安装工具、实验录像及记录空间；不提前指定任意容量门槛，无适用方案才补缺。",
+      "verification": "实际 PC 环境、适用参考资料、可用物品/条件盘点；无需公开个人设备序列或账号。 记录预计空间口径及实际剩余空间；个人设备序列、地址和账号不写入公开仓库。",
       "sources": [
         "prototypes/p01-camera/work-plan.md"
       ],
@@ -468,11 +1183,18 @@
       "id": "ACC-KIT-PC-02",
       "owner": "P01-HOST",
       "group": "p01-components",
+      "category": "functionality",
+      "related_categories": [
+        "performance",
+        "reliability",
+        "safety",
+        "maintainability"
+      ],
       "kind": "hard",
       "due_gate": "bench",
       "title": "实际 PC 预览/回放及版本记录",
-      "acceptance": "已有 PC 能与板端建立适用调试/本地预览连接、完整回放实际板端录像，记录工具版本和异常；不用全局关闭防火墙等不必要的风险操作。",
-      "verification": "E01–E04 PC 环境、播放结果、真实文件元数据及日志。",
+      "acceptance": "已有 PC 能与板端建立适用调试/本地预览连接、完整回放实际板端录像，记录工具版本和异常；不用全局关闭防火墙等不必要的风险操作。 E04 在实际正常重连/重启方案下重复预览及媒体回放，记录工具/版本、错误与处理；只验证现有电脑的本地台架能力，不据此认定机载或无线预览达标。",
+      "verification": "E01–E04 PC 环境、播放结果、真实文件元数据及日志。 实验记录应包含实际媒体文件元数据和重复结果。",
       "sources": [
         "prototypes/p01-camera/work-plan.md"
       ],

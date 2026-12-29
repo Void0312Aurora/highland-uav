@@ -2,8 +2,9 @@
 
 依据 [验收基线](../../config/acceptance-baseline.json) 和 [阶段工作约定](../../docs/acceptance.md)。
 
+- [p01-category-review.md](p01-category-review.md)：2026-12-29 D-021 / V0.2 的 11 类逐对象复核、补漏、不适用与暂未开展理由；已据此更新下列阶段 review（原 V0.1 在 Git 历史）。没有新增实物或成交证据。
 - [p01-proposal.json](p01-proposal.json)：2026-12-29 P01 与拟购组件、辅助设备的**资料/候选**审查，不是实验记录、订单、正式 BOM 或飞行许可。
-- [p01-purchase.md](p01-purchase.md) · [p01-purchase.json](p01-purchase.json)：2026-12-29 **采购关复核**（同一候选配置），实际选项、卖家/配送/包装、复用与 PC 条件待确认；当前 BLOCKED。区分已核资料与实际确认，后续实测不阻塞此关。
+- [p01-purchase.md](p01-purchase.md) · [p01-purchase.json](p01-purchase.json)：2026-12-29 **采购关复核**（同一候选配置），实际选项、卖家/配送/包装、复用与 PC 条件及环境边界初筛待确认；当前 BLOCKED。区分已核资料与实际确认，后续实测不阻塞此关。
 - 后续按 profile、实际配置版本和 gate 生成独立审查记录，关联真实材料、测试 ID、接口/参数及历史决策，保留失败和变更。UOM、身份/证件、产品码/登记二维码、敏感坐标及凭据不进入公开 Git。需要私有证据时只记去标识化引用。
 
 证据类型示例：`document`（项目文档），`vendor`（厂商声明），`quote`（报价），`calculation`，`simulation`，`inspection`（实物核查），`bench`，`flight`，`official`（规范/平台通知），`private_reference`（去标识的真实私有证据索引），`decision`（用户/项目决策）。类型不是证据真实性认证。
