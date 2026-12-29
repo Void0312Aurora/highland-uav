@@ -2,7 +2,7 @@
 
 [bom.csv](bom.csv) 是整机候选物料表，而非采购清单。空值表示尚未确定，不代表零成本、零质量或零功耗。
 
-**实验采购另行记录于各原型目录。** 首批为 [P01 摄像台架](../prototypes/p01-camera/README.md) 的 [purchase-list.csv](../prototypes/p01-camera/purchase-list.csv)，记录具体拟购选项、数量、可追溯参考报价、实际采购状态/最终成交单价和配套/互斥项，按 base_budget 字段区分基础合计，工具单独分类。P01 拟用 Mini A + SC3336 B 是独立试验配置，不改动候选整机 BOM 中 Pico/Pico Mini 等参考选型，也不将配套附件和试验工具重复计为机载成本。
+**实验采购另行记录于各原型目录。** 首批为 [P01 摄像台架](../prototypes/p01-camera/README.md) 的 [purchase-list.csv](../prototypes/p01-camera/purchase-list.csv)，记录具体拟购选项、数量、可追溯参考报价、实际采购状态/最终成交单价和配套/互斥项，按 base_budget 字段区分基础合计，工具单独分类。用户暂定 P01 Mini A + SC3336 B（建议预焊排针 A M，裸板互斥）作为有机会复用的摄影载荷候选，待 [淘汰性审查与实测](../docs/p01-camera-selection.md)，不改动候选整机 BOM 中 Pico/Pico Mini 等参考选型，也不将配套附件和试验工具重复计为机载成本。P01 预算按新购核心及卡 ¥122.80；若需要另购读卡器和线则为 ¥145.80，不含运费/可选件。2026-12-29 的具体 A/A M/B/B M 与相机选项报价追加于 sensor-quotes.csv，原先厂家系列参考价仍保留。
 
 - 所列摄像处理板及传感器价格为此前讨论查到的网页参考价，不是最新成交价，也不代表已经选定型号。
 - 先按 SKU 及配置核对单价；将数量、运费、税费和可复用设备分开记录。

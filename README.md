@@ -13,7 +13,7 @@
 ## 从这里开始
 
 - **[原型研发路线](prototypes/README.md)**：实际任务、相互依赖、最小采购与验收。
-- **当前任务：[P01 摄像台架](prototypes/p01-camera/README.md)**（[拟购清单 CSV](prototypes/p01-camera/purchase-list.csv)，大陆商品参考预算 ¥140.83，不含运税；未下单、未实测）。
+- **当前任务：[P01 摄像台架](prototypes/p01-camera/README.md)**：用户暂定 Mini A + SC3336 B（推荐无 Flash 预焊排针 Mini A M），[选型与 DIY 证据](docs/p01-camera-selection.md)、[采购清单 CSV](prototypes/p01-camera/purchase-list.csv)。推荐组合新购核心 + 卡参考 ¥122.80，若读卡器及数据线均缺为 ¥145.80；不含运税，未下单、未实测。
 - 可并行：P02 飞控 PC 软件仿真（无新增硬件支出，尚未实施）。其余模块从原型结果及接口条件逐步展开。
 
 此前的系统分解与理论讨论完整保留为设计依据/技术参考，M7.3 D2–D7 等未完成的议题按实际试验需要再推进，而不作为开始搭建的前置门槛。
@@ -31,6 +31,7 @@
 | [docs/lens-tradeoffs.md](docs/lens-tradeoffs.md) | M7.2 D5 焦距、视场角、畸变、裁切/变焦与光学候选型号 |
 | [docs/aperture-exposure.md](docs/aperture-exposure.md) | M7.2 D6 光圈、景深、对焦、强光曝光、ND 与成本比较 |
 | [docs/camera-integration.md](docs/camera-integration.md) | M7.2 D7 摄像模组与采集链路、候选报价、GC4653/SC4336 驱动与 ISP 适配证据、兼容性和测试路线 |
+| [docs/p01-camera-selection.md](docs/p01-camera-selection.md) | P01 淘汰性审查、Mini A/B/排针取舍、实际商品报价、SC3336 B 原配光学与 DIY 社区案例、后续复用条件 |
 | [docs/isp-architecture.md](docs/isp-architecture.md) | M7.3 D1 ISP 物理与计算原理、软硬件职责、SDK/开源项目及带报价的处理板比较 |
 | [hardware/sensor-candidates.csv](hardware/sensor-candidates.csv) | 传感器原生模式、像素尺寸与动态范围的可追溯资料 |
 | [hardware/sensor-quotes.csv](hardware/sensor-quotes.csv) | 摄像模组与配套处理板的独立公开报价，含 SKU、来源、币种、日期与限制 |

@@ -4,6 +4,8 @@
 
 沿用 [M7.1 需求与软件等价性](camera-requirements.md)、[M7.2 传感器](sensor-tradeoffs.md)、[镜头/裁切](lens-tradeoffs.md)、[光圈/ND](aperture-exposure.md)、[D7 模组与驱动适配](camera-integration.md) 和 [模块化原则](modular-design.md)。1080p30 为成片比较基准；SC3336 的 2304×1296、GC4653/SC4336 的 2560×1440 为源模式比较，允许为稳像/校正保留采样余量；不预设最终录像或预览接口。
 
+**后续实施（D-018）：** P01 用户暂定 RV1103 Mini A + SC3336 B，推荐 A M 预焊排针选项；板载 NAND 不等于 RAM，不为 ISP 性能而选 B。见[具体选项、报价、参考配置及复用条件](p01-camera-selection.md)。实际板级 ISP、双流与落盘仍由 P01 试验决定，不变更本页理论/候选比较口径。
+
 ## 1. 物理与计算原理
 
 感光像素的光电子数期望值可写为 $\mu_e=A_{\mathrm{pix}}t_e\int E_\lambda(\lambda)\lambda\eta(\lambda)/(hc)\,\mathrm d\lambda$，其中 $E_\lambda$ 是像面光谱辐照度（已包含光学系统），$\eta$ 包含颜色滤镜与量子效率。理想散粒噪声方差等于 $\mu_e$，故散粒噪声限制下 SNR 为 $\sqrt{\mu_e}$。增益不能创造入射光子。

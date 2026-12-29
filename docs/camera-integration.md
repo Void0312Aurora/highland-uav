@@ -4,6 +4,8 @@
 
 本页归并原 M7.2 的 D9（模组及接口）与 D10（系统兼容性）。沿用 [M7.1 需求](camera-requirements.md)、[D1–D4 传感器](sensor-tradeoffs.md)、[D5 镜头/裁切](lens-tradeoffs.md)、[D6 光圈/对焦/ND](aperture-exposure.md) 及 [模块化原则](modular-design.md)。1080p30 是成片比较基准，而非要求传感器仅采集 1080p；实际预览要求、EIS、照片、接口及最终性能仍待验证。
 
+**后续初选（D-018）：** 用户暂定 P01 为 Mini A + SC3336 Camera (B)，以具体商品选项、官方配套、价格和可扩展性完成 [淘汰性审查](p01-camera-selection.md)；其他传感器适配研究保留，首批不重复采购。待实测和用户确认，不改变正式 BOM。
+
 ## 1. 阶段性决策
 
 | 子议题 | 推荐研究方向 | 限制与待确认 |
