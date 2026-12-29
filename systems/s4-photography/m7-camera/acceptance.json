@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "M7",
+      "title": "摄像",
+      "level": "module",
+      "parent": "S4",
+      "state": "partial",
+      "scope_note": "既有 M7 摄影研究基线；P01 只验证独立相机台架。完整 M7 规格、任务及机载接口仍待确认与验收。",
+      "inherits": [],
+      "configuration_ref": "systems/s4-photography/m7-camera/requirements.md"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ACC-CAM-02",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "最终录像规格",
+      "acceptance": "1920×1080 @ 30 fps 参考；60 fps 或 4K 不是必要条件，只有收益值得成本时比较。",
+      "verification": "实际记录文件的分辨率、有效帧率/时间戳、掉帧、画质、资源、稳定性；确认任务最低规格。",
+      "sources": [
+        "systems/s4-photography/m7-camera/requirements.md",
+        "systems/s4-photography/m7-camera/research/sensor-tradeoffs.md",
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      },
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-03",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "采集像素、裁切与可用画质",
+      "acceptance": "约 3–5 MP 原生采集参考。几何校正、EIS 和数字变焦共同消耗同一有效裁切预算；不以插值/生成细节宣称原生能力。",
+      "verification": "核对实际传感器模式及有效画幅，计算并实测同视野/输出分辨率下画质与裁切；确认允许损失。",
+      "sources": [
+        "systems/s4-photography/m7-camera/requirements.md",
+        "systems/s4-photography/m7-camera/research/sensor-tradeoffs.md",
+        "systems/s4-photography/m7-camera/research/lens-tradeoffs.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "min": 3,
+        "max": 5,
+        "unit": "MP",
+        "note": "候选采集规格而非强制零件参数"
+      },
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-04",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "实时预览、延迟及录像共存",
+      "acceptance": "480p/720p 为预览参考；实际延迟、帧率、构图效果和双流规格待确认，预览不能代替控制保护和目视飞行。",
+      "verification": "实测真实端到端延迟、帧率、清晰度、丢包、延迟异常、录像并发与资源占用；确认可接受阈值。",
+      "sources": [
+        "systems/s4-photography/m7-camera/requirements.md",
+        "docs/architecture.md",
+        "prototypes/README.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "vertical_pixels": [
+          480,
+          720
+        ],
+        "latency_limit_ms": null
+      },
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-05",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "静态照片",
+      "acceptance": "保留原生分辨率照片作为研究方向；视频与照片优先级、后期裁切及静态输出规格待用户确认。",
+      "verification": "提供实际照片和模式、输出规格及质量对比，明确照片是否为必需任务能力。",
+      "sources": [
+        "systems/s4-photography/m7-camera/requirements.md"
+      ],
+      "conditional": false,
+      "reference_target": null,
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-06",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "最终成片视场及稳像画质",
+      "acceptance": "成片水平视场 HFOV 75°–80°研究参考；清晰度、噪声、动态范围、畸变、运动模糊、残余抖动与卷帘效应的可接受阈值待确认。",
+      "verification": "相同输出尺寸/视场下实拍常规、强光雪景/高反差和受控运动场景，保存原始样片及测量，确认视场和画质标准。",
+      "sources": [
+        "systems/s4-photography/m7-camera/requirements.md",
+        "systems/s4-photography/m7-camera/research/lens-tradeoffs.md",
+        "systems/s4-photography/m7-camera/research/sensor-tradeoffs.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "hfov_min_deg": 75,
+        "hfov_max_deg": 80,
+        "image_quality_limits": null
+      },
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-07",
+      "group": "camera",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "手动对焦、固定光圈与条件性 ND",
+      "acceptance": "阶段性方向地面手动对焦锁定、固定光圈、原配 F2.0（F1.6–F2.8 对照）、无 AF/可变光圈执行器；初始无 ND，必要时可拆卸 ND32/64 等试验扩展。具体型号接口不冻结。",
+      "verification": "基于光学/曝光原理和实际高亮/运动样片，比较曝光范围、景深、画质、适配、成本。ND 不等效 HDR；不为未经验证的需求预购。",
+      "sources": [
+        "systems/s4-photography/m7-camera/research/aperture-exposure.md",
+        "systems/s4-photography/m7-camera/research/lens-tradeoffs.md",
+        "docs/decisions.md"
+      ],
+      "conditional": false,
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-08",
+      "group": "camera",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "摄像复用、ISP、驱动及替换成本",
+      "acceptance": "优先比较单 sensor/ISP 录像+预览、硬件 ISP 配合自研控制标定；暂以 Mini A + SC3336 B 为 P01 候选，GC4653/SC4336 等保留有实证的替换方案。允许满足功能的其他实现。",
+      "verification": "用确切 SKU、软件版本、实际适配/资料与资源条件比较单/双相机和 ISP/驱动路线；注明兼容性尚未实测时的验证与退出条件。",
+      "sources": [
+        "systems/s4-photography/m7-camera/research/camera-integration.md",
+        "systems/s4-photography/m7-camera/research/isp-architecture.md",
+        "prototypes/p01-camera/selection.md",
+        "docs/decisions.md"
+      ],
+      "conditional": false,
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-09",
+      "group": "camera",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "软件替代的等价性",
+      "acceptance": "若本方案声称软件等效替代硬件，须在实际目标工况以相同输出/功能标准及资源成本证明，不把恢复不存在信息当等效。没有此类替代声称时本轮可标不适用；变化重审。",
+      "verification": "列出实际采用的替代并做样片/测量和资源成本对照；若本轮仅原配对照、未提出等效替代，说明原因并可标不适用；后续变更重审。",
+      "sources": [
+        "systems/s4-photography/m7-camera/requirements.md",
+        "systems/s4-photography/m7-camera/research/lens-tradeoffs.md",
+        "systems/s4-photography/m7-camera/research/aperture-exposure.md"
+      ],
+      "conditional": true,
+      "owner": "M7",
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench",
+        "flight"
+      ]
+    },
+    {
+      "id": "ACC-CAM-10",
+      "group": "camera",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "云台、增稳与变焦方案",
+      "acceptance": "双轴、三轴、固定减振+EIS、机械/数字变焦均可比较；不强制光学变焦或高级云台，低成本但损失必须可接受。",
+      "verification": "按实际载荷、指向需求、视场、残余运动、图像质量、重量/功耗及完整成本比较；说明可升级边界。",
+      "sources": [
+        "docs/requirements.md",
+        "systems/s4-photography/m7-camera/requirements.md",
+        "docs/modular-design.md"
+      ],
+      "conditional": false,
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-12",
+      "group": "camera",
+      "kind": "hard",
+      "due_gate": "mission",
+      "title": "摄影持续性与高原强光验证",
+      "acceptance": "摄像模块任务级复用/验收按最终实际任务覆盖持续记录、储存/解码、必要预览、强光高反差、冷/热、振动和异常恢复；P01-E05 建议 40 min 台架持续性仅是候选复用试验，不等同于飞行续航。",
+      "verification": "实际任务配置的原片、记录时长、真实模式、掉帧、存储/资源/温度与异常证据；在本项目运行边界内验证，必要时更换/优化。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "systems/s4-photography/m7-camera/requirements.md",
+        "systems/s4-photography/m7-camera/research/aperture-exposure.md"
+      ],
+      "conditional": false,
+      "owner": "M7",
+      "cascade": false
+    }
+  ]
+}

@@ -7,9 +7,9 @@
   "review_date": "2026-12-29",
   "configuration_refs": [
     "prototypes/p01-camera/purchase-list.csv",
-    "docs/p01-camera-selection.md",
+    "prototypes/p01-camera/selection.md",
     "docs/decisions.md",
-    "prototypes/p01-camera/README.md"
+    "prototypes/p01-camera/work-plan.md"
   ],
   "limitations": "仅用户暂定的非飞行 P01 有线台架候选方案：Mini A + SC3336 B（A M 仅推荐）。未确认订单/到货、实际接口、卡槽/转接、数据线、实物性能；整机 BOM、机载接口、最终任务指标均未冻结。不授权购买、无线发射、安装飞行或宣称合规。",
   "items": [
@@ -20,7 +20,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
@@ -44,7 +44,7 @@
         },
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         }
       ],
       "next_action": ""
@@ -56,7 +56,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "docs/p01-camera-selection.md"
+          "ref": "prototypes/p01-camera/selection.md"
         },
         {
           "type": "quote",
@@ -72,7 +72,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
@@ -112,7 +112,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
@@ -128,11 +128,11 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "docs/camera-requirements.md"
+          "ref": "systems/s4-photography/m7-camera/requirements.md"
         },
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         }
       ],
       "next_action": "E05 测实际文件和帧率/画质，再确认任务最低规格。"
@@ -144,11 +144,11 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "docs/sensor-tradeoffs.md"
+          "ref": "systems/s4-photography/m7-camera/research/sensor-tradeoffs.md"
         },
         {
           "type": "document",
-          "ref": "docs/p01-camera-selection.md"
+          "ref": "prototypes/p01-camera/selection.md"
         }
       ],
       "next_action": "实际读取采集模式与有效画幅，测裁切/画质并明确允许损失。"
@@ -160,7 +160,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "docs/camera-requirements.md"
+          "ref": "systems/s4-photography/m7-camera/requirements.md"
         }
       ],
       "next_action": "有台架后讨论照片需求，记录实际输出能力、模式与原片。"
@@ -172,11 +172,11 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "docs/lens-tradeoffs.md"
+          "ref": "systems/s4-photography/m7-camera/research/lens-tradeoffs.md"
         },
         {
           "type": "document",
-          "ref": "docs/aperture-exposure.md"
+          "ref": "systems/s4-photography/m7-camera/research/aperture-exposure.md"
         }
       ],
       "next_action": "E05 用原配先测视场、曝光、受控运动及强光，明确最终画质标准。"
@@ -188,11 +188,11 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "docs/aperture-exposure.md"
+          "ref": "systems/s4-photography/m7-camera/research/aperture-exposure.md"
         },
         {
           "type": "document",
-          "ref": "docs/p01-camera-selection.md"
+          "ref": "prototypes/p01-camera/selection.md"
         }
       ],
       "next_action": ""
@@ -204,15 +204,15 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "docs/camera-integration.md"
+          "ref": "systems/s4-photography/m7-camera/research/camera-integration.md"
         },
         {
           "type": "document",
-          "ref": "docs/isp-architecture.md"
+          "ref": "systems/s4-photography/m7-camera/research/isp-architecture.md"
         },
         {
           "type": "document",
-          "ref": "docs/p01-camera-selection.md"
+          "ref": "prototypes/p01-camera/selection.md"
         }
       ],
       "next_action": ""
@@ -224,11 +224,11 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
-          "ref": "docs/camera-requirements.md"
+          "ref": "systems/s4-photography/m7-camera/requirements.md"
         }
       ],
       "next_action": ""
@@ -240,11 +240,11 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
-          "ref": "docs/camera-requirements.md"
+          "ref": "systems/s4-photography/m7-camera/requirements.md"
         }
       ],
       "next_action": "E05 测候选持续写入、光照及资源，后续集成后在真实安全任务边界验证。"
@@ -256,7 +256,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
@@ -272,7 +272,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
@@ -292,7 +292,7 @@
         },
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         }
       ],
       "next_action": "付款前确认用户选择、商家付款选项及到手价、随附 FFC、已有卡/读卡和线材。"
@@ -304,7 +304,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
@@ -320,11 +320,11 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
-          "ref": "docs/p01-camera-selection.md"
+          "ref": "prototypes/p01-camera/selection.md"
         }
       ],
       "next_action": ""
@@ -336,7 +336,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "docs/p01-camera-selection.md"
+          "ref": "prototypes/p01-camera/selection.md"
         },
         {
           "type": "quote",
@@ -360,7 +360,7 @@
         },
         {
           "type": "document",
-          "ref": "docs/p01-camera-selection.md"
+          "ref": "prototypes/p01-camera/selection.md"
         }
       ],
       "next_action": "下单前锁定实际商品/选项、厂家配套关系及 PC/线材条件。"
@@ -384,7 +384,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "docs/p01-camera-selection.md"
+          "ref": "prototypes/p01-camera/selection.md"
         },
         {
           "type": "quote",
@@ -408,7 +408,7 @@
         },
         {
           "type": "document",
-          "ref": "docs/p01-camera-selection.md"
+          "ref": "prototypes/p01-camera/selection.md"
         }
       ],
       "next_action": "购前确认 B 模组 SKU、原配镜头与 FFC/匹配选项。"
@@ -436,7 +436,7 @@
         },
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         }
       ],
       "next_action": ""
@@ -492,7 +492,7 @@
         },
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         }
       ],
       "next_action": "按原厂说明断电核查和插接，保存出图日志。"
@@ -508,7 +508,7 @@
         },
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         }
       ],
       "next_action": "确认槽型、手头转接卡/读卡器及实际兼容；可用则不采购读卡器。"
@@ -520,7 +520,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",
@@ -540,7 +540,7 @@
         },
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         }
       ],
       "next_action": "盘点已有支持数据的匹配线材与 USB 供电/接口。"
@@ -556,7 +556,7 @@
         },
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         }
       ],
       "next_action": "按 E01 真实连接和重启验证记录。"
@@ -568,7 +568,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         }
       ],
       "next_action": "开工/购买前确认操作系统、接口/工具、适用台架及安全条件，复用优先。"
@@ -580,7 +580,7 @@
       "evidence": [
         {
           "type": "document",
-          "ref": "prototypes/p01-camera/README.md"
+          "ref": "prototypes/p01-camera/work-plan.md"
         },
         {
           "type": "document",

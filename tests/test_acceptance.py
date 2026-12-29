@@ -1,16 +1,19 @@
 """Tests exercise review logic with synthetic cases, not claimed device measurements."""
 import copy
+import json
+import tempfile
+from pathlib import Path
 import unittest
 
 from tools.check_acceptance import (
-    ROOT, DEFAULT_BASELINE, Invalid, assess, effective_rules, read_json,
+    ROOT, DEFAULT_BASELINE, Invalid, assess, effective_rules, load_baseline, read_json,
     template, validate_baseline,
 )
 
 
 class AcceptanceTests(unittest.TestCase):
     def setUp(self):
-        self.baseline = read_json(DEFAULT_BASELINE)
+        self.baseline = load_baseline(DEFAULT_BASELINE)
         self.proposal = read_json(ROOT / "data/acceptance/p01-proposal.json")
 
     def item(self, review, rid):
@@ -22,6 +25,52 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(profiles["M7"]["state"], "partial")
         self.assertEqual(profiles["P01-BOARD"]["parent"], "P01")
         self.assertEqual(profiles["P01-BOARD"]["state"], "active")
+
+    def test_manifest_fragments_compose_without_duplicate_rows(self):
+        root = read_json(DEFAULT_BASELINE)
+        self.assertGreaterEqual(len(root["includes"]), 2)
+        self.assertFalse(any(r["owner"] == "M7" for r in root["requirements"]))
+        profiles, rules = validate_baseline(load_baseline(DEFAULT_BASELINE))
+        self.assertIn("M7", profiles)
+        self.assertIn("P01-BOARD", profiles)
+        self.assertEqual(len(rules), len({r["id"] for r in self.baseline["requirements"]}))
+        with self.assertRaisesRegex(Invalid, "unresolved"):
+            validate_baseline(root)
+
+    def test_resolved_export_is_also_a_valid_baseline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "resolved.json"
+            path.write_text(json.dumps(self.baseline), encoding="utf-8")
+            self.assertEqual(load_baseline(path), self.baseline)
+            validate_baseline(load_baseline(path))
+
+    def test_duplicate_fragment_rejected(self):
+        root = read_json(DEFAULT_BASELINE)
+        root["includes"].append(root["includes"][0])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "duplicate.json"
+            path.write_text(json.dumps(root), encoding="utf-8")
+            with self.assertRaisesRegex(Invalid, "duplicate"):
+                load_baseline(path)
+
+    def test_outside_fragment_rejected(self):
+        root = read_json(DEFAULT_BASELINE)
+        root["includes"] = ["../other.json"]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "unsafe.json"
+            path.write_text(json.dumps(root), encoding="utf-8")
+            with self.assertRaisesRegex(Invalid, "invalid baseline fragment path"):
+                load_baseline(path)
+
+    def test_duplicate_requirement_across_fragments_rejected(self):
+        root = read_json(DEFAULT_BASELINE)
+        fragment = read_json(ROOT / root["includes"][0])
+        root["requirements"].append(fragment["requirements"][0])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "duplicate-id.json"
+            path.write_text(json.dumps(root), encoding="utf-8")
+            with self.assertRaisesRegex(Invalid, "duplicate id"):
+                validate_baseline(load_baseline(path))
 
     def test_p01_covers_components_without_flight_requirements(self):
         _, included, rules = effective_rules(self.baseline, "P01")

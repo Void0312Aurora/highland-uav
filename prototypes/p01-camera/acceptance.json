@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "P01",
+      "title": "摄像台架（E01–E04）",
+      "level": "prototype",
+      "parent": "M7",
+      "state": "active",
+      "scope_note": "仅有线、PC 供电的非飞行台架；本级可审到 bench。继承当前摄影/成本/模块化相关要求，但整机环境/航拍性能与室外法定手续留在相应父级。E05 另作后续复用验证。",
+      "inherits": [
+        "ACC-CAM-02",
+        "ACC-CAM-03",
+        "ACC-CAM-05",
+        "ACC-CAM-06",
+        "ACC-CAM-07",
+        "ACC-CAM-08",
+        "ACC-CAM-09",
+        "ACC-CAM-12",
+        "ACC-REG-09"
+      ],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-BOARD",
+      "title": "处理板（Mini A/A M）",
+      "level": "component",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-01 / P01-01A 互斥候选；P01-01B 为非本轮备选。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
+      "inherits": [
+        "ACC-CAM-08",
+        "ACC-CAM-02",
+        "ACC-CAM-03"
+      ],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-CAMERA",
+      "title": "SC3336 B 摄像模组（含原配镜头）",
+      "level": "component",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-02；不拆镜头、不把可选 ND 或其他传感器列为基础必需。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
+      "inherits": [
+        "ACC-CAM-03",
+        "ACC-CAM-06",
+        "ACC-CAM-07",
+        "ACC-CAM-08"
+      ],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-SD",
+      "title": "microSD 启动/试验存储",
+      "level": "component",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-03 / P01-03A 互斥；已有兼容空卡可复用。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-FFC",
+      "title": "原厂配套相机排线",
+      "level": "component",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-06；配套确认，无独立已核实价格。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-READER",
+      "title": "microSD 读卡方式",
+      "level": "support",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-04；用户已有电脑 SD 槽，是否有可用 microSD 转接/读卡方式仍待盘点。 这是可复用试验条件，不计为机载组件。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-USB",
+      "title": "USB 数据线及供电连接",
+      "level": "support",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-05；支持数据的兼容线材先复用，缺则购。 这是可复用试验条件，不计为机载组件。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-HOST",
+      "title": "已有 PC 与安全台架",
+      "level": "support",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-13 及已有电脑；仅与首轮安全运行有关，其他工具按需借用。 这是可复用试验条件，不计为机载组件。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ACC-CAM-01",
+      "group": "camera",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "M7 基本相机链路",
+      "acceptance": "P01-E01–E04：能够启动和调试，连续观察真实画面至少 60 s，板端录制至少 60 s 并完整回放，两次独立的完整流程可复现。记录实际模式、异常和版本；只在 PC 录流不满足本关。",
+      "verification": "镜像/版本、连接、采集与本地文件元数据、样片、日志与重复记录；60 s 是入门台架验收，不是任务续航。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "systems/s4-photography/m7-camera/requirements.md"
+      ],
+      "conditional": false,
+      "owner": "P01",
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-P01-01",
+      "owner": "P01",
+      "group": "p01",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "P01 的台架组合及依赖",
+      "acceptance": "仅搭建独立有线摄影台架；原配匹配相机、处理板、专用 microSD、原配排线、已有 PC 及确有需要的连接/供电工具。不得以本轮拟购或出图宣称整机、无线链路、云台或航空器合规已通过。",
+      "verification": "引用 P01/采购表与组件 profile，写明本轮版本/候选和完整依赖、预算、非飞行边界；当前软硬件选项尚未实际确认。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/selection.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-P01-02",
+      "owner": "P01",
+      "group": "p01",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "付款前关闭采购条件",
+      "acceptance": "确认购入的具体选项、卖家/到手价及配送、原配 FFC、可用空卡、已有读卡方式及数据线/PC 供电。可复用项先盘点、互斥项二选一，未知规格附件不买。",
+      "verification": "实际订单前 SKU/报价/包装与复用清单；用户确认本轮所选版本和费用。未完成可讨论候选，不标记可下单。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-P01-03",
+      "owner": "P01",
+      "group": "p01",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "台架运行安全与记录",
+      "acceptance": "非飞行台架：遵照板卡供电和烧录要求，稳固绝缘、断电插拔原配 FFC、专用空卡避免破坏现有数据；记录固件、真实模式、日志和文件。没有旋翼/电池/室外飞行试验。",
+      "verification": "台架设备/连接检查、镜像与校验（可取得时）、记录入口与 E01–E04 原始结果；未执行保留待验证。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "data/prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench",
+        "inspection"
+      ]
+    },
+    {
+      "id": "ACC-P01-04",
+      "owner": "P01",
+      "group": "p01",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "E05 复用/淘汰计划",
+      "acceptance": "完成 E01–E04 后按实际问题开展 E05：尝试 1080p30 与预览共存、候选 40 min 持续写入、强光/运动及原配光学、实际尺寸/质量/功耗等；测量不足不宣称可直接装机，不为待选配件预支。",
+      "verification": "以已有 E05 任务为后续验证计划并在审查中说明何时触发复用、软件改进或替换；不要求采购前完成实测。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "prototypes/p01-camera/selection.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-BOARD-01",
+      "owner": "P01-BOARD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "处理板候选配置",
+      "acceptance": "明确实物 SKU/版本、RAM、启动存储、相机接口、USB 供电/调试、官方采集/ISP/编码路径。当前为 Mini A 无 Flash 64 MB RV1103；A M（预焊排针）仅是推荐选项，裸板 A 互斥，B 不纳入本轮。",
+      "verification": "厂家型号/官方配套资料及所选商品精确报价；明确 Mini A 需 microSD 启动、兼容证据是厂商资料而非本项目实测。",
+      "sources": [
+        "prototypes/p01-camera/selection.md",
+        "systems/s4-photography/m7-camera/research/camera-integration.md",
+        "systems/s4-photography/m7-camera/research/isp-architecture.md",
+        "prototypes/p01-camera/purchase-list.csv"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-BOARD-02",
+      "owner": "P01-BOARD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "实际处理板选项与连接",
+      "acceptance": "付款前确认 A/A M 具体商品、是否板载 Flash/排针、供货、SD 启动、实际相机接口与供电/USB连接条件。若换板或不同硬件修订重新核对相机与镜像。",
+      "verification": "卖家商品选项、厂商匹配说明、实际 PC/数据配套与到手价；记录订单前确认，不采用未验证的跨板接口。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/selection.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-BOARD-03",
+      "owner": "P01-BOARD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "板卡启动/调试及实际处理能力",
+      "acceptance": "实际板卡完成 E01 启动、终端连接、版本/资源查询及重启再连接；通过 E02/E03 对匹配传感器实际采集、ISP/编码/板端保存通路，保存真实模式和异常。64 MB/宣传规格不是实测双流或画质证明。",
+      "verification": "板卡硬件/镜像版本，启动及调试日志，采集/编码日志、文件/样片、可取得的资源数据；P01 入门级验证不证明 1080p30 或任务时长。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "systems/s4-photography/m7-camera/research/isp-architecture.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-DEV-CAM-01",
+      "owner": "P01-CAMERA",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "摄像模组候选与原配光学",
+      "acceptance": "明确传感器、完整模组/镜头和实际处理板配套。当前为 Luckfox SC3336 3MP Camera (B) SKU 25553，原配手动对焦 F2.0，厂商 2304×1296 参考模式；暂不换镜头、增添 ND 或宣称实物螺纹可更换。",
+      "verification": "原配模组/厂家适配、镜头规格、具体报价与候选限制；说明实际画幅、帧率、镜头尺寸和画质须经后验。",
+      "sources": [
+        "prototypes/p01-camera/selection.md",
+        "systems/s4-photography/m7-camera/research/aperture-exposure.md",
+        "systems/s4-photography/m7-camera/research/camera-integration.md",
+        "prototypes/p01-camera/purchase-list.csv"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-CAM-02",
+      "owner": "P01-CAMERA",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "实际相机版本、镜头、排线",
+      "acceptance": "付款前确认是 B 模组 SKU 25553、原配完整镜头、与所选 Mini A 的原厂匹配连接和随附 FFC/价格；若选项或光学结构不同则重审。",
+      "verification": "卖家/厂家确认信息、匹配文档及实际采购组合；不把 A 模组、裸传感器或未确认独立镜头当 B 完整模组。",
+      "sources": [
+        "prototypes/p01-camera/selection.md",
+        "prototypes/p01-camera/purchase-list.csv"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-CAM-03",
+      "owner": "P01-CAMERA",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "真实出图与基本可辨识图像",
+      "acceptance": "按原配组件和厂商驱动/IQ 出图，E02 连续观察真实可辨识画面至少 60 s；确认识别/采集模式、常见光照及异常，从冷启动重复检查。强光雪景、运动/原生分辨率等任务级摄影指标留 E05 及后续。",
+      "verification": "采集/ISP 日志、实际模式/版本、样片、时间与重复记录；不得只用产品规格、插值或宣传样片作通过证据。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "systems/s4-photography/m7-camera/requirements.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-DEV-SD-01",
+      "owner": "P01-SD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "microSD 候选与实际用途",
+      "acceptance": "明确 microSD 格式、容量、原厂启动路径、本地录像用途及现有读卡方式；当前 32 GB 宏碁 MSC100 BL.9BWWA.335 为具体拟购例（可复用兼容空卡或互斥备选），不得由全尺寸 SD 直接推定可插板卡。",
+      "verification": "候选商品规格/报价、启动说明及包含/互斥/已有设备清单；实际容量和写入能力待测。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-SD-02",
+      "owner": "P01-SD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "确认存储卡实际选项",
+      "acceptance": "优先确认/复用确有的可用实验空 microSD，或确认新卡精确型号、可靠来源与到手价、兼容读卡方式。明确启动镜像及实验存储需求，误购的全尺寸 SD 不计为可用。",
+      "verification": "记录实际选择、规格、兼容读写/复用盘点和采购确认；不改变用户其他存储数据。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-SD-03",
+      "owner": "P01-SD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "启动与板端持续录像可回放",
+      "acceptance": "使用专用实验卡核对真实可用容量、启动、可写目录与剩余空间；E03 在板端生成至少 60 s 文件可完整回放，E04 重复。实际记录速率/大小/错误，不能用卡速标称代替测试；40 min 与异常恢复留 E05。",
+      "verification": "实际卡/镜像、容量与写入/媒体元数据、回放及重复记录，明确异常。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-DEV-FFC-01",
+      "owner": "P01-FFC",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "原厂匹配 FFC 与配套计价",
+      "acceptance": "采购前向卖家确认 SC3336 B 包含与 Mini A 匹配的原厂 FFC，或核对明确匹配的替代件；未确定引脚/方向/规格不买独立排线，随附件不重复计价。",
+      "verification": "卖家包装确认和厂商配套说明/规格；实际兼容性留到到货及出图验证。",
+      "sources": [
+        "prototypes/p01-camera/selection.md",
+        "prototypes/p01-camera/purchase-list.csv"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-FFC-02",
+      "owner": "P01-FFC",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "实物排线正常连接",
+      "acceptance": "到货确认配套排线端口、插接方向和外观，断电按官方说明安装，合理支撑、避免拉扯/强插；实际相机识别和稳定出图。",
+      "verification": "实物核查记录及 E02 识别/出图日志；相同物理外观不能替代匹配证明。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md",
+        "docs/modular-design.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-KIT-READER-01",
+      "owner": "P01-READER",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "读卡方式：已有 SD 槽优先复用",
+      "acceptance": "确认已有电脑 SD 卡槽是否可通过兼容 microSD-to-SD 转接卡或直接读写 microSD；验证实际可用则不新购读卡器。仅缺适用方案才选可兼容读卡器并核价。",
+      "verification": "记录电脑接口、转接卡/读卡器的实际库存、兼容性核对与复用结论；用户说有 SD 槽，不等于已确认 microSD 适配。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-KIT-READER-02",
+      "owner": "P01-READER",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "可安全烧录和读回实验卡",
+      "acceptance": "选定的读卡方式可识别专用 microSD、正确选择目标并完成镜像烧录/必要读回；不得选错盘或覆盖个人数据。",
+      "verification": "实际设备、识别/烧录记录、校验或读回结果（适用时）。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-KIT-USB-01",
+      "owner": "P01-USB",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "USB 连接：数据线与供电",
+      "acceptance": "按实际 PC 与处理板端口、厂商供电要求确认可用供电与支持数据的 USB 线；优先复用已有，不按线材外观或仅充电能力推定兼容，仅缺适用线才买。",
+      "verification": "实际 PC 口、可用线材/数据能力、供电规格和购买/复用确认；拟购参考 FIT0641 仅为条件备选。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-KIT-USB-02",
+      "owner": "P01-USB",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "实际 USB 上电/调试可靠性",
+      "acceptance": "选定连接按板卡要求稳定供电并建立实际 USB 调试/必要虚拟网络连接，重启后可再次连接；避免未知适配器/电源，不因预览连接异常而改变安全条件。",
+      "verification": "实际 USB 口/供电和连接设备记录、E01 日志、重启/异常记录。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-KIT-PC-01",
+      "owner": "P01-HOST",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "已有电脑与安全台架准备",
+      "acceptance": "确认已有 PC 的操作系统、必要镜像/调试工具、接口、实验数据空间，稳固绝缘台面和供电条件满足 P01。缺项有明确的低成本处理方式，不增购不必要的工具。",
+      "verification": "实际 PC 环境、适用参考资料、可用物品/条件盘点；无需公开个人设备序列或账号。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-KIT-PC-02",
+      "owner": "P01-HOST",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "实际 PC 预览/回放及版本记录",
+      "acceptance": "已有 PC 能与板端建立适用调试/本地预览连接、完整回放实际板端录像，记录工具版本和异常；不用全局关闭防火墙等不必要的风险操作。",
+      "verification": "E01–E04 PC 环境、播放结果、真实文件元数据及日志。",
+      "sources": [
+        "prototypes/p01-camera/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    }
+  ]
+}

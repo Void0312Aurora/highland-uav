@@ -1,12 +1,12 @@
 # P01 · 摄像硬件初选、淘汰性审查与 DIY 扩展
 
-2026-12-29：**用户同意暂定 Luckfox Pico Mini A + Luckfox SC3336 3MP Camera (B) 作为首批拟购组合。** 助手推荐 Mini A 的预焊排针选项 Mini A M，裸板 A 是互斥的更便宜选择；尚未确认最终商品订单、付款、到货、样片或性能。具体机载接口和整机 BOM 未冻结。[采购清单与实验步骤](../prototypes/p01-camera/README.md) 是实际执行入口。
+2026-12-29：**用户同意暂定 Luckfox Pico Mini A + Luckfox SC3336 3MP Camera (B) 作为首批拟购组合。** 助手推荐 Mini A 的预焊排针选项 Mini A M，裸板 A 是互斥的更便宜选择；尚未确认最终商品订单、付款、到货、样片或性能。具体机载接口和整机 BOM 未冻结。[采购清单与实验步骤](README.md) 是实际执行入口。
 
 这不是为了演示而另买一套日后注定淘汰的设备。P01 目标是以**有机会直接成为最终实用摄影模块**的低价商品建立基线；先做淘汰性审查，再采购；能满足后续实测要求则直接沿用，不满足才修改软件、局部替换或升级。若必须升级处理板或传感器，尽量保留另一端、配件、代码和测试数据；不保证实物一定可跨平台复用。正常出图只是第一关，不等于可上机，更不等于已满足高原旅拍性能。
 
 ## 1. 首批选型的淘汰性审查
 
-继承 [摄影需求](camera-requirements.md)、[传感器规格](sensor-tradeoffs.md)、[光学方案](lens-tradeoffs.md)、[D6 曝光与 ND](aperture-exposure.md)、[D7 采集和驱动](camera-integration.md)、[M7.3 D1 ISP](isp-architecture.md)，不重新冻结其中的研究指标。
+继承 [摄影需求](../../systems/s4-photography/m7-camera/requirements.md)、[传感器规格](../../systems/s4-photography/m7-camera/research/sensor-tradeoffs.md)、[光学方案](../../systems/s4-photography/m7-camera/research/lens-tradeoffs.md)、[D6 曝光与 ND](../../systems/s4-photography/m7-camera/research/aperture-exposure.md)、[D7 采集和驱动](../../systems/s4-photography/m7-camera/research/camera-integration.md)、[M7.3 D1 ISP](../../systems/s4-photography/m7-camera/research/isp-architecture.md)，不重新冻结其中的研究指标。
 
 | 审查项 | Mini A + SC3336 B 的现有依据 | 决策边界 |
 |---|---|---|
@@ -28,7 +28,7 @@
 | SC4336 + RV1103 | 4 MP 候选；参考 SDK 中发现驱动/设备树/IQ，芯片标称 1440p30 | 所查驱动声明 1440p25；找不到可靠的具体单件模组报价/适配证据。价格仍为空，非零；不以 SC4336P/H 替代 |
 | MIS5001 A + RV1106 | 先前 Pico Pro（¥199.98 系列起价）+ MIS5001 A（¥66.66）参考组合 ¥266.64；较高像素与内存 | 增量成本较大；待低价基线真实资源、画质、裁切或环境测试暴露瓶颈再比较 |
 
-详细比较、原始独立报价和限制分别见 [D7](camera-integration.md)、[ISP 比较](isp-architecture.md) 和 [sensor-quotes.csv](../hardware/sensor-quotes.csv)。以上旧候选报价沿用此前查证口径，并非本轮全部重新询价；不把互斥候选或未购得的适配成本加进本轮预算。
+详细比较、原始独立报价和限制分别见 [D7](../../systems/s4-photography/m7-camera/research/camera-integration.md)、[ISP 比较](../../systems/s4-photography/m7-camera/research/isp-architecture.md) 和 [sensor-quotes.csv](../../systems/s4-photography/m7-camera/hardware/sensor-quotes.csv)。以上旧候选报价沿用此前查证口径，并非本轮全部重新询价；不把互斥候选或未购得的适配成本加进本轮预算。
 
 ## 2. Mini A / B、Flash 与排针决策
 
@@ -65,7 +65,7 @@
 
 ### 为什么无 ND 先购，仍保留 ND 扩展
 
-[D6](aperture-exposure.md) 以固定光圈、手动对焦、电子快门及增益为基本方案。雪地高亮及高反差是风险，**ND 是降低入射光通量的工具，而非扩大传感器动态范围或恢复已剪裁亮部**。例如在 EV100=16、F2.0、等效 ISO100 的假设下，不加滤镜的理论曝光时间约 1/16384 s；希望用 1/250 s 时所需约 64 倍减光（ND64）。这只是理想曝光模型，非 SC3336 实际最短快门、ISO 标定、光照或所需档位。若最短**有效**曝光和最低增益仍有必须保留的高光剪裁，或需要特定的曝光时长才引入可拆式 ND，比较 ND32/64 或其他实测所需倍率。阴天/黄昏可拆下，避免永久损失进光。ND 不应覆盖有效视场、造成明显暗角/反射/色偏或增加脱落风险；高反差阴影同时变暗，不以一片 ND 替代 HDR、曝光策略和传感器选择。
+[D6](../../systems/s4-photography/m7-camera/research/aperture-exposure.md) 以固定光圈、手动对焦、电子快门及增益为基本方案。雪地高亮及高反差是风险，**ND 是降低入射光通量的工具，而非扩大传感器动态范围或恢复已剪裁亮部**。例如在 EV100=16、F2.0、等效 ISO100 的假设下，不加滤镜的理论曝光时间约 1/16384 s；希望用 1/250 s 时所需约 64 倍减光（ND64）。这只是理想曝光模型，非 SC3336 实际最短快门、ISO 标定、光照或所需档位。若最短**有效**曝光和最低增益仍有必须保留的高光剪裁，或需要特定的曝光时长才引入可拆式 ND，比较 ND32/64 或其他实测所需倍率。阴天/黄昏可拆下，避免永久损失进光。ND 不应覆盖有效视场、造成明显暗角/反射/色偏或增加脱落风险；高反差阴影同时变暗，不以一片 ND 替代 HDR、曝光策略和传感器选择。
 
 ### 逐级替换，而非预购所有接口
 
@@ -77,7 +77,7 @@
 | L3 相机子模组 | 处理板、上层软件（若资源及接口匹配） | 比较 GC4653、SC4336 等；重新查 FPC、电压、复位、时钟、lane、驱动/设备树/IQ、数据吞吐与画质；相同接口外形不代表引脚匹配 |
 | L4 处理板或整个摄影载荷 | 上层功能边界、测试方法及可复用的配件 | 在内存、双流、环境或稳定性能不足时升级。接口适配、功能回归、电源、安装/重心及故障隔离重新验证 |
 
-实际测量前不购买通用 M12 镜头、所谓通用 ND 卡座、长排线或自行制板。实物先从外部测量与拍照记录，断电再接拆相机；不碰感光芯片、滤光片表面及导电孔，不提前动原厂固定件。遵循 [模块化原则](modular-design.md)。
+实际测量前不购买通用 M12 镜头、所谓通用 ND 卡座、长排线或自行制板。实物先从外部测量与拍照记录，断电再接拆相机；不碰感光芯片、滤光片表面及导电孔，不提前动原厂固定件。遵循 [模块化原则](../../docs/modular-design.md)。
 
 ## 4. DIY 社区与改装案例（可追溯证据）
 
@@ -93,10 +93,10 @@
 | [FeelVision 机械设计文件](https://github.com/FeelVision/Hardware-Design-Files)、[装配说明](https://feelvision.github.io/user-guide/hardware-setup/) | Mini B 与 SC3336 的外壳/夹持组装案例，公开 OpenSCAD/STL 设计文件 | 自己设计保护与固定结构的参考，非 Mini A M 实物兼容性证明；许可/文件及实际测量待核实，不直接收入本仓库 |
 | [幸狐论坛：Mini A 录像讨论](https://forums.luckfox.com/viewtopic.php?t=1003)，2024-08 | 用户反馈运行低分辨率录像（640×480、20 fps），工程师提示资源限制 | 给 P01 连续录像及内存实测提供排查线索；并非 1080p30、双流或高原长时间录像的验证 |
 
-优先使用 [幸狐官方论坛](https://forums.luckfox.com/)、[Luckfox Pico SDK 及 Issues](https://github.com/LuckfoxTECH/luckfox-pico)、[RKMPI 示例](https://github.com/LuckfoxTECH/luckfox_pico_rkmpi_example) 解决软硬件基线问题，机械设计或自制 PCB 再参考上述案例及立创开源平台。项目仅链接第三方资料、记录自己的结论，不复制未核实许可的代码、模型、图片或固件，遵循[本项目 MIT 许可的边界](../LICENSE)。
+优先使用 [幸狐官方论坛](https://forums.luckfox.com/)、[Luckfox Pico SDK 及 Issues](https://github.com/LuckfoxTECH/luckfox-pico)、[RKMPI 示例](https://github.com/LuckfoxTECH/luckfox_pico_rkmpi_example) 解决软硬件基线问题，机械设计或自制 PCB 再参考上述案例及立创开源平台。项目仅链接第三方资料、记录自己的结论，不复制未核实许可的代码、模型、图片或固件，遵循[本项目 MIT 许可的边界](../../LICENSE)。
 
 ## 5. 采购之后的继续投入条件
 
 - P01-E01–E04：先用原配硬件与镜像验证启动、实际出图、板端记录与回放/重复性。一份官方 SDK 参考 `300w.ini`（查阅版本 [`9765a709...`](https://github.com/LuckfoxTECH/luckfox-pico/tree/9765a709db7dc0732a53f1665e0c0f0074764ec7)）配置 2304×1296 主流 25 fps、704×576 子流，并打开 RTSP，但文件存储段默认关闭；这是参考配置证据，不是 Mini A 支持某帧率及双流落盘的实测结果。记录实际预览、编码与写入配置，必要时在适用 SDK 中自行实现最小文件输出。
-- P01-E05：完成基本链路后，按 [P01 复用/淘汰验证](../prototypes/p01-camera/README.md#d-复用与升级的下一阶段验证) 量化 1080p30 及预览共存的资源、连续录像、强光曝光、光学/裁切、机械外廓与重启恢复。40 分钟仅为覆盖当前候选航拍时长上限的建议台架测试，并非已确认的飞行要求。建立样片/故障/温度/质量/功耗数据，不把规格表变成合格结论。
+- P01-E05：完成基本链路后，按 [P01 复用/淘汰验证](work-plan.md#d-复用与升级的下一阶段验证) 量化 1080p30 及预览共存的资源、连续录像、强光曝光、光学/裁切、机械外廓与重启恢复。40 分钟仅为覆盖当前候选航拍时长上限的建议台架测试，并非已确认的飞行要求。建立样片/故障/温度/质量/功耗数据，不把规格表变成合格结论。
 - 若画质和稳定性可接受、集成有余量，直接保留本批设备为下一阶段摄影载荷候选，先研究 P03 预览、P04 增稳和自定义软件。若确认资源不足、无安全存储/通信方案、强光/低温/运动画质无法满足要求，则优先改软件/结构、再比较 B 或其他传感器/处理板的最小更换成本；在记录实测依据后经用户确认再追加采购。整机飞行或高原验证需另行规划。

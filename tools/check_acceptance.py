@@ -44,6 +44,44 @@ def read_json(path):
         return json.load(f)
 
 
+def load_baseline(path=DEFAULT_BASELINE):
+    """Load the root manifest plus module/prototype fragments; do not mutate sources.
+
+    Include paths are repository-relative, and fragments only contribute rows.
+    The existing fully resolved schema is also accepted for standalone exports.
+    """
+    manifest = read_json(path)
+    require(isinstance(manifest, dict), "baseline must be an object")
+    includes = manifest.get("includes", [])
+    require(isinstance(includes, list) and all(filled(x) for x in includes),
+            "baseline includes must be a list of repository-relative JSON paths")
+    profiles = manifest.get("profiles")
+    rules = manifest.get("requirements")
+    require(isinstance(profiles, list) and isinstance(rules, list),
+            "baseline must have profiles and requirements lists")
+    base = {k: v for k, v in manifest.items() if k != "includes"}
+    base["profiles"], base["requirements"] = list(profiles), list(rules)
+    seen = {Path(path).resolve()}
+    for ref in includes:
+        rel = Path(ref)
+        require(not rel.is_absolute() and ".." not in rel.parts and rel.suffix == ".json",
+                f"invalid baseline fragment path: {ref}")
+        fragment_path = (ROOT / rel).resolve()
+        require(fragment_path.is_relative_to(ROOT) and fragment_path not in seen,
+                f"duplicate or out-of-repository baseline fragment: {ref}")
+        seen.add(fragment_path)
+        fragment = read_json(fragment_path)
+        require(isinstance(fragment, dict)
+                and set(fragment) == {"schema_version", "profiles", "requirements"}
+                and fragment["schema_version"] == manifest.get("schema_version"),
+                f"invalid fragment schema: {ref}")
+        require(isinstance(fragment["profiles"], list) and isinstance(fragment["requirements"], list),
+                f"invalid fragment rows: {ref}")
+        base["profiles"].extend(fragment["profiles"])
+        base["requirements"].extend(fragment["requirements"])
+    return base
+
+
 def check_date(value, label):
     try:
         require(filled(value) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value), f"{label}: missing/invalid date")
@@ -65,6 +103,7 @@ def unique_index(rows, label):
 
 def validate_baseline(base):
     require(isinstance(base, dict), "baseline must be an object")
+    require("includes" not in base, "unresolved baseline manifest; use load_baseline")
     require(base.get("schema_version") == 1, "unsupported schema_version")
     require(filled(base.get("baseline_id")) and filled(base.get("revision")), "missing baseline id/revision")
     check_date(base.get("as_of"), "baseline as_of")
@@ -225,6 +264,17 @@ def assess(base, review):
     }
 
 
+def profile_tree(profiles, pid="PROJECT", depth=0):
+    """Render the hierarchy in natural ID order, independent of fragment order."""
+    yield depth, profiles[pid]
+    children = sorted(
+        (p["id"] for p in profiles.values() if p["parent"] == pid),
+        key=lambda value: re.sub(r"\d+", lambda m: m.group().zfill(8), value),
+    )
+    for child in children:
+        yield from profile_tree(profiles, child, depth + 1)
+
+
 def print_assessment(result, base):
     _, rules = validate_baseline(base)
     print(f"{result['result']} | {result['profile']} / {result['gate']} | {result['configuration_id']}")
@@ -248,10 +298,15 @@ def main():
     parser.add_argument("--baseline", type=Path, default=DEFAULT_BASELINE)
     parser.add_argument("--template", nargs=2, metavar=("PROFILE", "GATE"))
     parser.add_argument("--configuration-id")
+    parser.add_argument("--resolved", action="store_true", help="emit the validated, fully merged baseline JSON")
     args = parser.parse_args()
     try:
-        base = read_json(args.baseline)
+        base = load_baseline(args.baseline)
         profiles, rules = validate_baseline(base)
+        if args.resolved:
+            require(args.review is None and args.template is None, "--resolved cannot be combined with a review or template")
+            print(json.dumps(base, ensure_ascii=False, indent=2))
+            return 0
         if args.template:
             require(args.review is None, "template and review are mutually exclusive")
             require(filled(args.configuration_id), "--template requires --configuration-id")
@@ -262,9 +317,10 @@ def main():
             print_assessment(result, base)
             return 1 if result["result"] in {"FAILED", "BLOCKED"} else 0
         print(f"VALID {base['baseline_id']} v{base['revision']} — {len(rules)} requirements, {len(profiles)} profiles")
-        for p in profiles.values():
+        for depth, p in profile_tree(profiles):
             owned = sum(r["owner"] == p["id"] for r in rules.values())
-            print(f"  {p['id']:12} {p['state']:8} local={owned:2} parent={p['parent'] or '-'} {p['title']}")
+            label = "  " * depth + p["id"]
+            print(f"  {label:20} {p['state']:8} local={owned:2} {p['title']}")
         return 0
     except (Invalid, OSError, ValueError, TypeError, KeyError) as exc:
         print(f"INVALID: {exc}", file=sys.stderr)
