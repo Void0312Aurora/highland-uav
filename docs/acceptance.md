@@ -66,4 +66,4 @@ python3 -m unittest discover -s tests
 
 输出 JSON 模板可另存于 [data/acceptance/](../data/acceptance/README.md)。真实流程使用有版本的实际配置/报价及实验路径；`outdoor` 和 `mission` 另需运行/任务记录 ID。检查器仅检查结构、对象/父子覆盖、要求状态/证据引用是否齐全及阶段阻塞规则，**不验证文件中的工程数据、证据真实性、实际设备能力、许可证或法律适用性**。
 
-当前已填 [P01 候选方案审查](../data/acceptance/p01-proposal.json)，只基于已有公开资料、用户暂定候选及待购方案。没有实物到货/连接/运行、实验或监管审批结果。当前步骤仍是确认 A/A M 及相机包装、现有卡槽/卡/线材/PC 条件和到手价，然后按用户决定采购和实际测试。
+当前已填 [P01 候选方案审查](../data/acceptance/p01-proposal.json) 与 [采购关复核](../data/acceptance/p01-purchase.md)（[JSON 记录](../data/acceptance/p01-purchase.json)）。采购关 BLOCKED 只因当前实际购前条件待核；尚未到期的台架、任务验证不阻塞采购。没有实物到货/连接/运行、实验或监管审批结果。当前步骤仍是确认 A/A M 及相机包装、现有卡槽/卡/线材/PC 条件和到手价，然后按用户决定采购和实际测试。

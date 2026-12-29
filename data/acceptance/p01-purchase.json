@@ -1,0 +1,803 @@
+{
+  "baseline_id": "HUA-ACCEPTANCE",
+  "baseline_revision": "0.1",
+  "configuration_id": "P01-CANDIDATE-2026-12-29-v01",
+  "profile_id": "P01",
+  "gate": "purchase",
+  "review_date": "2026-12-29",
+  "configuration_refs": [
+    "prototypes/p01-camera/purchase-list.csv",
+    "prototypes/p01-camera/selection.md",
+    "docs/decisions.md",
+    "prototypes/p01-camera/work-plan.md",
+    "data/acceptance/p01-purchase.md",
+    "data/acceptance/p01-proposal.json"
+  ],
+  "limitations": "P01 采购关的公开资料复核，配置与候选版本未变：Mini A + SC3336 B（A M 推荐，实际商品待用户选择）。未取得实际买家/卖家的选项、订单前包装、到手价/配送、空卡/槽/线材/PC 条件确认；未付款、未到货、未跑实物。采购硬项待确认，不能下单。仅非飞行有线台架，不证明 M7/整机、任务环境性能或航空器合规；不冻结最终接口/型号。",
+  "items": [
+    {
+      "id": "ACC-PRJ-01",
+      "status": "pass",
+      "rationale": "当前采购关仍限独立有线摄影台架；配置版本不变，工作范围、依赖、后续实测边界、互斥/复用清单可追溯。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "decision",
+          "ref": "docs/decisions.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-PRJ-02",
+      "status": "pass",
+      "rationale": "仅资料与报价口径通过：核心 A M+B 98.90 元，裸板 A+B 93.90 元；新卡 MSC100 23.90 元，核心加新卡 122.80/117.80 元；读卡器/数据线都缺时沿用前次工具参考价 145.80/140.80 元；不含运税。随附 FFC 未独立报价，未确认到手价、实际用户库存和订单（购前硬项另列）。",
+      "evidence": [
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Mini-Linux-RV1103-Rockchip/Luckfox-Pico-Mini-A-Soldered.html"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Mini-Linux-RV1103-Rockchip/Luckfox-Pico-Mini-A.html"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Camera-SC3336-3MP-B/SC3336-3MP-Camera-B.html"
+        },
+        {
+          "type": "quote",
+          "ref": "https://item.jd.com/product/fduxsRhppu-facVpHQNvsA.html"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-PRJ-03",
+      "status": "reviewed",
+      "rationale": "无需重复研究核心候选，原配 Mini A + SC3336 B 作为可复用候选；A M 的 5 元调试便利与 A 裸板二选一、Mini B 暂缓；优先复用空卡/读卡/线材和 PC。宏碁 MSC100 工作温度不能覆盖 −10°C 任务参考，缺卡才核实低温性价比或仅作暖环境台架卡。实际 E05 结果决定优化、替换和备件。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/selection.md"
+        },
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.acerstorage.com/products/memory-card/msc100-microsd-card/"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-PRJ-04",
+      "status": "pending",
+      "rationale": "官方配套和局部连接有资料，实际接口、环境版本和兼容/回归均未验。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "docs/modular-design.md"
+        }
+      ],
+      "next_action": "确定实际硬件和镜像后记录相关接口、版本及 E01–E04；后续机载边界另定。"
+    },
+    {
+      "id": "ACC-PRJ-05",
+      "status": "pass",
+      "rationale": "公开资料和网页参考价均标明来源及限制；未有卖家实际确认、订单、到货或台架数据。保持报价与实测分开，实际订单等私有信息不得公开，不复制第三方 SDK。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-CAM-01",
+      "status": "pending",
+      "rationale": "E01–E04 尚无实际执行、出图或录像结果。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        }
+      ],
+      "next_action": "设备及条件确认后执行 E01–E04，保存台架及重复记录。"
+    },
+    {
+      "id": "ACC-CAM-02",
+      "status": "pending",
+      "rationale": "1080p30 为候选成片指标；真实录制模式/帧率及样片缺失。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/requirements.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        }
+      ],
+      "next_action": "E05 测实际文件和帧率/画质，再确认任务最低规格。"
+    },
+    {
+      "id": "ACC-CAM-03",
+      "status": "pending",
+      "rationale": "SC3336 B 宣传约 3 MP、理想裁切参考已讨论，真实有效像素及画质未测。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/research/sensor-tradeoffs.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/selection.md"
+        }
+      ],
+      "next_action": "实际读取采集模式与有效画幅，测裁切/画质并明确允许损失。"
+    },
+    {
+      "id": "ACC-CAM-05",
+      "status": "pending",
+      "rationale": "照片优先级、实际输出和样片仍未知。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/requirements.md"
+        }
+      ],
+      "next_action": "有台架后讨论照片需求，记录实际输出能力、模式与原片。"
+    },
+    {
+      "id": "ACC-CAM-06",
+      "status": "pending",
+      "rationale": "HFOV 等为此前研究参考，原配真实视场、强光和运动图像未测。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/research/lens-tradeoffs.md"
+        },
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/research/aperture-exposure.md"
+        }
+      ],
+      "next_action": "E05 用原配先测视场、曝光、受控运动及强光，明确最终画质标准。"
+    },
+    {
+      "id": "ACC-CAM-07",
+      "status": "reviewed",
+      "rationale": "当前原配固定光圈 F2.0、手动对焦、无 ND/AF/可变光圈执行器；比较过 ND 增量及光学限制，后续用实际画面决定，未购买滤镜。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/research/aperture-exposure.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/selection.md"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-CAM-08",
+      "status": "reviewed",
+      "rationale": "当前单相机+RV1103 官方 ISP/编码基线；比较过 GC4653、SC4336、Mini B 等候选与成本、驱动/ISP 适配和资源限制。实际双流及机载适配未验证。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/research/camera-integration.md"
+        },
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/research/isp-architecture.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/selection.md"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-CAM-09",
+      "status": "not_applicable",
+      "rationale": "本轮以原配镜头/匹配 ISP 建立对照，不声称某软件已实现光学变焦、机械增稳或其他硬件的等价替代。提出此类替代时重新审查。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/requirements.md"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-CAM-12",
+      "status": "pending",
+      "rationale": "未有连续摄影、高原强光或实际任务运行证据。P01 只安排入门台架和后续 E05。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "systems/s4-photography/m7-camera/requirements.md"
+        }
+      ],
+      "next_action": "E05 测候选持续写入、光照及资源，后续集成后在真实安全任务边界验证。"
+    },
+    {
+      "id": "ACC-REG-09",
+      "status": "not_applicable",
+      "rationale": "本配置仅本地 USB/PC 有线台架，不包含飞行无线发射/图传设备；P03 无线等实际配置届时重审。本结论不豁免整机、无线设备或飞行法规。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "docs/compliance.md"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-P01-01",
+      "status": "pass",
+      "rationale": "方案图和清单覆盖摄像、处理、microSD、原配 FFC 与必要辅助连接；弱耦合且明确不飞行、无电池/旋翼。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-P01-02",
+      "status": "pending",
+      "rationale": "已复核 A M/A、SC3336 B 具体商品、配套说明和参考标价；A M/A 仍未获用户实际选择，卖家实包、到手价/配送、实际空卡及读卡/数据线/PC 供电均未确认。整体采购未关闭。",
+      "evidence": [
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Mini-Linux-RV1103-Rockchip/Luckfox-Pico-Mini-A-Soldered.html"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Mini-Linux-RV1103-Rockchip/Luckfox-Pico-Mini-A.html"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Camera-SC3336-3MP-B/SC3336-3MP-Camera-B.html"
+        }
+      ],
+      "next_action": "先合并确认实际店铺商品/版本、镜头/匹配 FFC、供货及含运到手价；盘点空卡/卡套或读卡器、匹配 USB 数据线、PC 工具/空间/供电及绝缘台面；请用户明确同意实际所选配置及费用。"
+    },
+    {
+      "id": "ACC-P01-03",
+      "status": "pending",
+      "rationale": "原配安装/安全/烧录方案已写，真实台架检查与实验尚未执行。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        }
+      ],
+      "next_action": "到货后按安全步骤准备台架及空卡，记录 E01–E04。"
+    },
+    {
+      "id": "ACC-P01-04",
+      "status": "reviewed",
+      "rationale": "已有 E05 复用/淘汰计划和真实问题触发采购路径，40 min 等不是当前通过线。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/selection.md"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-DEV-BOARD-01",
+      "status": "pass",
+      "rationale": "仅候选：官方 RV1103/64 MB、Mini A/A M 无 NAND、microSD 启动、CSI、USB Type-C 供电/烧录及官方采集/ISP 路径；两种具体选项标价复核，M 为预焊排针而不是 B Flash 版，实际运行未验。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/selection.md"
+        },
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.luckfox.cn/linux-development-board/Luckfox-Pico-Mini"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/Luckfox-Pico-Plus-Mini/Flash-image/"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/SC3336-3MP-Camera/"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/Luckfox-Pico-Plus-Mini/USB/"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Mini-Linux-RV1103-Rockchip/Luckfox-Pico-Mini-A-Soldered.html"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Mini-Linux-RV1103-Rockchip/Luckfox-Pico-Mini-A.html"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-DEV-BOARD-02",
+      "status": "pending",
+      "rationale": "具体 A M 49.90 元/A 44.90 元的公开商品选项已复核；原厂确认无 Flash A 从 microSD 启动、CSI 相机配套和 USB Type-C 用于供电/烧录。实际选择/供货及到手价、PC USB 口和线材/供电条件仍未知。",
+      "evidence": [
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/selection.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.luckfox.cn/linux-development-board/Luckfox-Pico-Mini"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/Luckfox-Pico-Plus-Mini/Flash-image/"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/SC3336-3MP-Camera/"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Mini-Linux-RV1103-Rockchip/Luckfox-Pico-Mini-A-Soldered.html"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Mini-Linux-RV1103-Rockchip/Luckfox-Pico-Mini-A.html"
+        }
+      ],
+      "next_action": "用户二选一（推荐预焊 A M，裸板不重复买），核实实际卖家 SKU/硬件选项、到手价/配送与连接/供电条件，确定官方对应 SD 镜像。若不同 PCB/版本再核配套。"
+    },
+    {
+      "id": "ACC-DEV-BOARD-03",
+      "status": "pending",
+      "rationale": "无实际板卡、启动/ISP/编码与落盘日志。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        }
+      ],
+      "next_action": "到货后 E01、E02、E03 并记录 E04 复现。"
+    },
+    {
+      "id": "ACC-DEV-CAM-01",
+      "status": "pass",
+      "rationale": "仅候选：厂商 SKU 25553，SC3336 B 完整原配手动对焦 F2.0/3.95 mm 镜头、2304×1296 标称模式，配套表列 Mini A；具体商家 B 的参考价 49 元已复核。未验证真实图像和机械/光学性能。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/selection.md"
+        },
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/SC3336-3MP-Camera/"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.luckfox.cn/SC3336-3MP-Camera-B"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Camera-SC3336-3MP-B/SC3336-3MP-Camera-B.html"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-DEV-CAM-02",
+      "status": "pending",
+      "rationale": "原厂 B SKU 25553 及镜头/配套 Mini A 有资料，斑梨 B 页面标价 49 元，厂商中文商品页公开价 49.49 元。实际售出 B 版本及完整原配镜头、匹配原厂 FFC、到手价和配送未获得实际确认。",
+      "evidence": [
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/selection.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.luckfox.cn/SC3336-3MP-Camera-B"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/SC3336-3MP-Camera/"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.luckfox.com/EN-SC3336-3MP-Camera-B"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Camera-SC3336-3MP-B/SC3336-3MP-Camera-B.html"
+        }
+      ],
+      "next_action": "向实际卖家核对 B/SKU 25553（非 A 模组/裸传感器）、原配完整镜头与适配 Mini A 的原厂排线、具体价格和配送；并纳入用户确认的订单配置。"
+    },
+    {
+      "id": "ACC-DEV-CAM-03",
+      "status": "pending",
+      "rationale": "尚无实际识别、采集日志及画面。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        }
+      ],
+      "next_action": "完成 E02 60 s 与 E04 重复，保存真实模式等。"
+    },
+    {
+      "id": "ACC-DEV-SD-01",
+      "status": "pass",
+      "rationale": "仅候选：MSC100 32 GB microSD BL.9BWWA.335、U1/V10/A1/C10 与公开价 23.90 元已复核；原厂 Mini A SD 启动说明有资料。MSC100 厂商工作 0～70°C，非已覆盖 −10°C 的机载卡。先复用实际兼容空卡；32 GB 为候选，不是最低即充分规格，旧备选互斥；容量/写入及可用读卡方式仍待核。",
+      "evidence": [
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/Luckfox-Pico-Plus-Mini/Flash-image/"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.acerstorage.com/products/memory-card/msc100-microsd-card/"
+        },
+        {
+          "type": "quote",
+          "ref": "https://item.jd.com/product/fduxsRhppu-facVpHQNvsA.html"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-DEV-SD-02",
+      "status": "pending",
+      "rationale": "尚未盘点可清空的兼容 microSD、已实际选择的确切卡和读卡方式；新卡需确认来源及到手价。若无已有卡，兼顾实际低温复用价值：MSC100 只能按其工作温度范围作为台架候选，朗科 P500 仅询价线索，未核到精确 SKU 厂商低温参数和当前成交条件。",
+      "evidence": [
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/Luckfox-Pico-Plus-Mini/Flash-image/"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.acerstorage.com/products/memory-card/msc100-microsd-card/"
+        },
+        {
+          "type": "quote",
+          "ref": "https://item.jd.com/product/fduxsRhppu-facVpHQNvsA.html"
+        }
+      ],
+      "next_action": "确认已有空卡型号/容量及兼容读卡方式；无可用卡才核实一张精确新卡及温度/复用取舍、实际卖家/到手价。按官方 Mini A microSD 镜像路径，留足实际启动及实验录像空间，不清空非实验卡。"
+    },
+    {
+      "id": "ACC-DEV-SD-03",
+      "status": "pending",
+      "rationale": "无专用 microSD 的真实容量、启动或录像文件。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        }
+      ],
+      "next_action": "检查空卡和实际容量，E01 烧录启动、E03/04 板端录制和读回。"
+    },
+    {
+      "id": "ACC-DEV-FFC-01",
+      "status": "pending",
+      "rationale": "厂商英文 B 包装说明列含 FFC；中文包装列表只列模组，实际卖家 B 商品页未明确排线实包，未获卖家确认。无独立单价，不能据此认定已随货或免费。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.luckfox.com/EN-SC3336-3MP-Camera-B"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.luckfox.cn/SC3336-3MP-Camera-B"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/SC3336-3MP-Camera/"
+        },
+        {
+          "type": "quote",
+          "ref": "https://spotpear.cn/shop/LuckFox-Pico-Camera-SC3336-3MP-B/SC3336-3MP-Camera-B.html"
+        }
+      ],
+      "next_action": "向实际卖家确认包含适配 Mini A 的原厂 FFC；若缺失，确认厂商匹配替代的具体规格和费用再选，不预购未知排线。到货后断电实际检查连接。"
+    },
+    {
+      "id": "ACC-DEV-FFC-02",
+      "status": "pending",
+      "rationale": "未到货、实际安装或识别出图未做。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        }
+      ],
+      "next_action": "按原厂说明断电核查和插接，保存出图日志。"
+    },
+    {
+      "id": "ACC-KIT-READER-01",
+      "status": "pending",
+      "rationale": "用户此前表示 PC 有 SD 槽，未知是直接支持 microSD 还是需卡套、是否已有适用转接/读卡方式及实际读写；川宇 C289 仅前次参考价未复核。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        }
+      ],
+      "next_action": "确认已有槽型、有无可用 microSD-to-SD 卡套/读卡器并用实验卡核对实际认读、可写；能复用就不采购。若确无适用方式才选择匹配设备并核现价。"
+    },
+    {
+      "id": "ACC-KIT-READER-02",
+      "status": "pending",
+      "rationale": "尚未用实际读卡方式烧录/读回实验卡。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        }
+      ],
+      "next_action": "核实目标盘并对专用空卡烧录，记录结果。"
+    },
+    {
+      "id": "ACC-KIT-USB-01",
+      "status": "pending",
+      "rationale": "厂商板端为 USB Type-C，支持供电/烧录及默认 peripheral 调试路径有资料；实际 PC USB-A/C 口、匹配数据线（非仅充电）和供电条件未知。FIT0641 仅缺则购的 USB-A-to-C 历史参考价。",
+      "evidence": [
+        {
+          "type": "quote",
+          "ref": "prototypes/p01-camera/purchase-list.csv"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://www.luckfox.cn/linux-development-board/Luckfox-Pico-Mini"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/Luckfox-Pico-Plus-Mini/USB/"
+        }
+      ],
+      "next_action": "用户盘点 PC 端口、已有能传文件的适用 USB 数据线和安全供电规格；如只有 USB-C 端口需核实际 C-to-C 数据/供电兼容，不按形状推定。确缺才核实匹配商品和现价；实际板端稳定性留 E01。"
+    },
+    {
+      "id": "ACC-KIT-USB-02",
+      "status": "pending",
+      "rationale": "没有真实 USB 启动与再次连接日志。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        }
+      ],
+      "next_action": "按 E01 真实连接和重启验证记录。"
+    },
+    {
+      "id": "ACC-KIT-PC-01",
+      "status": "pending",
+      "rationale": "已有电脑，但操作系统、可获取的相应烧录/ADB/预览和媒体工具、镜像及实验数据空间、USB 供电及稳固绝缘条件尚未盘点。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/acceptance/p01-purchase.md"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/Luckfox-Pico-Plus-Mini/Flash-image/"
+        },
+        {
+          "type": "vendor",
+          "ref": "https://wiki.luckfox.com/zh/Luckfox-Pico-Plus-Mini/USB/"
+        }
+      ],
+      "next_action": "核实实际 PC 系统、必要工具和空间、USB 端口/供电、稳固绝缘台面及排线支撑；有缺项先复用或明确低成本解决。无需新购 PC 或专用台架，无需公开设备序列或个人地址。"
+    },
+    {
+      "id": "ACC-KIT-PC-02",
+      "status": "pending",
+      "rationale": "无实际本地预览、板端文件回放或 PC 工具版本日志。",
+      "evidence": [
+        {
+          "type": "document",
+          "ref": "prototypes/p01-camera/work-plan.md"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p01-camera/README.md"
+        }
+      ],
+      "next_action": "记录实际 PC 版本，并执行 E01–E04 的调试/预览/回放。"
+    }
+  ]
+}

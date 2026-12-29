@@ -28,14 +28,16 @@ class RepositoryLayoutTests(unittest.TestCase):
 
     def test_baseline_and_current_review_local_references(self):
         baseline = load_baseline(DEFAULT_BASELINE)
-        review = read_json(ROOT / "data/acceptance/p01-proposal.json")
+        reviews = [read_json(ROOT / "data/acceptance" / filename)
+                   for filename in ("p01-proposal.json", "p01-purchase.json")]
         refs = [
             ref for profile in baseline["profiles"]
             if (ref := profile.get("configuration_ref"))
         ]
         refs += [ref for rule in baseline["requirements"] for ref in rule["sources"]]
-        refs += review["configuration_refs"]
-        refs += [e["ref"] for item in review["items"] for e in item["evidence"]]
+        for review in reviews:
+            refs += review["configuration_refs"]
+            refs += [e["ref"] for item in review["items"] for e in item["evidence"]]
         for ref in set(refs):
             parsed = urlsplit(ref)
             if parsed.scheme:
