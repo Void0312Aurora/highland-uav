@@ -1,0 +1,8 @@
+item_id,category,model,option_or_sku,quantity,reference_unit_price_cny,base_budget,reference_price_basis,quote_url,quote_date,procurement_status,confirmed_unit_price_cny,notes
+P01-01,摄像处理板,Luckfox Pico Mini A,无 Flash/不带排针；RV1103 64MB,1,44.44,yes,厂商系列页面起价,https://www.luckfox.cn/linux-development-board/Luckfox-Pico-Mini,2026-12-29,拟购,,选择最低 A 版，不买 B/排针版；核对购物车选项金额；仅开发板一件，需另备 microSD
+P01-02,摄像模组,Luckfox SC3336 3MP Camera (B),25553；原配 F2.0 手动对焦镜头,1,49.49,yes,厂商公开单模组标价（页面当时现货）,https://www.luckfox.cn/other-modules/cameras/SC3336-3MP-Camera-B,2026-12-29,拟购,,厂商明确匹配 Pico Mini 系列；付款前确认原配 FFC 随附；尚未实测
+P01-03,启动/试验存储,宏碁 MSC100 32GB microSD,BL.9BWWA.335；A1/U1/V10/C10,1,23.90,yes,京东公开页面价，登录后核实到手价和配送,https://item.jd.com/product/fduxsRhppu-facVpHQNvsA.html,2026-12-29,拟购,,选择 32GB microSD 非全尺寸 SD；空卡测试真实容量，烧录后核对分区及可用空间；实际兼容、写入、寿命待验证
+P01-04,可复用工具,川宇 C289 USB2.0 microSD 读卡器,DFRobot FIT0548,1,8.00,yes,DFRobot 公开标价，库存与运费待核实,https://www.dfrobot.com.cn/goods-1605.html,2026-12-29,拟购,,PC 已有兼容读卡器则可复用；不是机载 BOM
+P01-05,可复用工具,USB-A 至 USB-C 供电和数据线,DFRobot FIT0641，1m,1,15.00,yes,DFRobot 公开标价，库存与运费待核实,https://www.dfrobot.com.cn/goods-2977.html,2026-12-29,拟购,,确认 PC 主机口型，须支持数据，不只充电；已有合适线可复用；不是机载 BOM
+P01-06,配套附件,SC3336 B 随附原厂 FFC,与 P01-02 配套,1,,no,英文厂商页列为配套包装件，未单独报价,https://www.luckfox.com/EN-SC3336-3MP-Camera-B,2026-12-29,配套待确认,,中文页只列模组；付款前确认卖方包含原厂 FFC，未查独立价格，不重复计价
+P01-03A,存储卡（互斥备选）,移速 JOY 联名 32GB microSD,YSTFJD300-32GU3；U3/V30,1,21.80,no,京东公开页面价，登录后核实到手价和配送,https://item.jd.com/product/hO67Q3qwzhyt7CqnxYcPxQ.html,2026-12-29,备选（不纳入基础采购）,,仅在替换 P01-03 时计费；未验证实际 IO 与兼容性
