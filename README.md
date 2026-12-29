@@ -21,6 +21,7 @@
 | [docs/sensor-tradeoffs.md](docs/sensor-tradeoffs.md) | M7.2 D1–D4 传感器规格、成像物理、具体报价与候选基线 |
 | [docs/lens-tradeoffs.md](docs/lens-tradeoffs.md) | M7.2 D5 焦距、视场角、畸变、裁切/变焦与光学候选型号 |
 | [docs/aperture-exposure.md](docs/aperture-exposure.md) | M7.2 D6 光圈、景深、对焦、强光曝光、ND 与成本比较 |
+| [docs/camera-integration.md](docs/camera-integration.md) | M7.2 D7 摄像模组与采集链路、候选报价、GC4653/SC4336 驱动与 ISP 适配证据、兼容性和测试路线 |
 | [hardware/sensor-candidates.csv](hardware/sensor-candidates.csv) | 传感器原生模式、像素尺寸与动态范围的可追溯资料 |
 | [hardware/sensor-quotes.csv](hardware/sensor-quotes.csv) | 摄像模组与配套处理板的独立公开报价，含 SKU、来源、币种、日期与限制 |
 | [hardware/optics-candidates.csv](hardware/optics-candidates.csv) | 原配镜头的整模组、独立定焦、可变焦的候选型号及规格/适配限制 |
