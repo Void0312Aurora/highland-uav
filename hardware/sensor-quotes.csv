@@ -1,0 +1,14 @@
+part,listing,sku_or_option,currency,price_min,price_max,quantity_basis,source_type,source_url,access_date,notes
+SC2336,通用MIPI摄像头模组，深圳市泰宇科技摄像头,商品镜像ID y3nYwB3psRt2KxPPve3sooZivtA,CNY,25.66,25.66,单件促销镜像；具体选项未核实,第三方促销镜像,https://www.taouq.com/id-y3nYwB3psRt2KxPPve3sooZivtA-zzQnnasBNjPeZNrHq/,2026-12-28,镜头和连接器具体规格、主机与实际成交价待确认
+SC3336,Luckfox SC3336 3MP Camera (B),25553,CNY,49.49,49.49,单件，带F2.0镜头,厂家直售页面,https://www.luckfox.cn/other-modules/cameras/SC3336-3MP-Camera-B,2026-12-28,官方兼容RV1103 Pico/Mini；实际D4读出时间未知
+GC4653,野火GC4653 4MP 2-lane MIPI模组,天猫商品ID DokRR8IPbyK4J2gs6（选项未核实）,CNY,168,168,促销镜像；配件/选项未核实,第三方促销镜像,https://tao.hooos.com/goods_Pq5xB9wT3t6ajr4ov5SvvGsPt6-DokRR8IPbyK4J2gs6.html,2026-12-28,鲁班猫板卡配套，不保证与Pico适配
+GC4653/GC4663,TYS-46M53-V1 OEM相机模组,TYS-46M53-V1,USD,7.99,12.99,MOQ 1；两种芯片及接口选项,供应商公开范围/需RFQ,https://www.usb-cameramodule.com/sale-53556002-factory-oem-custom-mipi-dvp-camera-module-gc4653-gc4663-4mp-2k-1080p-wide-angle-lens.html,2026-12-28,不是核实过的GC4653单一SKU成交价，主机/货运另计
+MIS5001,Luckfox MIS5001 5MP Camera (A),30590,CNY,66.66,66.66,单件，带F1.6镜头及FFC,厂家直售页面,https://www.luckfox.cn/other-modules/cameras/MIS5001-5MP-Camera-A,2026-12-28,官方适配RV1106 Pico Pro/Max/Ultra；2-lane
+MIS5001,Luckfox MIS5001 5MP Camera (B),30591,CNY,79.79,79.79,单件，带F2.4低畸变镜头及FFC,厂家直售页面,https://www.luckfox.cn/MIS5001-5MP-Camera-B,2026-12-28,官方适配RV1106 Pico Pro/Max/Ultra
+OV5647,斑梨 RPi-Camera-OV5647 可调焦,0103039,CNY,55,55,单件，F2.0镜头,厂家直售页面,https://spotpear.cn/index.php/index/product/detail/id/875.html,2026-12-28,树莓派配套；宿主成本另计
+IMX415,Luckfox IMX415 8MP Camera (A),32004,CNY,260.58,260.58,单件，F2.4镜头,厂家直售页面,https://www.luckfox.cn/category-camera-modules/IMX415-8MP-Camera-A,2026-12-28,指定模组；宿主另计，不保证RV1103适配
+AR0234,彩色全局快门1080P USB3.0高速相机模组,采购货号未列,CNY,560,560,采购1套，审批2026-11-26,第三方采购公告转录,https://www.arrbid.com/biddetail/2026-1216CC173DA54EF3800E1AC8C08AED60.html,2026-12-28,非同口径MIPI模组；仅价格量级佐证；非直接官方公告
+AR0234,全局快门USB UVC高速模块,促销镜像ID zv9DzODCetaVBpdgABfvveTdt4,CNY,380,380,淘宝促销镜像；具体彩色规格未确认,第三方促销镜像,https://www.taouq.com/id-zv9DzODCetaVBpdgABfvveTdt4-3RZ770FXAAKb45kiy/,2026-12-28,USB模组，非裸传感器或MIPI同配置；不用于精确比价
+RV1103,Luckfox Pico（不带排针）,基础版,CNY,54.54,54.54,单件，页面起价,厂家直售页面,https://www.luckfox.cn/Luckfox-Pico?ci=100,2026-12-28,与SC3336 B配合，存储/网络/功能待验证
+RV1103,Luckfox Pico Mini A（无Flash、不带排针）,低价选项,CNY,44.44,44.44,单件，页面起价,厂家直售页面,https://www.luckfox.cn/linux-development-board/Luckfox-Pico-Mini,2026-12-28,microSD另购；与SC3336 B官方兼容；64MB RAM，资源待验证
+RV1106,Luckfox Pico Pro（128MB，不带排针参考）,Pro/Max最低选项,CNY,199.98,199.98,单件，系列页面起价,厂家直售页面,https://www.luckfox.cn/Luckfox-Pico-Pro-Max,2026-12-28,官方适配MIS5001模块；最便宜的替代RV1106主机尚未核实

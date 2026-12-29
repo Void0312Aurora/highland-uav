@@ -17,6 +17,8 @@
 | [docs/requirements.md](docs/requirements.md) | 已明确的任务需求与待确认指标 |
 | [docs/architecture.md](docs/architecture.md) | 五大系统、十个功能模块及接口 |
 | [docs/camera-requirements.md](docs/camera-requirements.md) | M7.1 摄影需求、变焦和软件替代等价性（讨论记录） |
+| [docs/sensor-tradeoffs.md](docs/sensor-tradeoffs.md) | M7.2 D1–D4 传感器规格、成像物理、具体报价与候选基线 |
+| [hardware/sensor-quotes.csv](hardware/sensor-quotes.csv) | 摄像模组与配套处理板的独立公开报价，含 SKU、来源、币种、日期与限制 |
 | [docs/decisions.md](docs/decisions.md) | 设计讨论、候选方案与决策状态 |
 | [hardware/bom.csv](hardware/bom.csv) | 候选物料及成本、质量、功耗预算 |
 | [hardware/](hardware/) | 选型、机械结构、电路与测量资料 |
