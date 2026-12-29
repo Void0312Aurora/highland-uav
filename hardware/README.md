@@ -27,6 +27,8 @@ ND 候选以 quote_id 对应独立 ND 报价表。未核实的通用 ND32/64 目
 
 [D7](../docs/camera-integration.md) 新增 Just-GC4653-Camera（¥67）、LicheeRV-Nano-Basic（¥182）两个独立公开商品选项及 SC4336 询价线索；SC4336 缺少确切单件模组报价，价格/币种为空，不能作为零成本或用 SC4336P 价格代替。摄像头或处理板配套标价不等于交叉平台兼容或实际成交价。对应 OP-012/OP-013 的镜头与接口未知参数保持空值；D7 参考数据不改变候选 BOM。
 
+[M7.3 D1 ISP 架构](../docs/isp-architecture.md) 沿用并核对 D7 正常候选的具体商品标价，另在 sensor-quotes.csv 增记 Milk-V Duo 256M（SG2002，SKU 0808010）与 Duo S Basic（SG2000，SKU 0808011）页面 ¥84.90 的低价参考线索。所查商家均标记停产，不作为可采购价、确定板卡或基础 BOM；未证实摄像头、ISP/SDK 或接口匹配。ISP 处理板已含片上 ISP，不为不同控制算法重复增加 ISP 板费用。
+
 后续物料按 [模块化与渐进扩展原则](../docs/modular-design.md) 记录实际替换单元、接口条件以及验证和复用情况。接口数字、连接器、孔位、电压、资源预算等未确定时留空。
 
 技术选型文件、PCB、CAD、装配图或测试报告待讨论后添加。
