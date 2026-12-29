@@ -1,5 +1,7 @@
 # 研究数据
 
+[acceptance/](acceptance/README.md) 保存阶段性配置审查，包括未采购候选的资料审查；与真实测量/台架记录分开，并关联 [分层验收要求](../docs/acceptance.md)。
+
 本目录尚无实际采集数据，不使用虚构数据代替测量。当前 [P01 台架记录入口](prototypes/p01-camera/README.md) 为未执行状态。后续按原型和实验 ID 组织，关联 [原型任务](../prototypes/README.md)、采购配置及代码版本，记录成功和失败，不将模板当成测试数据。
 
 建议保存可追溯的小型 CSV/JSON 数据、处理脚本和实验说明。每次实验记录：

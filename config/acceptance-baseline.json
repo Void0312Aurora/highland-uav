@@ -1,0 +1,1389 @@
+{
+  "schema_version": 1,
+  "baseline_id": "HUA-ACCEPTANCE",
+  "revision": "0.1",
+  "as_of": "2026-12-29",
+  "jurisdiction": "中国大陆；个人非经营自驾旅拍为当前场景，具体类别和运行范围未定",
+  "gates": [
+    "proposal",
+    "purchase",
+    "bench",
+    "outdoor",
+    "mission"
+  ],
+  "note": "D-019：共同约束由根配置提供；S1–S5、M1–M10、原型、组件/试验条件按进度建立局部要求。仅 P01 与其当前组件/条件 profile 已定义可执行工作要求。项目、S4、M7 为部分定义；其它系统/模块仅登记待建立。候选目标仍未冻结。",
+  "requirements": [
+    {
+      "id": "ACC-PRJ-01",
+      "group": "project",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "任务、范围与可追溯配置",
+      "acceptance": "面向低成本高原自驾航拍；每份方案明确功能、适用范围、版本、依赖和不做的内容。独立原型不得冒充整机。",
+      "verification": "提出本轮配置/版本、原型或物料表引用、任务边界、与既有要求的对应及变更影响。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/decisions.md",
+        "prototypes/README.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": true
+    },
+    {
+      "id": "ACC-PRJ-02",
+      "group": "project",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "型号、采购与成本口径",
+      "acceptance": "具体拟购件需有型号/选项、数量、规格来源、可追溯报价与日期；未知/未报价/运税不得视为零，集成件、配套件、互斥方案和工具不重复计价。无硬件采购须说明。",
+      "verification": "核对报价与 SKU、组成小计、配套和复用项；待核事项列为条件。原型支出和整机预算分开。",
+      "sources": [
+        "docs/requirements.md",
+        "hardware/README.md",
+        "prototypes/README.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": true
+    },
+    {
+      "id": "ACC-PRJ-03",
+      "group": "project",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "性价比与渐进投入",
+      "acceptance": "在满足必要功能、安全、法规和可靠性的方案中优先低成本、可复用器件和开源/自研；不为原型重复购置整套设备，不为可选功能预购未知规格部件。",
+      "verification": "比较可行替代、完整成本（含集成和开发测试）、后续复用概率及淘汰/升级条件；解释所选方案和取舍。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/modular-design.md",
+        "docs/decisions.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": true
+    },
+    {
+      "id": "ACC-PRJ-04",
+      "group": "project",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "模块化、接口和回归",
+      "acceptance": "保留可验证的更换/扩展边界；记录实际使用的机械、电气、信号、软件/数据、资源契约和版本；变更影响与必要回归测试可追溯。允许功能共用硬件、软件仿真模块使用逻辑契约，无需提前冻结整机接口。",
+      "verification": "按实际范围提供接口/版本记录、兼容性验证、失败行为、回归记录；未实现的扩展明确限制，不以同名接口证明互换。",
+      "sources": [
+        "docs/modular-design.md",
+        "docs/architecture.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": true,
+      "pass_evidence_any": [
+        "simulation",
+        "inspection",
+        "bench",
+        "flight",
+        "private_reference"
+      ]
+    },
+    {
+      "id": "ACC-PRJ-05",
+      "group": "project",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "证据、许可证与公开仓库安全",
+      "acceptance": "明确区分厂商声明、报价、计算、仿真、台架及飞行实测；原型未执行不得标已通过。遵守第三方许可，隐藏个人身份、监管凭据、令牌和敏感数据。",
+      "verification": "核对来源、证据类型、待测项、记录路径及第三方许可；原始资料按 data/README.md 保留，公开仓库仅存可分享证据。",
+      "sources": [
+        "README.md",
+        "data/README.md",
+        "docs/decisions.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": true
+    },
+    {
+      "id": "ACC-PRJ-06",
+      "group": "project",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "资源预算及系统耦合",
+      "acceptance": "整机汇总质量/重心、尺寸、功率/热、算力/存储/通信及扩展余量；随模块实际集成和变更逐步核算。具体各模块资源配额、接口和门槛尚未给定，未知不得视为零。",
+      "verification": "提交范围内资源表、接口和实测日志；整机核对各模块与限制的预算闭合，不把未测值当余量。",
+      "sources": [
+        "docs/architecture.md",
+        "docs/modular-design.md",
+        "hardware/README.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-PRJ-07",
+      "group": "project",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "总预算",
+      "acceptance": "此前 ¥3000 仅为讨论参考，非已批准上限；需明确新购、复用、耗材、配套、合规、维护及研发投入的统计范围。",
+      "verification": "基于实际物料、报价、必要合规支出/不确定性比较可行配置；用户确认最终预算口径和可接受上限。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/decisions.md",
+        "hardware/bom.csv"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "value": 3000,
+        "unit": "CNY",
+        "note": "历史参考，非硬上限"
+      },
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-PRJ-08",
+      "group": "project",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "携带性与整机质量尺寸",
+      "acceptance": "满足自驾旅行的装载、运输、快速组装与维护需求；允许尺寸、质量和装载方式尚未确认。法规分类另行强制核实。",
+      "verification": "实测收纳及使用状态尺寸、实际质量、含载荷起飞质量；用户确认便携约束。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/modular-design.md"
+      ],
+      "conditional": false,
+      "reference_target": null,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-ENV-01",
+      "group": "mission",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "常规起飞海拔",
+      "acceptance": "参考海拔 0–5000 m；海拔和密度高度与实际载荷、温度/气压耦合，不等同于法规真高。",
+      "verification": "建模并分级实测推力/能量/控制、实际气压温度与质量；确认可安全起飞的任务包络。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/architecture.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "min": 0,
+        "max": 5000,
+        "unit": "m MSL",
+        "note": "参考起飞海拔"
+      },
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-ENV-02",
+      "group": "mission",
+      "kind": "preference",
+      "due_gate": "mission",
+      "title": "极限海拔研究（非基础承诺）",
+      "acceptance": "6000 m 为历史极限研究目标，可在安全、成本及许可条件成熟时另行研究，不把它当工程通过条件或飞行许可。",
+      "verification": "说明是否纳入扩展；若纳入，先确认边界和分级验证计划。",
+      "sources": [
+        "docs/requirements.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-ENV-03",
+      "group": "mission",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "工作温度",
+      "acceptance": "参考 −10 至 40 °C；分别验证各模块、冷启动、电池、温差及散热，不能假定所有极值同时达到。",
+      "verification": "有可追溯的环境条件、实际载荷与供电数据、温度/性能日志和允许包络；用户确认阈值。",
+      "sources": [
+        "docs/requirements.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "min": -10,
+        "max": 40,
+        "unit": "degC"
+      },
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-ENV-04",
+      "group": "mission",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "风场稳定性",
+      "acceptance": "稳态风 10–12 m/s 为研究参考；另评估阵风、湍流、山地风场及下沉气流，禁止把单一风速当完整飞行边界。",
+      "verification": "在受控、合法、逐级条件下比较姿态/位置、动力、能量和安全余量；明确实际风况与可测试范围。",
+      "sources": [
+        "docs/requirements.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "min": 10,
+        "max": 12,
+        "unit": "m/s",
+        "note": "稳态风目标参考，非许可"
+      },
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-ENV-05",
+      "group": "mission",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "已验证环境、安全边界和停止条件",
+      "acceptance": "识别低空气密度、阵风/下沉气流、低温电池、热、沙尘、冷凝等风险。基础版不在雨雪、结冰、雷暴等危险天气飞行；雪地拍摄不等同于降雪时飞行。初试在已有安全依据的受控边界内，后续只逐级扩展。",
+      "verification": "记录当前试验气象、气压/海拔、载荷、场地和安全评估，明确限制/中止条件及应急预案；任务阶段补足实际任务包络实测。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/modular-design.md",
+        "prototypes/README.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-MSN-01",
+      "group": "mission",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "航拍续航",
+      "acceptance": "25–40 min 为既有任务时长参考；明确有效拍摄、起降与必要返航/降落储备的口径，不把电池标称容量或摄像台架时长当飞行续航。",
+      "verification": "按实际载荷、海拔/密度高度、温度与任务剖面采集电池、电流、时长日志，确认安全储备与最低目标。",
+      "sources": [
+        "docs/requirements.md",
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "min": 25,
+        "max": 40,
+        "unit": "min",
+        "note": "实际飞行/航拍参考，非 P01 台架"
+      },
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-MSN-02",
+      "group": "mission",
+      "kind": "hard",
+      "due_gate": "mission",
+      "title": "实际旅拍功能与整体重复性",
+      "acceptance": "在后来确认的安全合规任务包络中，实际完成起降、人工控制、拍摄/本地保存/所需预览、返航或安全降落，并有可复现结果。未承诺的选装功能不必实现。",
+      "verification": "提供完整实机配置、运行/摄影样片、负载和条件、重复测试及异常记录；按已确认指标验收，不用仿真替代实飞。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/camera-requirements.md",
+        "prototypes/README.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-PLT-01",
+      "group": "platform",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "构型、飞控与实现自由",
+      "acceptance": "单主旋翼、共轴、四旋翼、六旋翼等不预锁；ArduPilot 等成熟开源与自研方案均可比较。不以高级避障、AI 跟拍或全向雷达作为首版必需。",
+      "verification": "比较控制/机械复杂度、完整成本、载荷和环境余量、法规实现与验证难度，说明取舍。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/architecture.md",
+        "docs/decisions.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-PLT-05",
+      "group": "platform",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "飞行任务的必要控制与故障保护",
+      "acceptance": "保留人工操作、失联/低电量/导航异常处理及安全停止/降落能力；仅是已讨论的顶层安全功能，具体 M5/M6、M9 等配置要求和门槛在相关原型开展时形成。",
+      "verification": "实机集成前后按具体模块和系统方案记录计算、仿真、无旋翼台架及实际保护行为；不能用仿真替代硬件或实际飞行行为。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/architecture.md",
+        "prototypes/README.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-PLT-07",
+      "group": "platform",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "整合配置与试飞前安全审查",
+      "acceptance": "实际整机各系统/模块与组件验收记录齐全，并有整合配置、功能与故障保护、地面安全验证以及适用试验计划；未处置的安全关键问题、未知安全边界均阻止室外试飞。具体各系统验收要求在研发推进时建立。",
+      "verification": "确认已验收的模块、整机测试和版本、实际资源/环境边界、场地、人员、预案、限值及中止标准；未完成禁止进入室外试飞。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/modular-design.md",
+        "prototypes/README.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-01",
+      "group": "camera",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "M7 基本相机链路",
+      "acceptance": "P01-E01–E04：能够启动和调试，连续观察真实画面至少 60 s，板端录制至少 60 s 并完整回放，两次独立的完整流程可复现。记录实际模式、异常和版本；只在 PC 录流不满足本关。",
+      "verification": "镜像/版本、连接、采集与本地文件元数据、样片、日志与重复记录；60 s 是入门台架验收，不是任务续航。",
+      "sources": [
+        "prototypes/p01-camera/README.md",
+        "docs/camera-requirements.md"
+      ],
+      "conditional": false,
+      "owner": "P01",
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-CAM-02",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "最终录像规格",
+      "acceptance": "1920×1080 @ 30 fps 参考；60 fps 或 4K 不是必要条件，只有收益值得成本时比较。",
+      "verification": "实际记录文件的分辨率、有效帧率/时间戳、掉帧、画质、资源、稳定性；确认任务最低规格。",
+      "sources": [
+        "docs/camera-requirements.md",
+        "docs/sensor-tradeoffs.md",
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      },
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-03",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "采集像素、裁切与可用画质",
+      "acceptance": "约 3–5 MP 原生采集参考。几何校正、EIS 和数字变焦共同消耗同一有效裁切预算；不以插值/生成细节宣称原生能力。",
+      "verification": "核对实际传感器模式及有效画幅，计算并实测同视野/输出分辨率下画质与裁切；确认允许损失。",
+      "sources": [
+        "docs/camera-requirements.md",
+        "docs/sensor-tradeoffs.md",
+        "docs/lens-tradeoffs.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "min": 3,
+        "max": 5,
+        "unit": "MP",
+        "note": "候选采集规格而非强制零件参数"
+      },
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-04",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "实时预览、延迟及录像共存",
+      "acceptance": "480p/720p 为预览参考；实际延迟、帧率、构图效果和双流规格待确认，预览不能代替控制保护和目视飞行。",
+      "verification": "实测真实端到端延迟、帧率、清晰度、丢包、延迟异常、录像并发与资源占用；确认可接受阈值。",
+      "sources": [
+        "docs/camera-requirements.md",
+        "docs/architecture.md",
+        "prototypes/README.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "vertical_pixels": [
+          480,
+          720
+        ],
+        "latency_limit_ms": null
+      },
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-05",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "静态照片",
+      "acceptance": "保留原生分辨率照片作为研究方向；视频与照片优先级、后期裁切及静态输出规格待用户确认。",
+      "verification": "提供实际照片和模式、输出规格及质量对比，明确照片是否为必需任务能力。",
+      "sources": [
+        "docs/camera-requirements.md"
+      ],
+      "conditional": false,
+      "reference_target": null,
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-06",
+      "group": "camera",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "最终成片视场及稳像画质",
+      "acceptance": "成片水平视场 HFOV 75°–80°研究参考；清晰度、噪声、动态范围、畸变、运动模糊、残余抖动与卷帘效应的可接受阈值待确认。",
+      "verification": "相同输出尺寸/视场下实拍常规、强光雪景/高反差和受控运动场景，保存原始样片及测量，确认视场和画质标准。",
+      "sources": [
+        "docs/camera-requirements.md",
+        "docs/lens-tradeoffs.md",
+        "docs/sensor-tradeoffs.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "hfov_min_deg": 75,
+        "hfov_max_deg": 80,
+        "image_quality_limits": null
+      },
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-07",
+      "group": "camera",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "手动对焦、固定光圈与条件性 ND",
+      "acceptance": "阶段性方向地面手动对焦锁定、固定光圈、原配 F2.0（F1.6–F2.8 对照）、无 AF/可变光圈执行器；初始无 ND，必要时可拆卸 ND32/64 等试验扩展。具体型号接口不冻结。",
+      "verification": "基于光学/曝光原理和实际高亮/运动样片，比较曝光范围、景深、画质、适配、成本。ND 不等效 HDR；不为未经验证的需求预购。",
+      "sources": [
+        "docs/aperture-exposure.md",
+        "docs/lens-tradeoffs.md",
+        "docs/decisions.md"
+      ],
+      "conditional": false,
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-08",
+      "group": "camera",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "摄像复用、ISP、驱动及替换成本",
+      "acceptance": "优先比较单 sensor/ISP 录像+预览、硬件 ISP 配合自研控制标定；暂以 Mini A + SC3336 B 为 P01 候选，GC4653/SC4336 等保留有实证的替换方案。允许满足功能的其他实现。",
+      "verification": "用确切 SKU、软件版本、实际适配/资料与资源条件比较单/双相机和 ISP/驱动路线；注明兼容性尚未实测时的验证与退出条件。",
+      "sources": [
+        "docs/camera-integration.md",
+        "docs/isp-architecture.md",
+        "docs/p01-camera-selection.md",
+        "docs/decisions.md"
+      ],
+      "conditional": false,
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-09",
+      "group": "camera",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "软件替代的等价性",
+      "acceptance": "若本方案声称软件等效替代硬件，须在实际目标工况以相同输出/功能标准及资源成本证明，不把恢复不存在信息当等效。没有此类替代声称时本轮可标不适用；变化重审。",
+      "verification": "列出实际采用的替代并做样片/测量和资源成本对照；若本轮仅原配对照、未提出等效替代，说明原因并可标不适用；后续变更重审。",
+      "sources": [
+        "docs/camera-requirements.md",
+        "docs/lens-tradeoffs.md",
+        "docs/aperture-exposure.md"
+      ],
+      "conditional": true,
+      "owner": "M7",
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench",
+        "flight"
+      ]
+    },
+    {
+      "id": "ACC-CAM-10",
+      "group": "camera",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "云台、增稳与变焦方案",
+      "acceptance": "双轴、三轴、固定减振+EIS、机械/数字变焦均可比较；不强制光学变焦或高级云台，低成本但损失必须可接受。",
+      "verification": "按实际载荷、指向需求、视场、残余运动、图像质量、重量/功耗及完整成本比较；说明可升级边界。",
+      "sources": [
+        "docs/requirements.md",
+        "docs/camera-requirements.md",
+        "docs/modular-design.md"
+      ],
+      "conditional": false,
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-CAM-12",
+      "group": "camera",
+      "kind": "hard",
+      "due_gate": "mission",
+      "title": "摄影持续性与高原强光验证",
+      "acceptance": "摄像模块任务级复用/验收按最终实际任务覆盖持续记录、储存/解码、必要预览、强光高反差、冷/热、振动和异常恢复；P01-E05 建议 40 min 台架持续性仅是候选复用试验，不等同于飞行续航。",
+      "verification": "实际任务配置的原片、记录时长、真实模式、掉帧、存储/资源/温度与异常证据；在本项目运行边界内验证，必要时更换/优化。",
+      "sources": [
+        "prototypes/p01-camera/README.md",
+        "docs/camera-requirements.md",
+        "docs/aperture-exposure.md"
+      ],
+      "conditional": false,
+      "owner": "M7",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-01",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "分类及个人自制合规路径可行性",
+      "acceptance": "拟用类别、用途与适用法规/强标明确；核实个人研制/组装生产者、型号/唯一产品识别码报送、实名登记、激活、远程识别与动态报送的可行合法路径。整机方案及飞行专用硬件拟购前研究，不要求纯有线独立摄影或 PC 仿真先完成整机手续。",
+      "verification": "按 docs/compliance.md L01–L10 核对拟用方案及现行日期，记录主管平台/主管部门对个人路径、适用标准和实现条件的核实证据、限制、预计成本和前置条件；不捏造审批/平台能力。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-02",
+      "group": "compliance",
+      "kind": "target",
+      "due_gate": "mission",
+      "title": "候选轻型类别（未确定）",
+      "acceptance": "轻型是优先可行性研究方向，不是已确定分类或用户确认指标；依据实际性能、技术能力和所有法定条件判断，不能只按重量或人为选择标签。",
+      "verification": "比较可满足任务的合法分类及相应义务，实测/文件确认类别；用户确认分类设计目标。最终实际分类必须符合 REG-01/03。",
+      "sources": [
+        "docs/compliance.md",
+        "docs/requirements.md"
+      ],
+      "conditional": false,
+      "reference_target": {
+        "candidate": "light",
+        "note": "工程研究建议，非最终分类"
+      },
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-03",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "实机分类、质量及法定标准",
+      "acceptance": "按实际整机空机/最大起飞质量、最大性能、空域保持/被监视及人工介入等全部适用法定条件判类；符合适用产品质量和强制国家标准（含 GB 42590-2023 及最新适用标准）。如依法需适航许可或其他证明必须取得。",
+      "verification": "逐项适用性表、来源版本、实测/证明、所需审批文件及整改；不得以飞控开源、参考认证或体积/重量小替代要求。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-04",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "生产者/型号/唯一产品识别码",
+      "acceptance": "个人研制/组装同样核实适用生产管理、产品唯一识别码设置与报送义务；依现行法定程序确认生产者/型号/序号和平台报送等，依法应在首飞前完成。",
+      "verification": "适用规定、官方系统/主管部门核实及实际完成记录（公开仓库保存去标识化索引）；随 GB 46860-2025 等生效重新核查。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-05",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "所有者实名登记与标志",
+      "acceptance": "按现行规定完成实机型号/产品码、所有者及适用信息的 UOM 实名登记，并按规定标明登记标志；改装、转移、注销/年度确认等依现行要求更新。",
+      "verification": "实际实机登记与标志核验的去标识化记录，不公开登记二维码、产品识别码或身份证件。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-06",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "实名登记和激活功能",
+      "acceptance": "满足 GB 46761-2025 及适用要求；新研制拟用于室外任务的产品不能假定享受旧机过渡或室内专用研发例外；按适用路径实现登记状态、激活及注销/停用约束。未依法登记激活不飞。",
+      "verification": "核对实际适用条款、正式官方路径、对应软硬件与必要功能测试/平台记录；不能以手工生成登记码替代激活。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-07",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "远程识别/运行动态报送",
+      "acceptance": "按实际类别满足 GB 46750-2025 及适用广播式、网络式远程识别/动态运行报送、可靠被监视等要求。高原弱/无网场景必须核实规范的处理与运行限制，不关闭法定功能或自行假定允许飞行。",
+      "verification": "实际软硬件、适用条款、身份和状态/位置等必要信息的合规测试、平台/公开规范依据及网络异常条件的合法处置记录。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-08",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "空域保持、人工介入与运行安全功能",
+      "acceptance": "按实际类型及强制标准验证适用空域限制/电子围栏、可靠监视、人工可介入、应急和信息安全能力；不得绕开限制或以地图截图替代实时法定空域信息。",
+      "verification": "实际功能与版本、适用规范和受控测试记录；现场运行按 REG-10 另行核查。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-09",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "无线链路法规适配",
+      "acceptance": "若拟用无线电发射，设计/采购前明确中国大陆适用频段、发射能力及限制、设备型号核准或豁免、电台许可（适用时）和合法使用方式；实物和设置在启用前核验。纯有线、无无线发射范围可注明不适用。",
+      "verification": "精确型号、厂家合规证明与中国大陆适用规范、频段/设置和限制、依法所需审批、实际测试阶段的核验记录；不能因 2.4/5.8 GHz 常见而假定任意设置合法。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": true,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-10",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "逐次室外飞行的合法空域与申请",
+      "acceptance": "每次飞行核对 UOM/主管单位现行适飞/管制空域及临时限制、真高与类别、场地、活动性质；涉及管制空域或依法需申请的特殊活动须先获批准，按要求报送并遵守操作限制。地面海拔不是飞行真高。",
+      "verification": "针对本次场地/日期/区间/活动的官方空域查询及适用申请批准、飞行计划、现场检查；动态信息变更即重审，不能复用历史许可判断。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-11",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "操控员、运营与保险",
+      "acceptance": "按实际分类、主体、非经营/经营性质及任务核查操控员执照、培训、运营合格证和责任保险等适用义务。个人非经营是暂定场景，不对其他场景豁免。",
+      "verification": "逐项官方适用依据，依法要求的资格/保险/许可与有效期，或适用豁免的根据；变化重新审查。",
+      "sources": [
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-12",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "outdoor",
+      "title": "摄影、隐私及场地限制",
+      "acceptance": "遵守国家安全、测绘、个人隐私/肖像、文物/景区/自然保护地、边境及其他现场依法适用的拍摄/活动限制；普通个人旅拍不等同于取得所有许可。",
+      "verification": "按拍摄任务、地点、主体核对限制和必要许可；禁止非法拍摄、传播受保护信息，记录可公开证据及必要限制。",
+      "sources": [
+        "docs/compliance.md",
+        "data/README.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-REG-13",
+      "group": "compliance",
+      "kind": "hard",
+      "due_gate": "mission",
+      "title": "持续合规和配置变更",
+      "acceptance": "任务运行期间保持应有登记/激活/远程识别、许可、资格和配置合法有效；改装性能、类别、用途、地区、法规或飞行条件发生变化时重新核查并更新必要信息。",
+      "verification": "检查当前有效法规/标准及其实施日期、实际配置和运行记录，保存变更与复审；不以旧审查自动授权新任务。",
+      "sources": [
+        "docs/compliance.md",
+        "docs/modular-design.md"
+      ],
+      "conditional": false,
+      "owner": "PROJECT",
+      "cascade": false
+    },
+    {
+      "id": "ACC-P01-01",
+      "owner": "P01",
+      "group": "p01",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "P01 的台架组合及依赖",
+      "acceptance": "仅搭建独立有线摄影台架；原配匹配相机、处理板、专用 microSD、原配排线、已有 PC 及确有需要的连接/供电工具。不得以本轮拟购或出图宣称整机、无线链路、云台或航空器合规已通过。",
+      "verification": "引用 P01/采购表与组件 profile，写明本轮版本/候选和完整依赖、预算、非飞行边界；当前软硬件选项尚未实际确认。",
+      "sources": [
+        "prototypes/p01-camera/README.md",
+        "prototypes/p01-camera/purchase-list.csv",
+        "docs/p01-camera-selection.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-P01-02",
+      "owner": "P01",
+      "group": "p01",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "付款前关闭采购条件",
+      "acceptance": "确认购入的具体选项、卖家/到手价及配送、原配 FFC、可用空卡、已有读卡方式及数据线/PC 供电。可复用项先盘点、互斥项二选一，未知规格附件不买。",
+      "verification": "实际订单前 SKU/报价/包装与复用清单；用户确认本轮所选版本和费用。未完成可讨论候选，不标记可下单。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-P01-03",
+      "owner": "P01",
+      "group": "p01",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "台架运行安全与记录",
+      "acceptance": "非飞行台架：遵照板卡供电和烧录要求，稳固绝缘、断电插拔原配 FFC、专用空卡避免破坏现有数据；记录固件、真实模式、日志和文件。没有旋翼/电池/室外飞行试验。",
+      "verification": "台架设备/连接检查、镜像与校验（可取得时）、记录入口与 E01–E04 原始结果；未执行保留待验证。",
+      "sources": [
+        "prototypes/p01-camera/README.md",
+        "data/prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench",
+        "inspection"
+      ]
+    },
+    {
+      "id": "ACC-P01-04",
+      "owner": "P01",
+      "group": "p01",
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "E05 复用/淘汰计划",
+      "acceptance": "完成 E01–E04 后按实际问题开展 E05：尝试 1080p30 与预览共存、候选 40 min 持续写入、强光/运动及原配光学、实际尺寸/质量/功耗等；测量不足不宣称可直接装机，不为待选配件预支。",
+      "verification": "以已有 E05 任务为后续验证计划并在审查中说明何时触发复用、软件改进或替换；不要求采购前完成实测。",
+      "sources": [
+        "prototypes/p01-camera/README.md",
+        "docs/p01-camera-selection.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-BOARD-01",
+      "owner": "P01-BOARD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "处理板候选配置",
+      "acceptance": "明确实物 SKU/版本、RAM、启动存储、相机接口、USB 供电/调试、官方采集/ISP/编码路径。当前为 Mini A 无 Flash 64 MB RV1103；A M（预焊排针）仅是推荐选项，裸板 A 互斥，B 不纳入本轮。",
+      "verification": "厂家型号/官方配套资料及所选商品精确报价；明确 Mini A 需 microSD 启动、兼容证据是厂商资料而非本项目实测。",
+      "sources": [
+        "docs/p01-camera-selection.md",
+        "docs/camera-integration.md",
+        "docs/isp-architecture.md",
+        "prototypes/p01-camera/purchase-list.csv"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-BOARD-02",
+      "owner": "P01-BOARD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "实际处理板选项与连接",
+      "acceptance": "付款前确认 A/A M 具体商品、是否板载 Flash/排针、供货、SD 启动、实际相机接口与供电/USB连接条件。若换板或不同硬件修订重新核对相机与镜像。",
+      "verification": "卖家商品选项、厂商匹配说明、实际 PC/数据配套与到手价；记录订单前确认，不采用未验证的跨板接口。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "docs/p01-camera-selection.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-BOARD-03",
+      "owner": "P01-BOARD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "板卡启动/调试及实际处理能力",
+      "acceptance": "实际板卡完成 E01 启动、终端连接、版本/资源查询及重启再连接；通过 E02/E03 对匹配传感器实际采集、ISP/编码/板端保存通路，保存真实模式和异常。64 MB/宣传规格不是实测双流或画质证明。",
+      "verification": "板卡硬件/镜像版本，启动及调试日志，采集/编码日志、文件/样片、可取得的资源数据；P01 入门级验证不证明 1080p30 或任务时长。",
+      "sources": [
+        "prototypes/p01-camera/README.md",
+        "docs/isp-architecture.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-DEV-CAM-01",
+      "owner": "P01-CAMERA",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "摄像模组候选与原配光学",
+      "acceptance": "明确传感器、完整模组/镜头和实际处理板配套。当前为 Luckfox SC3336 3MP Camera (B) SKU 25553，原配手动对焦 F2.0，厂商 2304×1296 参考模式；暂不换镜头、增添 ND 或宣称实物螺纹可更换。",
+      "verification": "原配模组/厂家适配、镜头规格、具体报价与候选限制；说明实际画幅、帧率、镜头尺寸和画质须经后验。",
+      "sources": [
+        "docs/p01-camera-selection.md",
+        "docs/aperture-exposure.md",
+        "docs/camera-integration.md",
+        "prototypes/p01-camera/purchase-list.csv"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-CAM-02",
+      "owner": "P01-CAMERA",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "实际相机版本、镜头、排线",
+      "acceptance": "付款前确认是 B 模组 SKU 25553、原配完整镜头、与所选 Mini A 的原厂匹配连接和随附 FFC/价格；若选项或光学结构不同则重审。",
+      "verification": "卖家/厂家确认信息、匹配文档及实际采购组合；不把 A 模组、裸传感器或未确认独立镜头当 B 完整模组。",
+      "sources": [
+        "docs/p01-camera-selection.md",
+        "prototypes/p01-camera/purchase-list.csv"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-CAM-03",
+      "owner": "P01-CAMERA",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "真实出图与基本可辨识图像",
+      "acceptance": "按原配组件和厂商驱动/IQ 出图，E02 连续观察真实可辨识画面至少 60 s；确认识别/采集模式、常见光照及异常，从冷启动重复检查。强光雪景、运动/原生分辨率等任务级摄影指标留 E05 及后续。",
+      "verification": "采集/ISP 日志、实际模式/版本、样片、时间与重复记录；不得只用产品规格、插值或宣传样片作通过证据。",
+      "sources": [
+        "prototypes/p01-camera/README.md",
+        "docs/camera-requirements.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-DEV-SD-01",
+      "owner": "P01-SD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "microSD 候选与实际用途",
+      "acceptance": "明确 microSD 格式、容量、原厂启动路径、本地录像用途及现有读卡方式；当前 32 GB 宏碁 MSC100 BL.9BWWA.335 为具体拟购例（可复用兼容空卡或互斥备选），不得由全尺寸 SD 直接推定可插板卡。",
+      "verification": "候选商品规格/报价、启动说明及包含/互斥/已有设备清单；实际容量和写入能力待测。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-SD-02",
+      "owner": "P01-SD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "确认存储卡实际选项",
+      "acceptance": "优先确认/复用确有的可用实验空 microSD，或确认新卡精确型号、可靠来源与到手价、兼容读卡方式。明确启动镜像及实验存储需求，误购的全尺寸 SD 不计为可用。",
+      "verification": "记录实际选择、规格、兼容读写/复用盘点和采购确认；不改变用户其他存储数据。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-SD-03",
+      "owner": "P01-SD",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "启动与板端持续录像可回放",
+      "acceptance": "使用专用实验卡核对真实可用容量、启动、可写目录与剩余空间；E03 在板端生成至少 60 s 文件可完整回放，E04 重复。实际记录速率/大小/错误，不能用卡速标称代替测试；40 min 与异常恢复留 E05。",
+      "verification": "实际卡/镜像、容量与写入/媒体元数据、回放及重复记录，明确异常。",
+      "sources": [
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-DEV-FFC-01",
+      "owner": "P01-FFC",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "原厂匹配 FFC 与配套计价",
+      "acceptance": "采购前向卖家确认 SC3336 B 包含与 Mini A 匹配的原厂 FFC，或核对明确匹配的替代件；未确定引脚/方向/规格不买独立排线，随附件不重复计价。",
+      "verification": "卖家包装确认和厂商配套说明/规格；实际兼容性留到到货及出图验证。",
+      "sources": [
+        "docs/p01-camera-selection.md",
+        "prototypes/p01-camera/purchase-list.csv"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-DEV-FFC-02",
+      "owner": "P01-FFC",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "实物排线正常连接",
+      "acceptance": "到货确认配套排线端口、插接方向和外观，断电按官方说明安装，合理支撑、避免拉扯/强插；实际相机识别和稳定出图。",
+      "verification": "实物核查记录及 E02 识别/出图日志；相同物理外观不能替代匹配证明。",
+      "sources": [
+        "prototypes/p01-camera/README.md",
+        "docs/modular-design.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-KIT-READER-01",
+      "owner": "P01-READER",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "读卡方式：已有 SD 槽优先复用",
+      "acceptance": "确认已有电脑 SD 卡槽是否可通过兼容 microSD-to-SD 转接卡或直接读写 microSD；验证实际可用则不新购读卡器。仅缺适用方案才选可兼容读卡器并核价。",
+      "verification": "记录电脑接口、转接卡/读卡器的实际库存、兼容性核对与复用结论；用户说有 SD 槽，不等于已确认 microSD 适配。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-KIT-READER-02",
+      "owner": "P01-READER",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "可安全烧录和读回实验卡",
+      "acceptance": "选定的读卡方式可识别专用 microSD、正确选择目标并完成镜像烧录/必要读回；不得选错盘或覆盖个人数据。",
+      "verification": "实际设备、识别/烧录记录、校验或读回结果（适用时）。",
+      "sources": [
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-KIT-USB-01",
+      "owner": "P01-USB",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "USB 连接：数据线与供电",
+      "acceptance": "按实际 PC 与处理板端口、厂商供电要求确认可用供电与支持数据的 USB 线；优先复用已有，不按线材外观或仅充电能力推定兼容，仅缺适用线才买。",
+      "verification": "实际 PC 口、可用线材/数据能力、供电规格和购买/复用确认；拟购参考 FIT0641 仅为条件备选。",
+      "sources": [
+        "prototypes/p01-camera/purchase-list.csv",
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-KIT-USB-02",
+      "owner": "P01-USB",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "实际 USB 上电/调试可靠性",
+      "acceptance": "选定连接按板卡要求稳定供电并建立实际 USB 调试/必要虚拟网络连接，重启后可再次连接；避免未知适配器/电源，不因预览连接异常而改变安全条件。",
+      "verification": "实际 USB 口/供电和连接设备记录、E01 日志、重启/异常记录。",
+      "sources": [
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    },
+    {
+      "id": "ACC-KIT-PC-01",
+      "owner": "P01-HOST",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "purchase",
+      "title": "已有电脑与安全台架准备",
+      "acceptance": "确认已有 PC 的操作系统、必要镜像/调试工具、接口、实验数据空间，稳固绝缘台面和供电条件满足 P01。缺项有明确的低成本处理方式，不增购不必要的工具。",
+      "verification": "实际 PC 环境、适用参考资料、可用物品/条件盘点；无需公开个人设备序列或账号。",
+      "sources": [
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-KIT-PC-02",
+      "owner": "P01-HOST",
+      "group": "p01-components",
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "实际 PC 预览/回放及版本记录",
+      "acceptance": "已有 PC 能与板端建立适用调试/本地预览连接、完整回放实际板端录像，记录工具版本和异常；不用全局关闭防火墙等不必要的风险操作。",
+      "verification": "E01–E04 PC 环境、播放结果、真实文件元数据及日志。",
+      "sources": [
+        "prototypes/p01-camera/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "bench"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "PROJECT",
+      "title": "高原旅拍项目",
+      "level": "project",
+      "parent": null,
+      "state": "partial",
+      "scope_note": "顶层共同约束与既有任务/合规基线；各系统的实际参数和验收资料按研发进度补齐，现阶段不是可采购整机或已定型配置。",
+      "inherits": [],
+      "configuration_ref": "docs/requirements.md"
+    },
+    {
+      "id": "S1",
+      "title": "飞行平台",
+      "level": "system",
+      "parent": "PROJECT",
+      "state": "planned",
+      "scope_note": "未开展具体系统配置验收；顶层需求保留，按实际研发进度建立本级及组件要求。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "M1",
+      "title": "机械结构",
+      "level": "module",
+      "parent": "S1",
+      "state": "planned",
+      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "M2",
+      "title": "动力",
+      "level": "module",
+      "parent": "S1",
+      "state": "planned",
+      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "S2",
+      "title": "电源",
+      "level": "system",
+      "parent": "PROJECT",
+      "state": "planned",
+      "scope_note": "未开展具体系统配置验收；顶层需求保留，按实际研发进度建立本级及组件要求。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "M3",
+      "title": "储能与充电",
+      "level": "module",
+      "parent": "S2",
+      "state": "planned",
+      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "M4",
+      "title": "电源管理",
+      "level": "module",
+      "parent": "S2",
+      "state": "planned",
+      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "S3",
+      "title": "飞行控制",
+      "level": "system",
+      "parent": "PROJECT",
+      "state": "planned",
+      "scope_note": "未开展具体系统配置验收；顶层需求保留，按实际研发进度建立本级及组件要求。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "M5",
+      "title": "飞控",
+      "level": "module",
+      "parent": "S3",
+      "state": "planned",
+      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "M6",
+      "title": "导航",
+      "level": "module",
+      "parent": "S3",
+      "state": "planned",
+      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "S4",
+      "title": "摄影载荷",
+      "level": "system",
+      "parent": "PROJECT",
+      "state": "partial",
+      "scope_note": "仅摄像下属原型有初步配置；摄影载荷全系统需求/接口/整体验收待后续。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "M7",
+      "title": "摄像",
+      "level": "module",
+      "parent": "S4",
+      "state": "partial",
+      "scope_note": "既有 M7 摄影研究基线；P01 只验证独立相机台架。完整 M7 规格、任务及机载接口仍待确认与验收。",
+      "inherits": [],
+      "configuration_ref": "docs/camera-requirements.md"
+    },
+    {
+      "id": "M8",
+      "title": "云台",
+      "level": "module",
+      "parent": "S4",
+      "state": "planned",
+      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "S5",
+      "title": "通信与地面控制",
+      "level": "system",
+      "parent": "PROJECT",
+      "state": "planned",
+      "scope_note": "未开展具体系统配置验收；顶层需求保留，按实际研发进度建立本级及组件要求。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "M9",
+      "title": "遥控与遥测",
+      "level": "module",
+      "parent": "S5",
+      "state": "planned",
+      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "M10",
+      "title": "视频传输",
+      "level": "module",
+      "parent": "S5",
+      "state": "planned",
+      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
+      "inherits": [],
+      "configuration_ref": "docs/architecture.md"
+    },
+    {
+      "id": "P01",
+      "title": "摄像台架（E01–E04）",
+      "level": "prototype",
+      "parent": "M7",
+      "state": "active",
+      "scope_note": "仅有线、PC 供电的非飞行台架；本级可审到 bench。继承当前摄影/成本/模块化相关要求，但整机环境/航拍性能与室外法定手续留在相应父级。E05 另作后续复用验证。",
+      "inherits": [
+        "ACC-CAM-02",
+        "ACC-CAM-03",
+        "ACC-CAM-05",
+        "ACC-CAM-06",
+        "ACC-CAM-07",
+        "ACC-CAM-08",
+        "ACC-CAM-09",
+        "ACC-CAM-12",
+        "ACC-REG-09"
+      ],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-BOARD",
+      "title": "处理板（Mini A/A M）",
+      "level": "component",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-01 / P01-01A 互斥候选；P01-01B 为非本轮备选。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
+      "inherits": [
+        "ACC-CAM-08",
+        "ACC-CAM-02",
+        "ACC-CAM-03"
+      ],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-CAMERA",
+      "title": "SC3336 B 摄像模组（含原配镜头）",
+      "level": "component",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-02；不拆镜头、不把可选 ND 或其他传感器列为基础必需。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
+      "inherits": [
+        "ACC-CAM-03",
+        "ACC-CAM-06",
+        "ACC-CAM-07",
+        "ACC-CAM-08"
+      ],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-SD",
+      "title": "microSD 启动/试验存储",
+      "level": "component",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-03 / P01-03A 互斥；已有兼容空卡可复用。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-FFC",
+      "title": "原厂配套相机排线",
+      "level": "component",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-06；配套确认，无独立已核实价格。 只在当前非飞行台架评估本组件，机载要求稍后流转。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-READER",
+      "title": "microSD 读卡方式",
+      "level": "support",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-04；用户已有电脑 SD 槽，是否有可用 microSD 转接/读卡方式仍待盘点。 这是可复用试验条件，不计为机载组件。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-USB",
+      "title": "USB 数据线及供电连接",
+      "level": "support",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-05；支持数据的兼容线材先复用，缺则购。 这是可复用试验条件，不计为机载组件。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    },
+    {
+      "id": "P01-HOST",
+      "title": "已有 PC 与安全台架",
+      "level": "support",
+      "parent": "P01",
+      "state": "active",
+      "scope_note": "P01-13 及已有电脑；仅与首轮安全运行有关，其他工具按需借用。 这是可复用试验条件，不计为机载组件。",
+      "inherits": [],
+      "configuration_ref": "prototypes/p01-camera/purchase-list.csv"
+    }
+  ]
+}

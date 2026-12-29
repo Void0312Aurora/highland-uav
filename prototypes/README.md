@@ -4,6 +4,8 @@
 
 ## 当前任务
 
+[D-019 分层验收](../docs/acceptance.md)：每轮启动对应系统/模块/组件前补该级 profile 和局部要求，继承项目及父级相关条件；不要求先完成未开展模块的全部验收设计。当前 [P01 候选审查](../data/acceptance/p01-proposal.json) 覆盖首批组件与复用条件；飞行专用选型、实际试飞另按 [合规设计输入](../docs/compliance.md) 审查。
+
 **P01 · 摄像台架 — 待采购（用户暂定 Mini A + SC3336 B，未下单、未实测）**
 
 - [构建步骤与验收目标](p01-camera/README.md)
