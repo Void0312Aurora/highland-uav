@@ -16,9 +16,15 @@
 | [sensor-quotes.csv](sensor-quotes.csv) | 具体完整摄像头模组/处理板的公开报价；不同模组是互斥候选 |
 | [optics-candidates.csv](optics-candidates.csv) | 含原配镜头的完整模组、独立定焦镜头、手动或电动可变焦。原始规格与查询来源、适配状态、光学比较优先级；没有可靠资料的参数留空 |
 | [optics-quotes.csv](optics-quotes.csv) | 独立镜头的公开报价及待询价记录；引用既有整模组报价时不在此重复建立价格行 |
+| [nd-filter-candidates.csv](nd-filter-candidates.csv) | ND 滤镜参考产品、尺寸及透射规格、适配缺项，另列待询价的通用倍率目标 |
+| [nd-filter-quotes.csv](nd-filter-quotes.csv) | 精确参考型号的单片或套装公开标价（区别币种、数量、用途，不默认可装） |
 
 光学候选的 quote_table 与 quote_key 指向相应报价表：sensor-quotes.csv 用 sku_or_option 关联；optics-quotes.csv 用 quote_id 关联。候选记录的接口、焦距和 FOV 等商品声明不是实测规格；status 表明是否须询价、确认商品选项或测试。
 
 BOM 仍采用 SC3336 B＋RV1103 基线作为参考，镜头已含在完整模组参考价中。仅选择某个独立替换镜头方案时才计相应增量成本（不作为所有候选共用成本）；其他模组与镜头不得相加形成虚假的合计。报价日期保留原始网页查询日期，未知、外币、促销镜像和未验证可购线索不作为已确认采购价。
+
+ND 候选以 quote_id 对应独立 ND 报价表。未核实的通用 ND32/64 目标无报价键、不填零价格，且非已确认商品。按 [D6](../docs/aperture-exposure.md) 固定光圈、无自动对焦执行器、无 ND 基础方案，ND 仅作为后续条件性扩展；不把 ND 参考价格增记到基础 BOM。完整模组及已有独立镜头的 D6 复核报价继续引用原表，不重复计价。
+
+后续物料按 [模块化与渐进扩展原则](../docs/modular-design.md) 记录实际替换单元、接口条件以及验证和复用情况。接口数字、连接器、孔位、电压、资源预算等未确定时留空。
 
 技术选型文件、PCB、CAD、装配图或测试报告待讨论后添加。

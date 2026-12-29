@@ -1,6 +1,6 @@
 quote_id,model,sku_or_option,currency,price_min,price_max,quantity_basis,source_type,source_url,access_date,scope_and_limitations
-OQ-001,WS1132712,SpotPear 0103073 / Waveshare 23965,CNY,59,59,单件,国内零售商直售页,https://spotpear.cn/shop/Raspberry-Pi-High-Quality-HQ-Camera-M12-Lens-12MP-113-2.7mm.html,2026-12-29,独立镜头；不含 M12 底座/摄像头，链接为上一轮公开查询来源，实际库存及成交价待确认
-OQ-002,WS1053516,WS1053516（Waveshare 23966）,CNY,49,49,单件,国内零售商产品分类页,https://spotpear.cn/category/Raspberry-Pi-Camera-V3-HQ-CS-M12-12MP.html,2026-12-29,分类页对确切型号标价；独立镜头，不含底座/摄像头；成交价待确认
+OQ-001,WS1132712,SpotPear 0103073 / Waveshare 23965,CNY,59,59,单件,国内零售商直售页,https://spotpear.cn/shop/Raspberry-Pi-High-Quality-HQ-Camera-M12-Lens-12MP-113-2.7mm.html,2026-12-29,独立镜头；不含 M12 底座/摄像头，链接为上一轮公开查询来源，实际库存及成交价待确认；D6前轮（2026-12-29）零售产品页面复核为相同标价。
+OQ-002,WS1053516,WS1053516（Waveshare 23966）,CNY,49,49,单件,国内零售商产品分类页,https://spotpear.cn/category/Raspberry-Pi-Camera-V3-HQ-CS-M12-12MP.html,2026-12-29,分类页对确切型号标价；独立镜头，不含底座/摄像头；成交价待确认；D6前轮（2026-12-29）零售产品页面复核为相同标价。
 OQ-003,WS0698012,WS0698012,CNY,132,132,单件,国内零售商产品分类页,https://spotpear.cn/category/Raspberry-Pi-Camera-V3-HQ-CS-M12-12MP.html,2026-12-29,分类页对确切型号标价；独立镜头，不含底座或主机；不作为基础版采购
 OQ-004,新视界 3MP-C 2.8–12 mm M12 手动可变焦,第三方镜像商品ID bWZ332uGBKPbM5Zig,CNY,28,28,页面在售价；单件选项待核实,第三方淘宝镜像,https://tao.hooos.com/goods_Vx82p02i6tw5rz7KeMS2kgCvtV-bWZ332uGBKPbM5Zig.html,2026-12-29,未采用页面 24.6 元优惠价，因活动标注 2026-12-25 已结束；不保证基价、具体型号及库存；非电动变焦方案
 OQ-005,Hsell 1/2.7 3MP F1.8 2.8–12 mm Motorized Zoom DC Iris M12,厂家标题；唯一型号未公开,,,,待询价,供应商规格页面，无已验证单件价格,https://hsell.com/product/127-3mp-megapixel-f18-28-12mm-motorized-zoom-dc-iris-m12-cctv-lens,2026-12-29,驱动和执行机构是否包含、实际控制方式、焦距、质量、价格、起订量待查，不计入基础 BOM

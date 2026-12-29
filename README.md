@@ -8,7 +8,7 @@
 
 - 以低成本实现实用航拍及相关摄影功能，优先复用成熟的通用器件、开源软件和已有设备。
 - 考虑高海拔、低温、山地风场、沙尘、温差等环境因素，并通过逐步验证建立安全工作边界。
-- 采用可替换、可扩展的系统架构，通过需求、物理计算、选型和测试确定配置，而非预先锁定四旋翼或任何其他构型。
+- 采用模块化、可定制、可替换、可扩展的系统架构，以低启动成本渐进升级；通过需求、物理计算、选型和测试确定配置，而非预先锁定四旋翼或任何其他构型。具体接口和配额待确认。
 
 ## 目录
 
@@ -16,13 +16,17 @@
 |---|---|
 | [docs/requirements.md](docs/requirements.md) | 已明确的任务需求与待确认指标 |
 | [docs/architecture.md](docs/architecture.md) | 五大系统、十个功能模块及接口 |
+| [docs/modular-design.md](docs/modular-design.md) | 模块化、渐进扩展、故障边界及 ICD 接口管理原则（具体接口未定） |
 | [docs/camera-requirements.md](docs/camera-requirements.md) | M7.1 摄影需求、变焦和软件替代等价性（讨论记录） |
 | [docs/sensor-tradeoffs.md](docs/sensor-tradeoffs.md) | M7.2 D1–D4 传感器规格、成像物理、具体报价与候选基线 |
 | [docs/lens-tradeoffs.md](docs/lens-tradeoffs.md) | M7.2 D5 焦距、视场角、畸变、裁切/变焦与光学候选型号 |
+| [docs/aperture-exposure.md](docs/aperture-exposure.md) | M7.2 D6 光圈、景深、对焦、强光曝光、ND 与成本比较 |
 | [hardware/sensor-candidates.csv](hardware/sensor-candidates.csv) | 传感器原生模式、像素尺寸与动态范围的可追溯资料 |
 | [hardware/sensor-quotes.csv](hardware/sensor-quotes.csv) | 摄像模组与配套处理板的独立公开报价，含 SKU、来源、币种、日期与限制 |
 | [hardware/optics-candidates.csv](hardware/optics-candidates.csv) | 原配镜头的整模组、独立定焦、可变焦的候选型号及规格/适配限制 |
 | [hardware/optics-quotes.csv](hardware/optics-quotes.csv) | 独立镜头独立报价及询价线索；与完整模组报价区分 |
+| [hardware/nd-filter-candidates.csv](hardware/nd-filter-candidates.csv) | 可拆卸 ND 滤镜的参考产品与待询价目标（非基础 BOM） |
+| [hardware/nd-filter-quotes.csv](hardware/nd-filter-quotes.csv) | ND 的公开单片、套装报价及适配限制 |
 | [docs/decisions.md](docs/decisions.md) | 设计讨论、候选方案与决策状态 |
 | [LICENSE](LICENSE) | MIT 开源许可证 |
 | [hardware/bom.csv](hardware/bom.csv) | 候选物料及成本、质量、功耗预算 |
