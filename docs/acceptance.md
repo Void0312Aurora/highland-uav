@@ -107,4 +107,4 @@ python3 -m unittest discover -s tests
 
 当前 P01 已填 [P01 类别复核](../data/acceptance/p01-category-review.md)、[候选方案审查](../data/acceptance/p01-proposal.json) 与 [采购关复核](../data/acceptance/p01-purchase.md)（[JSON 记录](../data/acceptance/p01-purchase.json)）。采购关 BLOCKED 只因当前实际购前条件待核；尚未到期的台架、任务验证不阻塞采购。没有实物到货/连接/运行、实验或监管审批结果。当前步骤仍是确认 A/A M 及相机包装、现有卡槽/卡/线材/PC 条件和到手价，然后按用户决定采购和实际测试。
 
-P02 已填 [V0.3 启动审查](../data/acceptance/p02-start-review.md)、[方案审查](../data/acceptance/p02-proposal.json) 和 [初始软件 bench 审查](../data/acceptance/p02-bench.json)：候选范围/工具资料可审查，实际运行证据仍缺失。无硬件采购，E00–E02 是首条软件参考链；此阶段不确认任何实机性能或操作许可。
+P02 已填 [V0.3 启动审查](../data/acceptance/p02-start-review.md)、[方案审查](../data/acceptance/p02-proposal.json) 与 [软件 bench 审查](../data/acceptance/p02-bench.json)。[软件台架收尾](../data/prototypes/p02-flight-sim/closeout.md)覆盖 E00–E06，当前 bench PASS；方案记录不回改，无硬件采购、实际性能或操作许可结论。

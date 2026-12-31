@@ -1,0 +1,97 @@
+{
+  "id": "P02-E06-1DOF-v01",
+  "host": "HEI",
+  "python": "3.12.3",
+  "matplotlib": "3.11.2",
+  "registered_inputs": {
+    "plan.md": {
+      "bytes": 3014,
+      "sha256": "e8a3a3c4a4e1fbb29205749e3e32b3523136c55a40dbad667fb28d71ae0c5e5e"
+    },
+    "e06_model.py": {
+      "bytes": 2825,
+      "sha256": "6bd6f0084738beba604466c047a816a2eeef824e2b6b0b53cabe4ede6ca5dd8a"
+    },
+    "e06_integrators.py": {
+      "bytes": 2582,
+      "sha256": "75d1bf8c48b974d327112f31428ee056f3a7d512983079c2ebcfa770d22f7fbb"
+    },
+    "run_e06.py": {
+      "bytes": 10794,
+      "sha256": "cac9741ea1cc55c31a002648c3df73d730b27c7fef2e1a21d22ad2ca9c094467"
+    }
+  },
+  "audit_sources": {
+    "plot_e06.py": {
+      "bytes": 4337,
+      "sha256": "bb00249682683ed42a41340da2be7cf0b4c1d1a24b1f0ffcafad503706f93f07"
+    },
+    "audit_e06.py": {
+      "bytes": 5822,
+      "sha256": "3f88cd9636d9d420ac72b1245155bcccab4b78188dcf908762986d718761dd7d"
+    },
+    "test_p02_e06.py": {
+      "bytes": 4583,
+      "sha256": "4634e7c561a0b430d4cf591f00587e89eff7178d9676dbce0595adab9c5c4c91"
+    }
+  },
+  "first_run_and_replay_isolated": {
+    "loopback": "down",
+    "ipv4_routes": 0,
+    "ipv6_routes": 0
+  },
+  "history_manifest_entries_before_and_after": {
+    "e00-e02": 93,
+    "e03": 147,
+    "e04": 161,
+    "e04-batt-land": 72,
+    "e05": 205
+  },
+  "originals_unchanged": true,
+  "independent_process_byte_identical": {
+    "summary.json": {
+      "bytes": 95781,
+      "sha256": "c20b12e7f39e1b5f6fc44e15d8c78b287de1ebd0400e919f418b11a51966d879"
+    },
+    "comparison.csv": {
+      "bytes": 197924,
+      "sha256": "e3fcf7c2c1175c71970136a0598a0d16e00ff767cdb5b36200df4112536d8311"
+    },
+    "convergence.csv": {
+      "bytes": 12952,
+      "sha256": "03941a27a38bfe8bc2638c32f39d2994ef61f72651f17b055ce85d24aa9f0676"
+    },
+    "trajectories-native.csv": {
+      "bytes": 2964806,
+      "sha256": "4bffe8cf359eebe7c0f923e63cbd80287166ac780b7671a3cfd092e4d8314cd6"
+    }
+  },
+  "test_count": 13,
+  "tests": "pass (including sign inversion and corrupted analytic reference)",
+  "resources": {
+    "compute": {
+      "wall_s": 0.65,
+      "user_s": 0.62,
+      "system_s": 0.02,
+      "max_rss_kib": 24960
+    },
+    "replay": {
+      "wall_s": 0.64,
+      "user_s": 0.62,
+      "system_s": 0.02,
+      "max_rss_kib": 24248
+    },
+    "tests": {
+      "wall_s": 0.15,
+      "user_s": 0.14,
+      "system_s": 0.0,
+      "max_rss_kib": 17176
+    },
+    "plot": {
+      "wall_s": 5.75,
+      "user_s": 5.5,
+      "system_s": 0.25,
+      "max_rss_kib": 89144
+    }
+  }
+}

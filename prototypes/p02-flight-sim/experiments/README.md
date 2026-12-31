@@ -151,3 +151,31 @@ venv-headless/bin/python analyze_e05.py "$LAB" "$LAB/analysis-e05-r03" 03 --with
 ```
 
 布局辅助程序只根据固定编译头和符号计算成员偏移，不重建固件；每次只读取同一控制进程自己创建的 SITL 子进程。E05 使用实际各自 `ground_level`，不套用 E04 的 15 m；两个气压地面校准字段是传感器派生输出，不是配置变更。离线标准大气程序不导入 pymavlink、也不连接控制端口。
+
+## E06 固定轴离线实验
+
+在仓库根目录运行。计算只用标准库，图表复用 E00 锁定环境中的 Matplotlib 3.11.2。使用全新私有目录，不写历史 `runs/`、不启动 SITL 或 MAVProxy：
+
+```bash
+lab="$HOME/Workshop/highland-uav-p02-local"
+py="$lab/venv-headless/bin/python"
+exp="$PWD/prototypes/p02-flight-sim/experiments"
+run=$(mktemp -d "$lab/evidence/e06-replay-XXXXXX")
+code=$(mktemp -d "$lab/evidence/e06-code-XXXXXX")
+cp "$exp"/{run_e06,e06_model,e06_integrators,plot_e06,audit_e06}.py "$code/"
+cp "$PWD/data/prototypes/p02-flight-sim/e06/plan.md" "$code/"
+cp "$PWD/tests/test_p02_e06.py" "$code/"
+(cd "$code" && sha256sum plan.md e06_model.py e06_integrators.py run_e06.py) > "$run/inputs.sha256"
+mkdir "$run/mpl-config"
+# 仅在已授权的 HEI 软件台架内用独立网络命名空间；保持回环关闭。
+sudo -n unshare --net --fork --kill-child -- runuser -u "$(id -un)" -- env LC_ALL=C \
+  MPLCONFIGDIR="$run/mpl-config" OPENBLAS_NUM_THREADS=1 bash -eu -c '
+  ip -j link > "$1/network-links.json"
+  ip -j route > "$1/network-routes.json"
+  ip -j -6 route > "$1/network-routes-v6.json"
+  /usr/bin/time -v -o "$1/compute.time" "$2" "$3/run_e06.py" "$1/compute" > "$1/compute.log" 2>&1
+  "$2" "$3/audit_e06.py" "$4" "$1" "$3"
+' _ "$run" "$py" "$code" "$lab"
+```
+
+完整审计依赖 HEI 私有历史清单对应的日志；仅复算数值时可用 `python3 "$exp/run_e06.py" <新目录>`，另用 `python3 "$exp/plot_e06.py" <数值目录> <新图表目录>`。隔离证据不可由非隔离运行替代。公开图表与汇总位于[实验记录](../../../data/prototypes/p02-flight-sim/e06/README.md)，保留原生轨迹、日志和计时结果在上述私有目录，不发布。GNU time 输出以 C locale 记录；阶段计时不决定数值结论。

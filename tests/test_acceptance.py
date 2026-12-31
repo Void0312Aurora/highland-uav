@@ -128,14 +128,17 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(len(parent_rows), len(CATEGORY_IDS))
             self.assertTrue(all(r["explicit"] for r in parent_rows))
 
-    def test_p02_proposal_and_bench_keep_unverified_experiments_pending(self):
+    def test_p02_proposal_remains_conditional_and_software_bench_passes(self):
         proposal = read_json(ROOT / "data/acceptance/p02-proposal.json")
         bench = read_json(ROOT / "data/acceptance/p02-bench.json")
         prop_result = assess(self.baseline, proposal)
         bench_result = assess(self.baseline, bench)
         self.assertEqual(prop_result["result"], "CONDITIONAL")
         self.assertFalse(prop_result["blocked"])
-        self.assertEqual(bench_result["result"], "BLOCKED")
+        self.assertEqual(bench_result["result"], "PASS")
+        self.assertFalse(bench_result["blocked"])
+        statuses = [x["status"] for x in bench["items"]]
+        self.assertCountEqual(statuses, ["pass"]*29 + ["reviewed"]*3 + ["not_applicable"])
         self.assertFalse(bench_result["failed"])
         self.assertEqual(self.item(proposal, "ACC-P02-03")["status"], "pending")
         for rid in ("ACC-P02-03", "ACC-P02-HOST-01", "ACC-P02-HOST-02", "ACC-P02-HOST-03",
@@ -149,8 +152,38 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertEqual(self.item(bench, rid)["status"], "pass")
         for rid in ("ACC-PRJ-04", "ACC-P02-07", "ACC-P02-MODEL-01", "ACC-P02-MODEL-03"):
             with self.subTest(rid=rid):
-                self.assertIn(rid, bench_result["blocked"])
-                self.assertEqual(self.item(bench, rid)["status"], "pending")
+                self.assertNotIn(rid, bench_result["blocked"])
+                self.assertEqual(self.item(bench, rid)["status"], "pass")
+
+    def test_p02_e06_published_evidence_and_scoped_review(self):
+        base = ROOT / "data/prototypes/p02-flight-sim/e06"
+        bench = read_json(ROOT / "data/acceptance/p02-bench.json")
+        scoped = read_json(base / "review.json")
+        self.assertEqual(scoped["parent_configuration_id"], bench["configuration_id"])
+        self.assertEqual(len(scoped["items"]), 4)
+        for item in scoped["items"]:
+            self.assertEqual(item, self.item(bench, item["id"]))
+            for ev in item["evidence"]:
+                self.assertTrue((ROOT / ev["ref"]).is_file())
+        summary = read_json(base / "summary.json")
+        self.assertTrue(summary["passed"])
+        self.assertEqual(len(summary["screening"]), 16)
+        self.assertTrue(all(summary["screening"].values()))
+        runs = {(r["case"], r["variant"], r["solver"], r["step_s"]): r for r in summary["runs"]}
+        self.assertEqual(len(runs), len(summary["runs"]))
+        self.assertEqual(len(runs), 56)
+        self.assertEqual(sum(r["native_samples"] for r in runs.values()), summary["native_rows"])
+        steady = runs["C01", "pd", "rk4", .0125]
+        self.assertAlmostEqual(steady["terminal_target_error_rad"], .05, delta=2e-5)
+        self.assertAlmostEqual(steady["terminal_equilibrium_error_rad"], 0, delta=2e-5)
+        audit = read_json(base / "analysis-audit.json")
+        self.assertTrue(audit["originals_unchanged"])
+        self.assertEqual(sum(audit["history_manifest_entries_before_and_after"].values()), 678)
+        self.assertEqual(audit["first_run_and_replay_isolated"],
+                         {"loopback": "down", "ipv4_routes": 0, "ipv6_routes": 0})
+        self.assertEqual(set(audit["independent_process_byte_identical"]),
+                         {"summary.json", "comparison.csv", "convergence.csv", "trajectories-native.csv"})
+        self.assertFalse((base / "trajectories-native.csv").exists())
 
     def test_p02_bench_e04_faults_and_clean_recovery_bind_evidence(self):
         base = ROOT / "data/prototypes/p02-flight-sim/e04"

@@ -1,0 +1,110 @@
+{
+  "baseline_id": "HUA-ACCEPTANCE",
+  "baseline_revision": "0.3",
+  "configuration_id": "P02-E06-1DOF-v01",
+  "parent_configuration_id": "P02-CANDIDATE-2026-12-31-v01",
+  "review_date": "2026-12-31",
+  "scope": "E06 分项结论及四项余项的证据判读；正式 P02 判定见 data/acceptance/p02-bench.json",
+  "items": [
+    {
+      "id": "ACC-P02-MODEL-01",
+      "status": "pass",
+      "rationale": "HEI 实际计算固定轴单自由度，按自由、恒力矩、正弦力矩和两组 PD 对照共 56 条轨迹核对解析与平衡。R02 四档步长实证 Euler 约一阶、RK4 约四阶；不代表 SITL 或实机等价。",
+      "evidence": [
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/summary.json"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/convergence.csv"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p02-flight-sim/e06/plan.md"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-P02-MODEL-03",
+      "status": "pass",
+      "rationale": "E05 与 E06 均有独立计算与异常用例，参数、适用性及资源记录齐全。E06 在未启用回环且无路由的命名空间独立复算，JSON 与三类 CSV 逐字节相同，异常和解析/反馈负例均被检出。未部署或访问真实设备。",
+      "evidence": [
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e05/atmosphere-audit.json"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/analysis-audit.json"
+        },
+        {
+          "type": "inspection",
+          "ref": "data/prototypes/p02-flight-sim/e06/README.md"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-PRJ-04",
+      "status": "pass",
+      "rationale": "P02-SW-IF-v01 核对七类软件边界、时基、限制与变更影响；E06 在同一方程/初值/网格实际切换 Euler/RK4 并验证精度差异、失败及回归。仅逻辑接口，真实机械、电气、信号及安装未冻结。",
+      "evidence": [
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e00-e02/README.md"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/README.md"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e04/summary.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e05/README.md"
+        },
+        {
+          "type": "inspection",
+          "ref": "prototypes/p02-flight-sim/software-interfaces.md"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/summary.json"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/analysis-audit.json"
+        }
+      ],
+      "next_action": ""
+    },
+    {
+      "id": "ACC-P02-07",
+      "status": "pass",
+      "rationale": "E00–E06 已核对来源、版本、复现命令、日志和失败、实际时间/资源、无新增硬件与许可现金支出；历史哈希复核和独立复算可核。P05 清单完成，硬件和实际无线仍未启动。",
+      "evidence": [
+        {
+          "type": "inspection",
+          "ref": "data/prototypes/p02-flight-sim/closeout.md"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/analysis-audit.json"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p02-flight-sim/experiments/README.md"
+        },
+        {
+          "type": "document",
+          "ref": "prototypes/p02-flight-sim/p05-handoff.md"
+        }
+      ],
+      "next_action": ""
+    }
+  ]
+}

@@ -1,0 +1,3065 @@
+{
+  "configuration_id": "P02-E06-1DOF-v01",
+  "schema": "p02-e06-results/1",
+  "model_inertia_kg_m2": 1.0,
+  "parameters": {
+    "target_rad": 0.3,
+    "kp_nm_rad": 4.0,
+    "kd_nm_s_rad": 2.8
+  },
+  "common_grid_step_s": 0.1,
+  "steps_s": [
+    0.1,
+    0.05,
+    0.025,
+    0.0125
+  ],
+  "trajectory_count": 56,
+  "native_rows": 13256,
+  "public_rows": 894,
+  "screening": {
+    "R00_exact_and_conserved": true,
+    "R01_exact_states_and_euler_signed_bias": true,
+    "R02_euler_theta_rad_decreasing_and_order": true,
+    "R02_euler_omega_rad_s_decreasing_and_order": true,
+    "R02_rk4_theta_rad_decreasing_and_order": true,
+    "R02_rk4_omega_rad_s_decreasing_and_order": true,
+    "R02_rk4_fine_analytic": true,
+    "C00_rk4_fine_analytic_both_variants": true,
+    "C00_terminal_equilibrium_and_speed": true,
+    "C00_rk4_fine_energy_decay": true,
+    "C00_no_feedback_torque_and_separation": true,
+    "C01_rk4_fine_analytic_both_variants": true,
+    "C01_terminal_equilibrium_and_speed": true,
+    "C01_rk4_fine_energy_decay": true,
+    "C01_no_feedback_torque_and_separation": true,
+    "complete_matrix": true
+  },
+  "passed": true,
+  "runs": [
+    {
+      "case": "R00",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.1,
+      "duration_s": 4.0,
+      "native_samples": 41,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.220446049250313e-16,
+          "rmse": 1.2530842263946706e-16,
+          "terminal_signed": -2.220446049250313e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.220446049250313e-16,
+          "rmse": 1.2530842263946706e-16,
+          "terminal_signed": -2.220446049250313e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.20000000000000023,
+      "terminal_omega_rad_s": -0.1,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.005000000000000001,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R00",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.05,
+      "duration_s": 4.0,
+      "native_samples": 81,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.7755575615628914e-16,
+          "rmse": 1.5732960175568512e-16,
+          "terminal_signed": -2.7755575615628914e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.7755575615628914e-16,
+          "rmse": 1.600348496975287e-16,
+          "terminal_signed": -2.7755575615628914e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.2000000000000003,
+      "terminal_omega_rad_s": -0.1,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.005000000000000001,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R00",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.025,
+      "duration_s": 4.0,
+      "native_samples": 161,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 3.0531133177191805e-16,
+          "rmse": 1.7453257774613432e-16,
+          "terminal_signed": -3.0531133177191805e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 3.0531133177191805e-16,
+          "rmse": 1.755326759208532e-16,
+          "terminal_signed": -3.0531133177191805e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.20000000000000032,
+      "terminal_omega_rad_s": -0.1,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.005000000000000001,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R00",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.0125,
+      "duration_s": 4.0,
+      "native_samples": 321,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 3.0531133177191805e-16,
+          "rmse": 1.7923169743427647e-16,
+          "terminal_signed": -3.0531133177191805e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 3.3306690738754696e-16,
+          "rmse": 1.7992540491649756e-16,
+          "terminal_signed": -3.0531133177191805e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.20000000000000032,
+      "terminal_omega_rad_s": -0.1,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.005000000000000001,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R00",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.1,
+      "duration_s": 4.0,
+      "native_samples": 41,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 6.938893903907228e-17,
+          "rmse": 3.7615714491059574e-17,
+          "terminal_signed": -5.551115123125783e-17
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 6.938893903907228e-17,
+          "rmse": 3.7615714491059574e-17,
+          "terminal_signed": -5.551115123125783e-17
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.20000000000000007,
+      "terminal_omega_rad_s": -0.1,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.005000000000000001,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R00",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.05,
+      "duration_s": 4.0,
+      "native_samples": 81,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 1.942890293094024e-16,
+          "rmse": 1.0676140176831385e-16,
+          "terminal_signed": -1.942890293094024e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 1.942890293094024e-16,
+          "rmse": 1.0945648456939473e-16,
+          "terminal_signed": -1.942890293094024e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.2000000000000002,
+      "terminal_omega_rad_s": -0.1,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.005000000000000001,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R00",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.025,
+      "duration_s": 4.0,
+      "native_samples": 161,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.498001805406602e-16,
+          "rmse": 1.4401371405015772e-16,
+          "terminal_signed": -2.498001805406602e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.498001805406602e-16,
+          "rmse": 1.4525792523122013e-16,
+          "terminal_signed": -2.498001805406602e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.20000000000000026,
+      "terminal_omega_rad_s": -0.1,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.005000000000000001,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R00",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.0125,
+      "duration_s": 4.0,
+      "native_samples": 321,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.7755575615628914e-16,
+          "rmse": 1.625710806213256e-16,
+          "terminal_signed": -2.7755575615628914e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 3.0531133177191805e-16,
+          "rmse": 1.6329662682971243e-16,
+          "terminal_signed": -2.7755575615628914e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.2000000000000003,
+      "terminal_omega_rad_s": -0.1,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.005000000000000001,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R01",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.1,
+      "duration_s": 4.0,
+      "native_samples": 41,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.09999999999999831,
+          "rmse": 0.058094750193110806,
+          "terminal_signed": -0.09999999999999831
+        },
+        "omega_rad_s": {
+          "max_abs": 1.1102230246251565e-15,
+          "rmse": 5.204384795847337e-16,
+          "terminal_signed": 1.1102230246251565e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.09999999999999831,
+          "rmse": 0.058094750193110806,
+          "terminal_signed": -0.09999999999999831
+        },
+        "omega_rad_s": {
+          "max_abs": 1.1102230246251565e-15,
+          "rmse": 5.204384795847337e-16,
+          "terminal_signed": 1.1102230246251565e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 5.684341886080802e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 3.7000000000000015,
+      "terminal_omega_rad_s": 1.900000000000001,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 1.805000000000002,
+        "max_upstep_j": 0.09375000000000022,
+        "upsteps_above_1e_10": 38,
+        "max_delta_from_initial_j": 1.800000000000002
+      },
+      "max_momentum_delta": 2.000000000000001,
+      "euler_constant_torque_bias_residual_rad": 1.6930901125533637e-15
+    },
+    {
+      "case": "R01",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.05,
+      "duration_s": 4.0,
+      "native_samples": 81,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.0500000000000016,
+          "rmse": 0.02904737509655581,
+          "terminal_signed": -0.0500000000000016
+        },
+        "omega_rad_s": {
+          "max_abs": 2.6645352591003757e-15,
+          "rmse": 9.925612100359654e-16,
+          "terminal_signed": -2.6645352591003757e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.0500000000000016,
+          "rmse": 0.028957583923156952,
+          "terminal_signed": -0.0500000000000016
+        },
+        "omega_rad_s": {
+          "max_abs": 2.6645352591003757e-15,
+          "rmse": 9.8094154515007e-16,
+          "terminal_signed": -2.6645352591003757e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 5.684341886080802e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 3.7499999999999982,
+      "terminal_omega_rad_s": 1.8999999999999972,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 1.8049999999999948,
+        "max_upstep_j": 0.047187499999999716,
+        "upsteps_above_1e_10": 76,
+        "max_delta_from_initial_j": 1.799999999999995
+      },
+      "max_momentum_delta": 1.9999999999999973,
+      "euler_constant_torque_bias_residual_rad": 2.1649348980190553e-15
+    },
+    {
+      "case": "R01",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.025,
+      "duration_s": 4.0,
+      "native_samples": 161,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.025000000000005684,
+          "rmse": 0.01452368754827959,
+          "terminal_signed": -0.025000000000005684
+        },
+        "omega_rad_s": {
+          "max_abs": 4.6629367034256575e-15,
+          "rmse": 2.221929125972528e-15,
+          "terminal_signed": -4.6629367034256575e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.025000000000005684,
+          "rmse": 0.014456291882777209,
+          "terminal_signed": -0.025000000000005684
+        },
+        "omega_rad_s": {
+          "max_abs": 4.6629367034256575e-15,
+          "rmse": 2.1994939320998044e-15,
+          "terminal_signed": -4.6629367034256575e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 5.684341886080802e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 3.774999999999994,
+      "terminal_omega_rad_s": 1.8999999999999952,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 1.804999999999991,
+        "max_upstep_j": 0.02367187500000001,
+        "upsteps_above_1e_10": 152,
+        "max_delta_from_initial_j": 1.7999999999999912
+      },
+      "max_momentum_delta": 1.9999999999999953,
+      "euler_constant_torque_bias_residual_rad": 5.9674487573602164e-15
+    },
+    {
+      "case": "R01",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.0125,
+      "duration_s": 4.0,
+      "native_samples": 321,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.01249999999999396,
+          "rmse": 0.007261843774138667,
+          "terminal_signed": -0.01249999999999396
+        },
+        "omega_rad_s": {
+          "max_abs": 1.0436096431476471e-14,
+          "rmse": 3.903290411453322e-15,
+          "terminal_signed": 1.0436096431476471e-14
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.01249999999999396,
+          "rmse": 0.007222514350395201,
+          "terminal_signed": -0.01249999999999396
+        },
+        "omega_rad_s": {
+          "max_abs": 1.0436096431476471e-14,
+          "rmse": 3.78443321627022e-15,
+          "terminal_signed": 1.0436096431476471e-14
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 5.684341886080802e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 3.787500000000006,
+      "terminal_omega_rad_s": 1.9000000000000103,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 1.8050000000000197,
+        "max_upstep_j": 0.01185546875000032,
+        "upsteps_above_1e_10": 304,
+        "max_delta_from_initial_j": 1.8000000000000198
+      },
+      "max_momentum_delta": 2.00000000000001,
+      "euler_constant_torque_bias_residual_rad": 6.040307143351242e-15
+    },
+    {
+      "case": "R01",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.1,
+      "duration_s": 4.0,
+      "native_samples": 41,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 8.881784197001252e-16,
+          "rmse": 3.5988392582190646e-16,
+          "terminal_signed": 8.881784197001252e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 1.1102230246251565e-15,
+          "rmse": 5.204384795847337e-16,
+          "terminal_signed": 1.1102230246251565e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 8.881784197001252e-16,
+          "rmse": 3.5988392582190646e-16,
+          "terminal_signed": 8.881784197001252e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 1.1102230246251565e-15,
+          "rmse": 5.204384795847337e-16,
+          "terminal_signed": 1.1102230246251565e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 5.684341886080802e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 3.8000000000000007,
+      "terminal_omega_rad_s": 1.900000000000001,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 1.805000000000002,
+        "max_upstep_j": 0.09375000000000022,
+        "upsteps_above_1e_10": 38,
+        "max_delta_from_initial_j": 1.800000000000002
+      },
+      "max_momentum_delta": 2.000000000000001,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R01",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.05,
+      "duration_s": 4.0,
+      "native_samples": 81,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 1.3322676295501878e-15,
+          "rmse": 3.574479136108003e-16,
+          "terminal_signed": -1.3322676295501878e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 2.6645352591003757e-15,
+          "rmse": 9.925612100359654e-16,
+          "terminal_signed": -2.6645352591003757e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 1.7763568394002505e-15,
+          "rmse": 4.037976694578963e-16,
+          "terminal_signed": -1.3322676295501878e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 2.6645352591003757e-15,
+          "rmse": 9.8094154515007e-16,
+          "terminal_signed": -2.6645352591003757e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 5.684341886080802e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 3.7999999999999985,
+      "terminal_omega_rad_s": 1.8999999999999972,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 1.8049999999999948,
+        "max_upstep_j": 0.047187499999999716,
+        "upsteps_above_1e_10": 76,
+        "max_delta_from_initial_j": 1.799999999999995
+      },
+      "max_momentum_delta": 1.9999999999999973,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R01",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.025,
+      "duration_s": 4.0,
+      "native_samples": 161,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 5.773159728050814e-15,
+          "rmse": 2.283885350164734e-15,
+          "terminal_signed": -5.773159728050814e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 4.6629367034256575e-15,
+          "rmse": 2.221929125972528e-15,
+          "terminal_signed": -4.6629367034256575e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 6.217248937900877e-15,
+          "rmse": 2.251287716247285e-15,
+          "terminal_signed": -5.773159728050814e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 4.6629367034256575e-15,
+          "rmse": 2.1994939320998044e-15,
+          "terminal_signed": -4.6629367034256575e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 5.684341886080802e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 3.799999999999994,
+      "terminal_omega_rad_s": 1.8999999999999952,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 1.804999999999991,
+        "max_upstep_j": 0.02367187500000001,
+        "upsteps_above_1e_10": 152,
+        "max_delta_from_initial_j": 1.7999999999999912
+      },
+      "max_momentum_delta": 1.9999999999999953,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R01",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.0125,
+      "duration_s": 4.0,
+      "native_samples": 321,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 6.217248937900877e-15,
+          "rmse": 1.816298294309396e-15,
+          "terminal_signed": 6.217248937900877e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 1.0436096431476471e-14,
+          "rmse": 3.903290411453322e-15,
+          "terminal_signed": 1.0436096431476471e-14
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 6.217248937900877e-15,
+          "rmse": 1.677859587916867e-15,
+          "terminal_signed": 6.217248937900877e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 1.0436096431476471e-14,
+          "rmse": 3.78443321627022e-15,
+          "terminal_signed": 1.0436096431476471e-14
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 5.684341886080802e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 3.800000000000006,
+      "terminal_omega_rad_s": 1.9000000000000103,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 1.8050000000000197,
+        "max_upstep_j": 0.01185546875000032,
+        "upsteps_above_1e_10": 304,
+        "max_delta_from_initial_j": 1.8000000000000198
+      },
+      "max_momentum_delta": 2.00000000000001,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R02",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.1,
+      "duration_s": 4.0,
+      "native_samples": 41,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.1328240882591083,
+          "rmse": 0.06997080372739845,
+          "terminal_signed": 0.1328240882591083
+        },
+        "omega_rad_s": {
+          "max_abs": 0.049982473785522265,
+          "rmse": 0.03315328991152751,
+          "terminal_signed": 0.013765755998450646
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.1328240882591083,
+          "rmse": 0.06997080372739845,
+          "terminal_signed": 0.1328240882591083
+        },
+        "omega_rad_s": {
+          "max_abs": 0.049982473785522265,
+          "rmse": 0.03315328991152751,
+          "terminal_signed": 0.013765755998450646
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.09006767663177775,
+      "terminal_omega_rad_s": -0.4260244962016082,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.09074843568191704,
+        "max_upstep_j": 0.012310098710311634,
+        "upsteps_above_1e_10": 25,
+        "max_delta_from_initial_j": 0.10065363745845123
+      },
+      "max_momentum_delta": 0.4093210845252504,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R02",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.05,
+      "duration_s": 4.0,
+      "native_samples": 81,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.0667067279281809,
+          "rmse": 0.035470620488809695,
+          "terminal_signed": 0.0667067279281809
+        },
+        "omega_rad_s": {
+          "max_abs": 0.024994162112545293,
+          "rmse": 0.01657790501743609,
+          "terminal_signed": 0.0067631845184830675
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.0667067279281809,
+          "rmse": 0.03530157871394619,
+          "terminal_signed": 0.0667067279281809
+        },
+        "omega_rad_s": {
+          "max_abs": 0.024994162112545293,
+          "rmse": 0.0166723613683729,
+          "terminal_signed": 0.0067631845184830675
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.023950316300850354,
+      "terminal_omega_rad_s": -0.4330270676815758,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.09375622067245201,
+        "max_upstep_j": 0.006407235341966376,
+        "upsteps_above_1e_10": 49,
+        "max_delta_from_initial_j": 0.1064784394540801
+      },
+      "max_momentum_delta": 0.3970925024718378,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R02",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.025,
+      "duration_s": 4.0,
+      "native_samples": 161,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.0334248057488784,
+          "rmse": 0.017856710807042438,
+          "terminal_signed": 0.0334248057488784
+        },
+        "omega_rad_s": {
+          "max_abs": 0.01249781209084705,
+          "rmse": 0.008289378593833573,
+          "terminal_signed": 0.0033516799520595386
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.0334248057488784,
+          "rmse": 0.017730982992835154,
+          "terminal_signed": 0.0334248057488784
+        },
+        "omega_rad_s": {
+          "max_abs": 0.012499997480094949,
+          "rmse": 0.008360554909970766,
+          "terminal_signed": 0.0033516799520595386
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.009331605878452146,
+      "terminal_omega_rad_s": -0.4364385722479993,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.09523931367293606,
+        "max_upstep_j": 0.003264325578601311,
+        "upsteps_above_1e_10": 96,
+        "max_delta_from_initial_j": 0.10940085699333386
+      },
+      "max_momentum_delta": 0.39087659226122373,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R02",
+      "variant": "open",
+      "solver": "euler",
+      "step_s": 0.0125,
+      "duration_s": 4.0,
+      "native_samples": 321,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.016729983843727408,
+          "rmse": 0.008958715862238259,
+          "terminal_signed": 0.016729983843727408
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0062490887871760326,
+          "rmse": 0.00414480969914589,
+          "terminal_signed": 0.001668362590382888
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.016729983843727408,
+          "rmse": 0.008885684804891707,
+          "terminal_signed": 0.016729983843727408
+        },
+        "omega_rad_s": {
+          "max_abs": 0.006249910182433316,
+          "rmse": 0.0041864279341456,
+          "terminal_signed": 0.001668362590382888
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.026026427783603135,
+      "terminal_omega_rad_s": -0.43812188960967596,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.09597539507757655,
+        "max_upstep_j": 0.0016474328287999565,
+        "upsteps_above_1e_10": 193,
+        "max_delta_from_initial_j": 0.11091258604488619
+      },
+      "max_momentum_delta": 0.387743244099365,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R02",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.1,
+      "duration_s": 4.0,
+      "native_samples": 41,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 1.7616879699478005e-07,
+          "rmse": 1.1684705608188244e-07,
+          "terminal_signed": -4.682084664420216e-08
+        },
+        "omega_rad_s": {
+          "max_abs": 3.815933030670848e-08,
+          "rmse": 2.793709177772843e-08,
+          "terminal_signed": -3.371400286722448e-08
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 1.7616879699478005e-07,
+          "rmse": 1.1684705608188244e-07,
+          "terminal_signed": -4.682084664420216e-08
+        },
+        "omega_rad_s": {
+          "max_abs": 3.815933030670848e-08,
+          "rmse": 2.793709177772843e-08,
+          "terminal_signed": -3.371400286722448e-08
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.04275645844817719,
+      "terminal_omega_rad_s": -0.4397902859140617,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.09670774779218608,
+        "max_upstep_j": 0.01326916088684904,
+        "upsteps_above_1e_10": 24,
+        "max_delta_from_initial_j": 0.11232831674559275
+      },
+      "max_momentum_delta": 0.3845930074785481,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R02",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.05,
+      "duration_s": 4.0,
+      "native_samples": 81,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 1.1003627342631717e-08,
+          "rmse": 7.298349580417649e-09,
+          "terminal_signed": -2.9244630328495447e-09
+        },
+        "omega_rad_s": {
+          "max_abs": 2.3840585061662978e-09,
+          "rmse": 1.745409593038875e-09,
+          "terminal_signed": -2.106330498907738e-09
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 1.1003627342631717e-08,
+          "rmse": 7.34005572288089e-09,
+          "terminal_signed": -2.9244630328495447e-09
+        },
+        "omega_rad_s": {
+          "max_abs": 2.3840585061662978e-09,
+          "rmse": 1.7486062992917647e-09,
+          "terminal_signed": -2.106330498907738e-09
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.042756414551793576,
+      "terminal_omega_rad_s": -0.43979025430638935,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.0967077338914393,
+        "max_upstep_j": 0.006639755790747159,
+        "upsteps_above_1e_10": 48,
+        "max_delta_from_initial_j": 0.11232829942364135
+      },
+      "max_momentum_delta": 0.3845929717032762,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R02",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.025,
+      "duration_s": 4.0,
+      "native_samples": 161,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 6.876190727922449e-10,
+          "rmse": 4.560754673239422e-10,
+          "terminal_signed": -1.8275097407594032e-10
+        },
+        "omega_rad_s": {
+          "max_abs": 1.4898965394749553e-10,
+          "rmse": 1.090778483957956e-10,
+          "terminal_signed": -1.31633426381228e-10
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 6.876788027909697e-10,
+          "rmse": 4.5999732917018984e-10,
+          "terminal_signed": -1.8275097407594032e-10
+        },
+        "omega_rad_s": {
+          "max_abs": 1.4899842470939006e-10,
+          "rmse": 1.0937498087477511e-10,
+          "terminal_signed": -1.31633426381228e-10
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.04275641181008152,
+      "terminal_omega_rad_s": -0.4397902523316923,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.09670773302298678,
+        "max_upstep_j": 0.003324090144677723,
+        "upsteps_above_1e_10": 96,
+        "max_delta_from_initial_j": 0.11242603442650076
+      },
+      "max_momentum_delta": 0.3846153823941224,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "R02",
+      "variant": "open",
+      "solver": "rk4",
+      "step_s": 0.0125,
+      "duration_s": 4.0,
+      "native_samples": 321,
+      "common_samples": 41,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 4.297506794870287e-11,
+          "rmse": 2.8503870889082276e-11,
+          "terminal_signed": -1.1422335299826614e-11
+        },
+        "omega_rad_s": {
+          "max_abs": 9.311718063287344e-12,
+          "rmse": 6.817299322621545e-12,
+          "terminal_signed": -8.22719670168226e-12
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 4.29797308854063e-11,
+          "rmse": 2.8790293141523668e-11,
+          "terminal_signed": -1.1422335299826614e-11
+        },
+        "omega_rad_s": {
+          "max_abs": 9.31243970825335e-12,
+          "rmse": 6.8388690231759655e-12,
+          "terminal_signed": -8.22719670168226e-12
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": -0.04275641163875288,
+      "terminal_omega_rad_s": -0.43979025220828605,
+      "target_rad": null,
+      "terminal_target_error_rad": null,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.5,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.005000000000000001,
+        "end_j": 0.09670773296871392,
+        "max_upstep_j": 0.0016624067079767796,
+        "upsteps_above_1e_10": 194,
+        "max_delta_from_initial_j": 0.11242603435880678
+      },
+      "max_momentum_delta": 0.3846153822544365,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "no_feedback",
+      "solver": "euler",
+      "step_s": 0.1,
+      "duration_s": 8.0,
+      "native_samples": 81,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 6.661338147750939e-16,
+          "rmse": 3.506496427429295e-16,
+          "terminal_signed": 2.220446049250313e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 6.661338147750939e-16,
+          "rmse": 3.506496427429295e-16,
+          "terminal_signed": 2.220446049250313e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 1.1,
+      "terminal_omega_rad_s": 0.15,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.8,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 0.01125,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "no_feedback",
+      "solver": "euler",
+      "step_s": 0.05,
+      "duration_s": 8.0,
+      "native_samples": 161,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.886579864025407e-15,
+          "rmse": 1.260939847206659e-15,
+          "terminal_signed": -1.9984014443252818e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.886579864025407e-15,
+          "rmse": 1.250052547606857e-15,
+          "terminal_signed": -1.9984014443252818e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 1.0999999999999979,
+      "terminal_omega_rad_s": 0.15,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.7999999999999978,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 0.01125,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "no_feedback",
+      "solver": "euler",
+      "step_s": 0.025,
+      "duration_s": 8.0,
+      "native_samples": 321,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.6645352591003757e-15,
+          "rmse": 1.068111163115883e-15,
+          "terminal_signed": 6.661338147750939e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.886579864025407e-15,
+          "rmse": 1.0846338586781246e-15,
+          "terminal_signed": 6.661338147750939e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 1.1000000000000005,
+      "terminal_omega_rad_s": 0.15,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.8000000000000005,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 0.01125,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "no_feedback",
+      "solver": "euler",
+      "step_s": 0.0125,
+      "duration_s": 8.0,
+      "native_samples": 641,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 9.2148511043888e-15,
+          "rmse": 3.8950325210318364e-15,
+          "terminal_signed": -5.329070518200751e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 9.325873406851315e-15,
+          "rmse": 3.886560687031697e-15,
+          "terminal_signed": -5.329070518200751e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 1.0999999999999945,
+      "terminal_omega_rad_s": 0.15,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.7999999999999945,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 0.01125,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "no_feedback",
+      "solver": "rk4",
+      "step_s": 0.1,
+      "duration_s": 8.0,
+      "native_samples": 81,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 6.661338147750939e-16,
+          "rmse": 3.506496427429295e-16,
+          "terminal_signed": 2.220446049250313e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 6.661338147750939e-16,
+          "rmse": 3.506496427429295e-16,
+          "terminal_signed": 2.220446049250313e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 1.1,
+      "terminal_omega_rad_s": 0.15,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.8,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 0.01125,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "no_feedback",
+      "solver": "rk4",
+      "step_s": 0.05,
+      "duration_s": 8.0,
+      "native_samples": 161,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.886579864025407e-15,
+          "rmse": 1.260939847206659e-15,
+          "terminal_signed": -1.9984014443252818e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.886579864025407e-15,
+          "rmse": 1.250052547606857e-15,
+          "terminal_signed": -1.9984014443252818e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 1.0999999999999979,
+      "terminal_omega_rad_s": 0.15,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.7999999999999978,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 0.01125,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "no_feedback",
+      "solver": "rk4",
+      "step_s": 0.025,
+      "duration_s": 8.0,
+      "native_samples": 321,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.6645352591003757e-15,
+          "rmse": 1.068111163115883e-15,
+          "terminal_signed": 6.661338147750939e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.886579864025407e-15,
+          "rmse": 1.0846338586781246e-15,
+          "terminal_signed": 6.661338147750939e-16
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 1.1000000000000005,
+      "terminal_omega_rad_s": 0.15,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.8000000000000005,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 0.01125,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "no_feedback",
+      "solver": "rk4",
+      "step_s": 0.0125,
+      "duration_s": 8.0,
+      "native_samples": 641,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 9.2148511043888e-15,
+          "rmse": 3.8950325210318364e-15,
+          "terminal_signed": -5.329070518200751e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 9.325873406851315e-15,
+          "rmse": 3.886560687031697e-15,
+          "terminal_signed": -5.329070518200751e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "terminal_signed": 0.0
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 1.0999999999999945,
+      "terminal_omega_rad_s": 0.15,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.7999999999999945,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 0.01125,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.0
+      },
+      "max_momentum_delta": 0.0,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "pd",
+      "solver": "euler",
+      "step_s": 0.1,
+      "duration_s": 8.0,
+      "native_samples": 81,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.02189509215799068,
+          "rmse": 0.0075045782540932434,
+          "terminal_signed": -9.691245935639081e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.039757872155709584,
+          "rmse": 0.01416816361657903,
+          "terminal_signed": 2.273539573887109e-05
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.02189509215799068,
+          "rmse": 0.0075045782540932434,
+          "terminal_signed": -9.691245935639081e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.039757872155709584,
+          "rmse": 0.01416816361657903,
+          "terminal_signed": 2.273539573887109e-05
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.2999915918493844,
+      "terminal_omega_rad_s": 1.1499523717976683e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": -8.40815061559086e-06,
+      "equilibrium_rad": 0.3,
+      "terminal_equilibrium_error_rad": -8.40815061559086e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.33125000000000004,
+        "end_j": 2.0751351641907604e-10,
+        "max_upstep_j": 0.0011119999999999464,
+        "upsteps_above_1e_10": 10,
+        "max_delta_from_initial_j": 0.33124999979248654
+      },
+      "max_momentum_delta": 0.26242726400000005,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "pd",
+      "solver": "euler",
+      "step_s": 0.05,
+      "duration_s": 8.0,
+      "native_samples": 161,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.010287017055019443,
+          "rmse": 0.003558911234552359,
+          "terminal_signed": -5.572290553923498e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.018431348542126247,
+          "rmse": 0.0065921226817738775,
+          "terminal_signed": 9.08471506229682e-06
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.010301543786877698,
+          "rmse": 0.003570039344120718,
+          "terminal_signed": -5.572290553923498e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.018431348542126247,
+          "rmse": 0.006612799658968972,
+          "terminal_signed": 9.08471506229682e-06
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.2999957108047661,
+      "terminal_omega_rad_s": -2.1511569585975883e-06,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": -4.289195233875276e-06,
+      "equilibrium_rad": 0.3,
+      "terminal_equilibrium_error_rad": -4.289195233875276e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.33125000000000004,
+        "end_j": 3.910812963885818e-11,
+        "max_upstep_j": 1.0818377614985834e-05,
+        "upsteps_above_1e_10": 10,
+        "max_delta_from_initial_j": 0.33124999996089194
+      },
+      "max_momentum_delta": 0.2427566317656041,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "pd",
+      "solver": "euler",
+      "step_s": 0.025,
+      "duration_s": 8.0,
+      "native_samples": 321,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.004996215703065188,
+          "rmse": 0.0017365668054440963,
+          "terminal_signed": -2.761027166897634e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.00888470688533427,
+          "rmse": 0.003185814331245485,
+          "terminal_signed": 3.7426073387078897e-06
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.005004370608416908,
+          "rmse": 0.0017447089017239448,
+          "terminal_signed": -2.761027166897634e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.00888470688533427,
+          "rmse": 0.0032007932487552733,
+          "terminal_signed": 3.7426073387078897e-06
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.29999852206815314,
+      "terminal_omega_rad_s": -7.493264682186518e-06,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": -1.4779318468494118e-06,
+      "equilibrium_rad": 0.3,
+      "terminal_equilibrium_error_rad": -1.4779318468494118e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.33125000000000004,
+        "end_j": 3.2443072886515334e-11,
+        "max_upstep_j": 2.2200328521378284e-06,
+        "upsteps_above_1e_10": 12,
+        "max_delta_from_initial_j": 0.331249999967557
+      },
+      "max_momentum_delta": 0.23335369573917478,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "pd",
+      "solver": "euler",
+      "step_s": 0.0125,
+      "duration_s": 8.0,
+      "native_samples": 641,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.0024632426652505535,
+          "rmse": 0.0008581531830104507,
+          "terminal_signed": -1.3541334472622069e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.004363271289299364,
+          "rmse": 0.00156676468024725,
+          "terminal_signed": 1.6574587142160779e-06
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.0024673882112897783,
+          "rmse": 0.000862848572950785,
+          "terminal_signed": -1.3541334472622069e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.004365710049446303,
+          "rmse": 0.001575359965487155,
+          "terminal_signed": 1.6574587142160779e-06
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.2999999289618728,
+      "terminal_omega_rad_s": -9.57841330667833e-06,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": -7.103812721398484e-08,
+      "equilibrium_rad": 0.3,
+      "terminal_equilibrium_error_rad": -7.103812721398484e-08,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.33125000000000004,
+        "end_j": 4.588309356781239e-11,
+        "max_upstep_j": 4.985822533993926e-07,
+        "upsteps_above_1e_10": 14,
+        "max_delta_from_initial_j": 0.33124999995411697
+      },
+      "max_momentum_delta": 0.22890598813321109,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "pd",
+      "solver": "rk4",
+      "step_s": 0.1,
+      "duration_s": 8.0,
+      "native_samples": 81,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 3.6071987821739704e-06,
+          "rmse": 1.2353438841165166e-06,
+          "terminal_signed": -1.470739363629292e-09
+        },
+        "omega_rad_s": {
+          "max_abs": 5.418599822698544e-06,
+          "rmse": 1.9248986442737565e-06,
+          "terminal_signed": 3.0080163132057596e-09
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 3.6071987821739704e-06,
+          "rmse": 1.2353438841165166e-06,
+          "terminal_signed": -1.470739363629292e-09
+        },
+        "omega_rad_s": {
+          "max_abs": 5.418599822698544e-06,
+          "rmse": 1.9248986442737565e-06,
+          "terminal_signed": 3.0080163132057596e-09
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.3000012816245807,
+      "terminal_omega_rad_s": -1.1232864004581202e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 1.2816245806845927e-06,
+      "equilibrium_rad": 0.3,
+      "terminal_equilibrium_error_rad": 1.2816245806845927e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.33125000000000004,
+        "end_j": 6.637374000433793e-11,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.3312499999336263
+      },
+      "max_momentum_delta": 0.22281776409070245,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "pd",
+      "solver": "rk4",
+      "step_s": 0.05,
+      "duration_s": 8.0,
+      "native_samples": 161,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.1611487874273472e-07,
+          "rmse": 7.361023346953865e-08,
+          "terminal_signed": -8.422579300670918e-11
+        },
+        "omega_rad_s": {
+          "max_abs": 3.2898328469754823e-07,
+          "rmse": 1.15761979142488e-07,
+          "terminal_signed": 1.8116248801938132e-10
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.1611487874273472e-07,
+          "rmse": 7.383839796015572e-08,
+          "terminal_signed": -8.422579300670918e-11
+        },
+        "omega_rad_s": {
+          "max_abs": 3.2898328469754823e-07,
+          "rmse": 1.1612431170812025e-07,
+          "terminal_signed": 1.8116248801938132e-10
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.30000128301109424,
+      "terminal_omega_rad_s": -1.1235690858406388e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 1.2830110942552153e-06,
+      "equilibrium_rad": 0.3,
+      "terminal_equilibrium_error_rad": 1.2830110942552153e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.33125000000000004,
+        "end_j": 6.641260946880237e-11,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.33124999993358745
+      },
+      "max_momentum_delta": 0.22461693418937576,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "pd",
+      "solver": "rk4",
+      "step_s": 0.025,
+      "duration_s": 8.0,
+      "native_samples": 321,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 1.3205544519001577e-08,
+          "rmse": 4.489182034645537e-09,
+          "terminal_signed": -5.030365013425353e-12
+        },
+        "omega_rad_s": {
+          "max_abs": 2.0253774046796735e-08,
+          "rmse": 7.100087174043524e-09,
+          "terminal_signed": 1.1097870188201287e-11
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 1.3205544519001577e-08,
+          "rmse": 4.510103017826937e-09,
+          "terminal_signed": -5.030365013425353e-12
+        },
+        "omega_rad_s": {
+          "max_abs": 2.0253774046796735e-08,
+          "rmse": 7.133396586686315e-09,
+          "terminal_signed": 1.1097870188201287e-11
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.30000128309028967,
+      "terminal_omega_rad_s": -1.123586092302422e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 1.2830902896832086e-06,
+      "equilibrium_rad": 0.3,
+      "terminal_equilibrium_error_rad": 1.2830902896832086e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.33125000000000004,
+        "end_j": 6.641492672373001e-11,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.3312499999335851
+      },
+      "max_momentum_delta": 0.22461689458935444,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C00",
+      "variant": "pd",
+      "solver": "rk4",
+      "step_s": 0.0125,
+      "duration_s": 8.0,
+      "native_samples": 641,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 8.157915454276576e-10,
+          "rmse": 2.771085246980488e-10,
+          "terminal_signed": -3.0725422206501207e-13
+        },
+        "omega_rad_s": {
+          "max_abs": 1.2558355744207716e-09,
+          "rmse": 4.3962899324704513e-10,
+          "terminal_signed": 6.864078973451999e-13
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 8.157915454276576e-10,
+          "rmse": 2.7861694877690404e-10,
+          "terminal_signed": -3.0725422206501207e-13
+        },
+        "omega_rad_s": {
+          "max_abs": 1.2558355744207716e-09,
+          "rmse": 4.420355421194563e-10,
+          "terminal_signed": 6.864078973451999e-13
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.3000012830950128,
+      "terminal_omega_rad_s": -1.123587133448651e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 1.283095012794e-06,
+      "equilibrium_rad": 0.3,
+      "terminal_equilibrium_error_rad": 1.283095012794e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.33125000000000004,
+        "end_j": 6.64150679462815e-11,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.33124999993358495
+      },
+      "max_momentum_delta": 0.22461689291617162,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "no_feedback",
+      "solver": "euler",
+      "step_s": 0.1,
+      "duration_s": 8.0,
+      "native_samples": 81,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.07999999999999474,
+          "rmse": 0.04633213427704898,
+          "terminal_signed": -0.07999999999999474
+        },
+        "omega_rad_s": {
+          "max_abs": 1.3322676295501878e-15,
+          "rmse": 7.53684257361744e-16,
+          "terminal_signed": 1.3322676295501878e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.07999999999999474,
+          "rmse": 0.04633213427704898,
+          "terminal_signed": -0.07999999999999474
+        },
+        "omega_rad_s": {
+          "max_abs": 1.3322676295501878e-15,
+          "rmse": 7.53684257361744e-16,
+          "terminal_signed": 1.3322676295501878e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 1.1368683772161603e-13,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 7.420000000000005,
+      "terminal_omega_rad_s": 1.7500000000000013,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 7.120000000000005,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 1.5312500000000024,
+        "max_upstep_j": 0.034800000000000164,
+        "upsteps_above_1e_10": 80,
+        "max_delta_from_initial_j": 1.5200000000000025
+      },
+      "max_momentum_delta": 1.6000000000000014,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "no_feedback",
+      "solver": "euler",
+      "step_s": 0.05,
+      "duration_s": 8.0,
+      "native_samples": 161,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.039999999999995595,
+          "rmse": 0.023166067138523715,
+          "terminal_signed": -0.039999999999995595
+        },
+        "omega_rad_s": {
+          "max_abs": 1.3322676295501878e-15,
+          "rmse": 7.53734731796395e-16,
+          "terminal_signed": 1.3322676295501878e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.039999999999995595,
+          "rmse": 0.02313006701243907,
+          "terminal_signed": -0.039999999999995595
+        },
+        "omega_rad_s": {
+          "max_abs": 1.3322676295501878e-15,
+          "rmse": 7.473449463209173e-16,
+          "terminal_signed": 1.3322676295501878e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 1.1368683772161603e-13,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 7.460000000000004,
+      "terminal_omega_rad_s": 1.7500000000000013,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 7.160000000000005,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 1.5312500000000024,
+        "max_upstep_j": 0.017450000000000188,
+        "upsteps_above_1e_10": 160,
+        "max_delta_from_initial_j": 1.5200000000000025
+      },
+      "max_momentum_delta": 1.6000000000000014,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "no_feedback",
+      "solver": "euler",
+      "step_s": 0.025,
+      "duration_s": 8.0,
+      "native_samples": 321,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.020000000000027107,
+          "rmse": 0.01158303356926858,
+          "terminal_signed": -0.020000000000027107
+        },
+        "omega_rad_s": {
+          "max_abs": 1.532107773982716e-14,
+          "rmse": 6.0092164536408014e-15,
+          "terminal_signed": -1.532107773982716e-14
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.020000000000027107,
+          "rmse": 0.011556022960638254,
+          "terminal_signed": -0.020000000000027107
+        },
+        "omega_rad_s": {
+          "max_abs": 1.532107773982716e-14,
+          "rmse": 5.950525691746555e-15,
+          "terminal_signed": -1.532107773982716e-14
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 1.1368683772161603e-13,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 7.479999999999973,
+      "terminal_omega_rad_s": 1.7499999999999847,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 7.179999999999973,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 1.5312499999999731,
+        "max_upstep_j": 0.00873749999999962,
+        "upsteps_above_1e_10": 320,
+        "max_delta_from_initial_j": 1.5199999999999732
+      },
+      "max_momentum_delta": 1.5999999999999848,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "no_feedback",
+      "solver": "euler",
+      "step_s": 0.0125,
+      "duration_s": 8.0,
+      "native_samples": 641,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.010000000000079723,
+          "rmse": 0.005791516784660395,
+          "terminal_signed": -0.010000000000079723
+        },
+        "omega_rad_s": {
+          "max_abs": 2.6423307986078726e-14,
+          "rmse": 1.3501585712487833e-14,
+          "terminal_signed": -2.6423307986078726e-14
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.010000000000079723,
+          "rmse": 0.005775757526102613,
+          "terminal_signed": -0.010000000000079723
+        },
+        "omega_rad_s": {
+          "max_abs": 2.6423307986078726e-14,
+          "rmse": 1.3438905896836848e-14,
+          "terminal_signed": -2.6423307986078726e-14
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 1.1368683772161603e-13,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 7.48999999999992,
+      "terminal_omega_rad_s": 1.7499999999999736,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 7.1899999999999205,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 1.5312499999999538,
+        "max_upstep_j": 0.004371874999999914,
+        "upsteps_above_1e_10": 640,
+        "max_delta_from_initial_j": 1.5199999999999538
+      },
+      "max_momentum_delta": 1.5999999999999737,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "no_feedback",
+      "solver": "rk4",
+      "step_s": 0.1,
+      "duration_s": 8.0,
+      "native_samples": 81,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 1.7763568394002505e-15,
+          "rmse": 1.0019545042318877e-15,
+          "terminal_signed": 1.7763568394002505e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 1.1102230246251565e-15,
+          "rmse": 5.9316207417144e-16,
+          "terminal_signed": 1.1102230246251565e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 1.7763568394002505e-15,
+          "rmse": 1.0019545042318877e-15,
+          "terminal_signed": 1.7763568394002505e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 1.1102230246251565e-15,
+          "rmse": 5.9316207417144e-16,
+          "terminal_signed": 1.1102230246251565e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 1.1368683772161603e-13,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 7.500000000000002,
+      "terminal_omega_rad_s": 1.750000000000001,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 7.200000000000002,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 1.531250000000002,
+        "max_upstep_j": 0.034800000000000164,
+        "upsteps_above_1e_10": 80,
+        "max_delta_from_initial_j": 1.520000000000002
+      },
+      "max_momentum_delta": 1.6000000000000012,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "no_feedback",
+      "solver": "rk4",
+      "step_s": 0.05,
+      "duration_s": 8.0,
+      "native_samples": 161,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 6.217248937900877e-15,
+          "rmse": 2.7144140093489877e-15,
+          "terminal_signed": 6.217248937900877e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 1.3322676295501878e-15,
+          "rmse": 7.53734731796395e-16,
+          "terminal_signed": 1.3322676295501878e-15
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 6.217248937900877e-15,
+          "rmse": 2.689924210775207e-15,
+          "terminal_signed": 6.217248937900877e-15
+        },
+        "omega_rad_s": {
+          "max_abs": 1.3322676295501878e-15,
+          "rmse": 7.473449463209173e-16,
+          "terminal_signed": 1.3322676295501878e-15
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 1.1368683772161603e-13,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 7.500000000000006,
+      "terminal_omega_rad_s": 1.7500000000000013,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 7.200000000000006,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 1.5312500000000024,
+        "max_upstep_j": 0.017450000000000188,
+        "upsteps_above_1e_10": 160,
+        "max_delta_from_initial_j": 1.5200000000000025
+      },
+      "max_momentum_delta": 1.6000000000000014,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "no_feedback",
+      "solver": "rk4",
+      "step_s": 0.025,
+      "duration_s": 8.0,
+      "native_samples": 321,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.7533531010703882e-14,
+          "rmse": 8.284013004300222e-15,
+          "terminal_signed": -2.7533531010703882e-14
+        },
+        "omega_rad_s": {
+          "max_abs": 1.532107773982716e-14,
+          "rmse": 6.0092164536408014e-15,
+          "terminal_signed": -1.532107773982716e-14
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.7533531010703882e-14,
+          "rmse": 8.063278360372196e-15,
+          "terminal_signed": -2.7533531010703882e-14
+        },
+        "omega_rad_s": {
+          "max_abs": 1.532107773982716e-14,
+          "rmse": 5.950525691746555e-15,
+          "terminal_signed": -1.532107773982716e-14
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 1.1368683772161603e-13,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 7.4999999999999725,
+      "terminal_omega_rad_s": 1.7499999999999847,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 7.199999999999973,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 1.5312499999999731,
+        "max_upstep_j": 0.00873749999999962,
+        "upsteps_above_1e_10": 320,
+        "max_delta_from_initial_j": 1.5199999999999732
+      },
+      "max_momentum_delta": 1.5999999999999848,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "no_feedback",
+      "solver": "rk4",
+      "step_s": 0.0125,
+      "duration_s": 8.0,
+      "native_samples": 641,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 8.348877145181177e-14,
+          "rmse": 3.358497809829382e-14,
+          "terminal_signed": -8.348877145181177e-14
+        },
+        "omega_rad_s": {
+          "max_abs": 2.6423307986078726e-14,
+          "rmse": 1.3501585712487833e-14,
+          "terminal_signed": -2.6423307986078726e-14
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 8.43769498715119e-14,
+          "rmse": 3.316612354919945e-14,
+          "terminal_signed": -8.348877145181177e-14
+        },
+        "omega_rad_s": {
+          "max_abs": 2.6423307986078726e-14,
+          "rmse": 1.3438905896836848e-14,
+          "terminal_signed": -2.6423307986078726e-14
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 1.1368683772161603e-13,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 7.4999999999999165,
+      "terminal_omega_rad_s": 1.7499999999999736,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 7.199999999999917,
+      "equilibrium_rad": null,
+      "terminal_equilibrium_error_rad": null,
+      "peak_abs_command_nm": 0.0,
+      "energy": {
+        "kind": "kinetic_j",
+        "start_j": 0.01125,
+        "end_j": 1.5312499999999538,
+        "max_upstep_j": 0.004371874999999914,
+        "upsteps_above_1e_10": 640,
+        "max_delta_from_initial_j": 1.5199999999999538
+      },
+      "max_momentum_delta": 1.5999999999999737,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "pd",
+      "solver": "euler",
+      "step_s": 0.1,
+      "duration_s": 8.0,
+      "native_samples": 81,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.02481440279135161,
+          "rmse": 0.008511789599975318,
+          "terminal_signed": -1.1192356103972845e-05
+        },
+        "omega_rad_s": {
+          "max_abs": 0.04598775283670553,
+          "rmse": 0.016232328956739258,
+          "terminal_signed": 2.5825576287003348e-05
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.02481440279135161,
+          "rmse": 0.008511789599975318,
+          "terminal_signed": -1.1192356103972845e-05
+        },
+        "omega_rad_s": {
+          "max_abs": 0.04598775283670553,
+          "rmse": 0.016232328956739258,
+          "terminal_signed": 2.5825576287003348e-05
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.3499904142410645,
+      "terminal_omega_rad_s": 1.2849811643117099e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.049990414241064485,
+      "equilibrium_rad": 0.35,
+      "terminal_equilibrium_error_rad": -9.585758935504174e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.4162499999999999,
+        "end_j": 2.663323783709901e-10,
+        "max_upstep_j": 0.0036720000000001196,
+        "upsteps_above_1e_10": 9,
+        "max_delta_from_initial_j": 0.4162499997336675
+      },
+      "max_momentum_delta": 0.31231715328,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "pd",
+      "solver": "euler",
+      "step_s": 0.05,
+      "duration_s": 8.0,
+      "native_samples": 161,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.011654248310200954,
+          "rmse": 0.0040342091582220106,
+          "terminal_signed": -6.374920494545133e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.021341158962091822,
+          "rmse": 0.007553495760305901,
+          "terminal_signed": 1.0216380357139981e-05
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.011654248310200954,
+          "rmse": 0.004046827367425443,
+          "terminal_signed": -6.374920494545133e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.021341158962091822,
+          "rmse": 0.007577181623453489,
+          "terminal_signed": 1.0216380357139981e-05
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.3499952316766739,
+      "terminal_omega_rad_s": -2.7593842867462675e-06,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.04999523167667391,
+      "equilibrium_rad": 0.35,
+      "terminal_equilibrium_error_rad": -4.768323326076462e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.4162499999999999,
+        "end_j": 4.928091550498089e-11,
+        "max_upstep_j": 1.4340713171146543e-05,
+        "upsteps_above_1e_10": 8,
+        "max_delta_from_initial_j": 0.416249999950719
+      },
+      "max_momentum_delta": 0.29037176300288436,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "pd",
+      "solver": "euler",
+      "step_s": 0.025,
+      "duration_s": 8.0,
+      "native_samples": 321,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.005659181129006596,
+          "rmse": 0.001967957612202114,
+          "terminal_signed": -3.147215554943905e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.010292251230187233,
+          "rmse": 0.0036505902369096187,
+          "terminal_signed": 4.1805805884811805e-06
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.005663898573574577,
+          "rmse": 0.0019771866980587164,
+          "terminal_signed": -3.147215554943905e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.010292251230187233,
+          "rmse": 0.003667751120628942,
+          "terminal_signed": 4.1805805884811805e-06
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.3499984593816135,
+      "terminal_omega_rad_s": -8.795184055405068e-06,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.049998459381613514,
+      "equilibrium_rad": 0.35,
+      "terminal_equilibrium_error_rad": -1.5406183864752343e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.4162499999999999,
+        "end_j": 4.342464130971688e-11,
+        "max_upstep_j": 2.821705159555604e-06,
+        "upsteps_above_1e_10": 10,
+        "max_delta_from_initial_j": 0.41624999995657525
+      },
+      "max_momentum_delta": 0.2794630148831462,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "pd",
+      "solver": "euler",
+      "step_s": 0.0125,
+      "duration_s": 8.0,
+      "native_samples": 641,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 0.0027898341919196934,
+          "rmse": 0.000972373132496137,
+          "terminal_signed": -1.540836811753099e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.00505567628315956,
+          "rmse": 0.0017953725002132648,
+          "terminal_signed": 1.8434500060055874e-06
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 0.00279206764977602,
+          "rmse": 0.0009776945222221356,
+          "terminal_signed": -1.540836811753099e-06
+        },
+        "omega_rad_s": {
+          "max_abs": 0.00505567628315956,
+          "rmse": 0.0018052203260863825,
+          "terminal_signed": 1.8434500060055874e-06
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.3500000657603567,
+      "terminal_omega_rad_s": -1.1132314637880662e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.050000065760356704,
+      "equilibrium_rad": 0.35,
+      "terminal_equilibrium_error_rad": 6.576035671557179e-08,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.4162499999999999,
+        "end_j": 6.197286344741674e-11,
+        "max_upstep_j": 6.254427685414236e-07,
+        "upsteps_above_1e_10": 15,
+        "max_delta_from_initial_j": 0.416249999938027
+      },
+      "max_momentum_delta": 0.27440939345224513,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "pd",
+      "solver": "rk4",
+      "step_s": 0.1,
+      "duration_s": 8.0,
+      "native_samples": 81,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 4.091865581590248e-06,
+          "rmse": 1.4039937160197866e-06,
+          "terminal_signed": -1.6918388912046112e-09
+        },
+        "omega_rad_s": {
+          "max_abs": 6.134219437819999e-06,
+          "rmse": 2.1827225313608144e-06,
+          "terminal_signed": 3.4054260362282674e-09
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 4.091865581590248e-06,
+          "rmse": 1.4039937160197866e-06,
+          "terminal_signed": -1.6918388912046112e-09
+        },
+        "omega_rad_s": {
+          "max_abs": 6.134219437819999e-06,
+          "rmse": 2.1827225313608144e-06,
+          "terminal_signed": 3.4054260362282674e-09
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.35000160490532956,
+      "terminal_omega_rad_s": -1.297235921785002e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.050001604905329566,
+      "equilibrium_rad": 0.35,
+      "terminal_equilibrium_error_rad": 1.6049053295774662e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.4162499999999999,
+        "end_j": 8.929249407228151e-11,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.4162499999107074
+      },
+      "max_momentum_delta": 0.2683619048059699,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "pd",
+      "solver": "rk4",
+      "step_s": 0.05,
+      "duration_s": 8.0,
+      "native_samples": 161,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 2.4538279591590495e-07,
+          "rmse": 8.370456322095897e-08,
+          "terminal_signed": -9.702255665544612e-11
+        },
+        "omega_rad_s": {
+          "max_abs": 3.7172417155506565e-07,
+          "rmse": 1.3120869535993093e-07,
+          "terminal_signed": 2.053610997295336e-10
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 2.4538279591590495e-07,
+          "rmse": 8.396404344765632e-08,
+          "terminal_signed": -9.702255665544612e-11
+        },
+        "omega_rad_s": {
+          "max_abs": 3.7221709323076446e-07,
+          "rmse": 1.3161950879352688e-07,
+          "terminal_signed": 2.053610997295336e-10
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.3500016065001459,
+      "terminal_omega_rad_s": -1.297555928278652e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.0500016065001459,
+      "equilibrium_rad": 0.35,
+      "terminal_equilibrium_error_rad": 1.6065001459120154e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.4162499999999999,
+        "end_j": 8.934425478818436e-11,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.41624999991065564
+      },
+      "max_momentum_delta": 0.26931750509540986,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "pd",
+      "solver": "rk4",
+      "step_s": 0.025,
+      "duration_s": 8.0,
+      "native_samples": 321,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 1.500288865363686e-08,
+          "rmse": 5.106191160280358e-09,
+          "terminal_signed": -5.798805879919655e-12
+        },
+        "omega_rad_s": {
+          "max_abs": 2.2901114227202868e-08,
+          "rmse": 8.046143364379683e-09,
+          "terminal_signed": 1.2588094139588386e-11
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 1.500288865363686e-08,
+          "rmse": 5.129989195794738e-09,
+          "terminal_signed": -5.798805879919655e-12
+        },
+        "omega_rad_s": {
+          "max_abs": 2.2908324570636296e-08,
+          "rmse": 8.08389984658647e-09,
+          "terminal_signed": 1.2588094139588386e-11
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.35000160659136964,
+      "terminal_omega_rad_s": -1.297575205579211e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.05000160659136965,
+      "equilibrium_rad": 0.35,
+      "terminal_equilibrium_error_rad": 1.606591369662791e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.4162499999999999,
+        "end_j": 8.93473423648465e-11,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.41624999991065254
+      },
+      "max_momentum_delta": 0.2693463623462361,
+      "euler_constant_torque_bias_residual_rad": null
+    },
+    {
+      "case": "C01",
+      "variant": "pd",
+      "solver": "rk4",
+      "step_s": 0.0125,
+      "duration_s": 8.0,
+      "native_samples": 641,
+      "common_samples": 81,
+      "common_errors": {
+        "theta_rad": {
+          "max_abs": 9.270984258069603e-10,
+          "rmse": 3.152387331395178e-10,
+          "terminal_signed": -3.5438318946034997e-13
+        },
+        "omega_rad_s": {
+          "max_abs": 1.4204694642749871e-09,
+          "rmse": 4.981727476390553e-10,
+          "terminal_signed": 7.78900225838642e-13
+        }
+      },
+      "native_errors": {
+        "theta_rad": {
+          "max_abs": 9.270984258069603e-10,
+          "rmse": 3.1695480866610483e-10,
+          "terminal_signed": -3.5438318946034997e-13
+        },
+        "omega_rad_s": {
+          "max_abs": 1.4205740472839068e-09,
+          "rmse": 5.009003112999639e-10,
+          "terminal_signed": 7.78900225838642e-13
+        }
+      },
+      "reference_roundoff_floor": {
+        "theta_rad": 2.842170943040401e-14,
+        "omega_rad_s": 2.842170943040401e-14
+      },
+      "terminal_theta_rad": 0.35000160659681406,
+      "terminal_omega_rad_s": -1.2975763864986023e-05,
+      "target_rad": 0.3,
+      "terminal_target_error_rad": 0.050001606596814074,
+      "equilibrium_rad": 0.35,
+      "terminal_equilibrium_error_rad": 1.6065968140854814e-06,
+      "peak_abs_command_nm": 1.1800000000000002,
+      "energy": {
+        "kind": "closed_loop_lyapunov_j",
+        "start_j": 0.4162499999999999,
+        "end_j": 8.934753058599774e-11,
+        "max_upstep_j": 0.0,
+        "upsteps_above_1e_10": 0,
+        "max_delta_from_initial_j": 0.41624999991065237
+      },
+      "max_momentum_delta": 0.2694632199680703,
+      "euler_constant_torque_bias_residual_rad": null
+    }
+  ]
+}

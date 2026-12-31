@@ -1,8 +1,8 @@
 # P02 · 实验数据与复现记录
 
-**HEI 上取得 E00–E05 的运行与计算证据。** [E00–E02 名义闭环](e00-e02/README.md) · [E03 持续风对照](e03/README.md) · [E04 虚拟故障与恢复](e04/README.md)。E04 默认低电量只告警，另以[独立候选补验](e04-batt-land/README.md)验证自动 LAND；[E05 标准大气与模型核查](e05/README.md)已执行，E06 未执行。软件结果不代表完整 P02、S3/M5 实物或整机通过。
+**HEI 已取得 E00–E06 实际证据，P02 软件台架 PASS。** [完整收尾复核](closeout.md) · [E00–E02](e00-e02/README.md) · [E03](e03/README.md) · [E04](e04/README.md) · [电池独立候选](e04-batt-land/README.md) · [E05](e05/README.md) · [E06](e06/README.md)。E04 默认低电量只告警；自动 LAND 仅在独立候选验证。无 S3/M5 实物或整机通过结论。
 
-见 [P02 工作计划](../../../prototypes/p02-flight-sim/work-plan.md)、[软件工具](../../../prototypes/p02-flight-sim/tools.md) 和 [当前启动审查](../../acceptance/p02-start-review.md)。
+见 [P02 工作计划](../../../prototypes/p02-flight-sim/work-plan.md)、[软件工具](../../../prototypes/p02-flight-sim/tools.md) 与 [历史启动审查](../../acceptance/p02-start-review.md)、[软件接口记录](../../../prototypes/p02-flight-sim/software-interfaces.md)及 [P05 交接清单](../../../prototypes/p02-flight-sim/p05-handoff.md)。
 
 ## 运行记录格式（待实际执行时填写）
 
@@ -28,4 +28,4 @@
 | E03 单变量扰动 | [已执行](e03/README.md)：同一无高度衰减剖面 W00×1、W02×3、W04×3；历史零风 E02 单列 |
 | E04 虚拟故障保护 | [默认主矩阵](e04/README.md)：RC RTL、GNSS 异常后 EKF LAND、低电量告警；[独立候选补验](e04-batt-land/README.md)：自动低电量 LAND 和默认恢复 |
 | E05 环境模型计算与边界 | [已执行](e05/README.md)：标准大气、源码耦合核查及虚拟 MSL 对照，不是实地高原能力 |
-| E06 自研离线简化模型 | 未执行 |
+| E06 自研离线简化模型 | P02-E06-1DOF-v01：56 条轨迹，解析/阶数/闭环、复算和负例均通过 |

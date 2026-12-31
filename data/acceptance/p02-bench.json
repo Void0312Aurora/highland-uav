@@ -16,9 +16,13 @@
     "data/prototypes/p02-flight-sim/e03/README.md",
     "data/prototypes/p02-flight-sim/e04/README.md",
     "data/prototypes/p02-flight-sim/e04-batt-land/review.json",
-    "data/prototypes/p02-flight-sim/e05/review.json"
+    "data/prototypes/p02-flight-sim/e05/review.json",
+    "data/prototypes/p02-flight-sim/e06/review.json",
+    "data/prototypes/p02-flight-sim/closeout.md",
+    "prototypes/p02-flight-sim/software-interfaces.md",
+    "prototypes/p02-flight-sim/p05-handoff.md"
   ],
-  "limitations": "HEI 独立纯软件台架取得 E00–E05 运行与计算证据。E04 默认低电量只告警，自动 LAND 仅在 P02-E04-BATT-LAND-v01 独立候选中验证；E05 使用原默认，不把模型海拔结果外推实机。E06 及完整交接未完成；P02 bench 仍 BLOCKED。继承到 P02 的 S3/M5 条目仅评价软件证据，真实系统/整机、接口和实飞未验收。",
+  "limitations": "HEI 独立纯软件台架取得 E00–E06 运行与离线证据。E04 默认低电量只告警，自动 LAND 仅在独立候选验证；E05 用原默认，E06 为合成数值模型。台架通过只适用于当前软件范围；S3/M5 实际系统、其他模块、整机、真实适航/实飞未验收，P05 只交接，不自动授权采购、装机、实际无线或飞行。",
   "operation_ref": "",
   "items": [
     {
@@ -40,7 +44,7 @@
     {
       "id": "ACC-PRJ-02",
       "status": "pass",
-      "rationale": "本方案不拟购硬件，需用免费参考软件和已有 PC；软件许可/硬件增购预算 ¥0，不将真实下载、资源、研发工时视为零；具体实际成本待 E00–E06。",
+      "rationale": "复用 HEI、上游和独立工具环境，E00–E06 实际新增硬件、软件许可现金支出 ¥0；复用资源不重复计价，不将未单独计量电费及研发工时写成零。",
       "evidence": [
         {
           "type": "document",
@@ -49,6 +53,10 @@
         {
           "type": "document",
           "ref": "prototypes/p02-flight-sim/work-plan.md"
+        },
+        {
+          "type": "inspection",
+          "ref": "data/prototypes/p02-flight-sim/closeout.md"
         }
       ],
       "next_action": ""
@@ -71,8 +79,8 @@
     },
     {
       "id": "ACC-PRJ-04",
-      "status": "pending",
-      "rationale": "E00–E05 在隔离软件范围内的版本、输入、接口边界及复算已记录；E06、后续接口与实际模块变化未验证。",
+      "status": "pass",
+      "rationale": "P02-SW-IF-v01 核对七类软件边界、时基、限制与变更影响；E06 在同一方程/初值/网格实际切换 Euler/RK4 并验证精度差异、失败及回归。仅逻辑接口，真实机械、电气、信号及安装未冻结。",
       "evidence": [
         {
           "type": "simulation",
@@ -89,9 +97,21 @@
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e05/README.md"
+        },
+        {
+          "type": "inspection",
+          "ref": "prototypes/p02-flight-sim/software-interfaces.md"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/summary.json"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/analysis-audit.json"
         }
       ],
-      "next_action": "完成 E06 和未来接口验证；不要冻结机载接口。"
+      "next_action": ""
     },
     {
       "id": "ACC-PRJ-05",
@@ -192,7 +212,7 @@
     {
       "id": "ACC-M5-01",
       "status": "reviewed",
-      "rationale": "优先建立参考源代码仿真，不锁定硬件或最终固件；后续小型独立数学/算法程序按实际问题开展并对照。参考版本与构建路线、可选 GUI/外部仿真器、许可及代价边界已有记录。",
+      "rationale": "已使用参考源代码仿真及 E06 独立数学/算法对照，二者服务不同验证范围；其他 GUI/外部仿真器、许可证、替换代价及真实硬件/固件仍不预选。",
       "evidence": [
         {
           "type": "document",
@@ -205,6 +225,10 @@
         {
           "type": "document",
           "ref": "systems/s3-flight-control/m5-flight-control/README.md"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/summary.json"
         }
       ],
       "next_action": ""
@@ -256,7 +280,7 @@
     {
       "id": "ACC-P02-02",
       "status": "pass",
-      "rationale": "候选 Copter-4.7.2 标签与完整 commit 已查询公开 Git refs；已核对上游安装、仿真、许可和指定版本源码。必要/可选工具、无需新增硬件与软件许可费、待测实际资源/开销已说明。用户 PC 尚未安装，无构建/运行通过声明。",
+      "rationale": "在 HEI 实际锁定并构建 Copter-4.7.2 及全部 21 个递归子模块。复用原生工具，Python 依赖隔离，安装/构建工具、版本、必要性、许可和实测开销均有记录。未安装可选重型平台或新增硬件。",
       "evidence": [
         {
           "type": "document",
@@ -273,6 +297,10 @@
         {
           "type": "document",
           "ref": "https://github.com/ArduPilot/ardupilot/blob/fb773567896014da007bca58358704d4a0d8516f/Tools/autotest/sim_vehicle.py"
+        },
+        {
+          "type": "inspection",
+          "ref": "data/prototypes/p02-flight-sim/e00-e02/README.md"
         }
       ],
       "next_action": ""
@@ -355,35 +383,27 @@
     },
     {
       "id": "ACC-P02-07",
-      "status": "pending",
-      "rationale": "E00–E05 已归档依赖、资源、失败、复算和结果；E06 以及后续完整验证交接清单待补。",
+      "status": "pass",
+      "rationale": "E00–E06 已核对来源、版本、复现命令、日志和失败、实际时间/资源、无新增硬件与许可现金支出；历史哈希复核和独立复算可核。P05 清单完成，硬件和实际无线仍未启动。",
       "evidence": [
         {
-          "type": "simulation",
-          "ref": "data/prototypes/p02-flight-sim/e00-e02/README.md"
+          "type": "inspection",
+          "ref": "data/prototypes/p02-flight-sim/closeout.md"
         },
         {
           "type": "calculation",
-          "ref": "data/prototypes/p02-flight-sim/e00-e02/analysis-audit.json"
+          "ref": "data/prototypes/p02-flight-sim/e06/analysis-audit.json"
         },
         {
-          "type": "private_reference",
-          "ref": "data/prototypes/p02-flight-sim/e00-e02/raw-manifest.json"
+          "type": "document",
+          "ref": "prototypes/p02-flight-sim/experiments/README.md"
         },
         {
-          "type": "simulation",
-          "ref": "data/prototypes/p02-flight-sim/e03/README.md"
-        },
-        {
-          "type": "inspection",
-          "ref": "data/prototypes/p02-flight-sim/e03/resources.json"
-        },
-        {
-          "type": "simulation",
-          "ref": "data/prototypes/p02-flight-sim/e05/README.md"
+          "type": "document",
+          "ref": "prototypes/p02-flight-sim/p05-handoff.md"
         }
       ],
-      "next_action": "完成 E06 后集中审查 P02 全量复现和后续 P05 交接。"
+      "next_action": ""
     },
     {
       "id": "ACC-P02-HOST-01",
@@ -679,10 +699,23 @@
     },
     {
       "id": "ACC-P02-MODEL-01",
-      "status": "pending",
-      "rationale": "计划合成单自由度模型，尚未编写、计算或检验。",
-      "evidence": [],
-      "next_action": "E06 实现最小离线模型，做解析对照、步长收敛、版本和测试记录。"
+      "status": "pass",
+      "rationale": "HEI 实际计算固定轴单自由度，按自由、恒力矩、正弦力矩和两组 PD 对照共 56 条轨迹核对解析与平衡。R02 四档步长实证 Euler 约一阶、RK4 约四阶；不代表 SITL 或实机等价。",
+      "evidence": [
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/summary.json"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/convergence.csv"
+        },
+        {
+          "type": "document",
+          "ref": "data/prototypes/p02-flight-sim/e06/plan.md"
+        }
+      ],
+      "next_action": ""
     },
     {
       "id": "ACC-P02-MODEL-02",
@@ -698,15 +731,23 @@
     },
     {
       "id": "ACC-P02-MODEL-03",
-      "status": "pending",
-      "rationale": "E05 离线用途隔离、计算重复性、异常输入和资源已记；E06 简化动力学求解器、解析验证及复算未开展。",
+      "status": "pass",
+      "rationale": "E05 与 E06 均有独立计算与异常用例，参数、适用性及资源记录齐全。E06 在未启用回环且无路由的命名空间独立复算，JSON 与三类 CSV 逐字节相同，异常和解析/反馈负例均被检出。未部署或访问真实设备。",
       "evidence": [
         {
           "type": "calculation",
-          "ref": "data/prototypes/p02-flight-sim/e05/analysis-audit.json"
+          "ref": "data/prototypes/p02-flight-sim/e05/atmosphere-audit.json"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e06/analysis-audit.json"
+        },
+        {
+          "type": "inspection",
+          "ref": "data/prototypes/p02-flight-sim/e06/README.md"
         }
       ],
-      "next_action": "E06 补离线运行、独立解验证及资源，确保无真实设备用途。"
+      "next_action": ""
     }
   ]
 }
