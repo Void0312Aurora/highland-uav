@@ -1,6 +1,6 @@
 # P02 · 飞控软件仿真
 
-**状态：HEI 上 E00–E02 已完成；完整软件台架审查仍 BLOCKED，E03–E06 待执行。** [名义闭环实测与复现](../../data/prototypes/p02-flight-sim/e00-e02/README.md)。 与 P01 并行，使用现有 PC，不增购硬件；P02 的完成范围仅为软件台架。
+**状态：HEI 上 E00–E03 已完成；完整软件台架审查仍 BLOCKED，E04–E06 待执行。** [名义闭环](../../data/prototypes/p02-flight-sim/e00-e02/README.md) · [持续风对照](../../data/prototypes/p02-flight-sim/e03/README.md)。 与 P01 并行，使用现有 PC，不增购硬件；P02 的完成范围仅为软件台架。
 
 先用 ArduPilot Copter 的 SITL 内置参考物理模型 + MAVProxy 跑出第一份闭环仿真日志；再做性能/扰动及失效对照、离线环境/简化动力学计算，决定下一步自研方向。初始参考机型 quad 只是一种数字模型，不改变 D-003 的构型待研究状态，不冻结 D-004 实物飞控方案。
 
@@ -8,7 +8,7 @@
 
 1. 按 [tools.md](tools.md) E00 盘点 Windows/WSL2（或原生 Linux）、可用资源与依赖，检出指定参考代码，记录实际版本、许可证及安装状态。
 2. 先完成 E01（启动、接收状态、保存配置/日志）和 E02 第一次名义虚拟悬停/降落；观察真实输出，之后完成重复实验。**无需先开发整套飞控、动力学或 EKF。**
-3. 依据 [work-plan.md](work-plan.md) 和实际数据开展 E03–E06；发现不能建立对照或有故障时先诊断。完成对应软件台架验收再考虑 P05，不能据此采购/装机实飞。
+3. E03 已完成；后续按 [work-plan.md](work-plan.md) 先为 E04 的单项故障写好预期、保护和终止条件，另行执行 E04–E06。完成对应软件台架验收再考虑 P05，不能据此采购/装机实飞。
 
 ## 工作文件
 
@@ -18,6 +18,6 @@
 | 工具选型、版本、费用、官方来源、Windows 安装和 E01 运行说明 | [tools.md](tools.md) |
 | P02 与主机、参考仿真器、地面端、分析和离线模型局部验收 | [acceptance.json](acceptance.json) |
 | 软件方案及当前验收缺项 | [P02 启动审查](../../data/acceptance/p02-start-review.md) · [方案 JSON](../../data/acceptance/p02-proposal.json) · [软件台架 JSON](../../data/acceptance/p02-bench.json) |
-| 真实实验数据/复现记录 | [实验记录](../../data/prototypes/p02-flight-sim/README.md)（本轮尚无运行结果） |
+| 真实实验数据/复现记录 | [实验记录](../../data/prototypes/p02-flight-sim/README.md)（E00–E03 真实运行与复算） |
 
 [返回原型路线](../README.md) · [S3](../../systems/s3-flight-control/README.md) · [M5](../../systems/s3-flight-control/m5-flight-control/README.md)

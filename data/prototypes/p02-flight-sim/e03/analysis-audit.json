@@ -1,0 +1,60 @@
+{
+  "e02_original_file_count": 36,
+  "e03_original_file_count": 147,
+  "original_hashes_unchanged": true,
+  "historical_summary_identical": true,
+  "e03_summary_and_csv_identical_on_replay": true,
+  "nonfinite_fdm_copy_rejected": true,
+  "independent_height_rmse": {
+    "P02-E02-r03": {
+      "samples": 310,
+      "rmse_m": 0.0863539796147522,
+      "difference_m": 0.0
+    },
+    "P02-E02-r04": {
+      "samples": 310,
+      "rmse_m": 0.08636353028107226,
+      "difference_m": 0.0
+    },
+    "P02-E02-r05": {
+      "samples": 310,
+      "rmse_m": 0.08638192381406905,
+      "difference_m": 0.0
+    },
+    "P02-E03-W00-r01": {
+      "samples": 310,
+      "rmse_m": 0.08699794762995537,
+      "difference_m": 0.0
+    },
+    "P02-E03-W02-r01": {
+      "samples": 310,
+      "rmse_m": 0.0863772259534378,
+      "difference_m": 0.0
+    },
+    "P02-E03-W02-r02": {
+      "samples": 310,
+      "rmse_m": 0.08316423108808288,
+      "difference_m": 0.0
+    },
+    "P02-E03-W02-r03": {
+      "samples": 310,
+      "rmse_m": 0.08750090830260478,
+      "difference_m": 0.0
+    },
+    "P02-E03-W04-r01": {
+      "samples": 310,
+      "rmse_m": 0.0868328542799158,
+      "difference_m": 0.0
+    },
+    "P02-E03-W04-r02": {
+      "samples": 310,
+      "rmse_m": 0.08419742275311431,
+      "difference_m": 0.0
+    },
+    "P02-E03-W04-r03": {
+      "samples": 310,
+      "rmse_m": 0.0841994265579407,
+      "difference_m": 0.0
+    }
+  }
+}

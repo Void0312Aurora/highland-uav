@@ -12,9 +12,10 @@
     "data/prototypes/p02-flight-sim/README.md",
     "systems/s3-flight-control/acceptance.json",
     "systems/s3-flight-control/m5-flight-control/acceptance.json",
-    "data/prototypes/p02-flight-sim/e00-e02/README.md"
+    "data/prototypes/p02-flight-sim/e00-e02/README.md",
+    "data/prototypes/p02-flight-sim/e03/README.md"
   ],
-  "limitations": "在 HEI 原生 Linux 的独立、仅回环、无外部路由的软件台架完成 P02-E00–E02；所用名义判据仅为软件筛查。E03–E06 未执行，本 bench 仍有到期硬项 pending，S3/M5、整机或实物未获验收。未采购硬件，不冻结实际机构/飞控/传感器/接口；未验证真实飞行能力、环境适应、故障保护和适用法规。本文件只更新有完整或部分证据的项目，不以 E02 成功代替后续证据。",
+  "limitations": "HEI 原生 Linux 的独立回环纯软件台架已实际完成 E00–E03，E03 为同向稳定风名义对照，历史 E02 单列。E04–E06、真实机体与实飞验证均未执行，仍有到期硬项 pending；完整 P02 bench、S3、M5 和整机均不通过。不冻结实际机体/飞控/传感器/接口，不外推抗风、环境适应、保护或实际飞行安全。",
   "operation_ref": "",
   "items": [
     {
@@ -68,14 +69,18 @@
     {
       "id": "ACC-PRJ-04",
       "status": "pending",
-      "rationale": "E00–E02 已有实际配置、虚拟接口/数据与回归证据；后续扰动、故障、模型和更换回归未执行。",
+      "rationale": "E00–E03 软件/模型/日志边界和复算脚本可追溯，已重建匹配风剖面零风对照；故障、模型变化及后续接口未验。",
       "evidence": [
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e00-e02/README.md"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/README.md"
         }
       ],
-      "next_action": "E03–E06 继续记录接口和更换验证；不冻结实际机载接口。"
+      "next_action": "继续 E04–E06 和后续变化验证，不冻结机载接口。"
     },
     {
       "id": "ACC-PRJ-05",
@@ -148,7 +153,7 @@
     {
       "id": "ACC-S3-01",
       "status": "pending",
-      "rationale": "本地名义状态与控制闭环已验证；故障范围和实际导航、动力及遥测接口未验证。",
+      "rationale": "已验证本地仿真名义闭环与规定风对照；故障和真实系统接口未验证。",
       "evidence": [
         {
           "type": "simulation",
@@ -157,9 +162,13 @@
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e00-e02/summary.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/README.md"
         }
       ],
-      "next_action": "在 E03/E04 核对扰动与故障响应，实物阶段再复验接口。"
+      "next_action": "E04 记录故障和恢复，实物阶段复验导航、动力、遥测等接口。"
     },
     {
       "id": "ACC-M5-01",
@@ -184,7 +193,7 @@
     {
       "id": "ACC-M5-02",
       "status": "pending",
-      "rationale": "已记录真实软件名义数据与正常结束；失效动作、异常工况和恢复未覆盖。",
+      "rationale": "已取得实际软件名义和持续风对照、期望/估计/真值与模式时序；虚拟故障及恢复未测试。",
       "evidence": [
         {
           "type": "simulation",
@@ -193,9 +202,13 @@
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e00-e02/summary.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/README.md"
         }
       ],
-      "next_action": "完成 E03/E04 的异常及动作证据；实际飞控实时性与真实端点另验。"
+      "next_action": "E04 补保护动作、异常及恢复，实际飞控实时性与真实端点另验。"
     },
     {
       "id": "ACC-P02-01",
@@ -266,10 +279,23 @@
     },
     {
       "id": "ACC-P02-05",
-      "status": "pending",
-      "rationale": "没有实际参考运行、扰动数据或对照。",
-      "evidence": [],
-      "next_action": "E03 在确认当前版本风模型语义后单变量 0/2/4 m/s 对照，保存误差/时序/模型输入等记录。"
+      "status": "pass",
+      "rationale": "实际完成 W00 一次、W02/W04 各三次。默认风高程衰减已核实，统一使用无高度衰减剖面并保留 E02 历史对照。直接读取运行中的 FDM NED 风并核验参数、同窗高度与姿态/RMS/峰值、水平响应、执行量、正常着地、日志和异常；没有无证据的阶跃恢复试验或真机抗风结论。",
+      "evidence": [
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/README.md"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/summary.json"
+        },
+        {
+          "type": "private_reference",
+          "ref": "data/prototypes/p02-flight-sim/e03/raw-manifest.json"
+        }
+      ],
+      "next_action": ""
     },
     {
       "id": "ACC-P02-06",
@@ -281,7 +307,7 @@
     {
       "id": "ACC-P02-07",
       "status": "pending",
-      "rationale": "E00–E02 的版本、命令、失败、存储、资源和原始索引已记录。",
+      "rationale": "E00–E03 证据已有运行日志、版本、异常、耗时/资源、脚本与哈希索引，可按匹配剖面复现。",
       "evidence": [
         {
           "type": "simulation",
@@ -294,9 +320,17 @@
         {
           "type": "private_reference",
           "ref": "data/prototypes/p02-flight-sim/e00-e02/raw-manifest.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/README.md"
+        },
+        {
+          "type": "inspection",
+          "ref": "data/prototypes/p02-flight-sim/e03/resources.json"
         }
       ],
-      "next_action": "补齐 E03–E06 及 P05 实物验证交接清单。"
+      "next_action": "E04–E06 与 P05 验证清单仍待补；换模型/版本先复验。"
     },
     {
       "id": "ACC-P02-HOST-01",
@@ -397,9 +431,18 @@
     {
       "id": "ACC-P02-SITL-03",
       "status": "pending",
-      "rationale": "当前风、密度工况为研究输入；参考模型实际参数及输出耦合未实测。",
-      "evidence": [],
-      "next_action": "E03 实际确认风输入与响应；E05 核实大气/力学模型关系与未支持项。"
+      "rationale": "E03 同版本实际 FDM 风、风剖面、NED 方向与对照已有证据；未验证高原气压/空气密度耦合。",
+      "evidence": [
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/README.md"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/summary.json"
+        }
+      ],
+      "next_action": "继续 E05 的标准大气计算、源码和实际耦合核查；实物环境另验。"
     },
     {
       "id": "ACC-P02-SITL-04",
@@ -431,7 +474,7 @@
     {
       "id": "ACC-P02-GCS-02",
       "status": "pending",
-      "rationale": "E01–E02 tlog、时钟、采样间隔、日志字节数和状态反馈已有实测；不外推无线性能。",
+      "rationale": "已保存 E01–E03 本机 tlog，E03 又核实逐次空地状态、启动时钟、有效采样/缺口、体量和增长率及指令反馈。",
       "evidence": [
         {
           "type": "simulation",
@@ -444,9 +487,17 @@
         {
           "type": "private_reference",
           "ref": "data/prototypes/p02-flight-sim/e00-e02/raw-manifest.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/summary.json"
+        },
+        {
+          "type": "private_reference",
+          "ref": "data/prototypes/p02-flight-sim/e03/raw-manifest.json"
         }
       ],
-      "next_action": "补 E03/E04 的遥测质量、异常反馈及总体记录。"
+      "next_action": "记录 E04 故障、断开与恢复的遥测质量和总体证据。"
     },
     {
       "id": "ACC-P02-GCS-03",
@@ -467,7 +518,7 @@
     {
       "id": "ACC-P02-ANALYSIS-01",
       "status": "pending",
-      "rationale": "E02 的目标、估计和真值已离线分层计算，图表、原始索引与独立 RMSE 复核齐全。",
+      "rationale": "完成 E02/E03 相同时间窗的误差、输入/估计/真值、姿态和控制输出对照，已有数据/图/脚本及独立复核。",
       "evidence": [
         {
           "type": "simulation",
@@ -480,14 +531,22 @@
         {
           "type": "calculation",
           "ref": "data/prototypes/p02-flight-sim/e00-e02/analysis-audit.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e03/README.md"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e03/analysis-audit.json"
         }
       ],
-      "next_action": "完成 E03 风扰对照及 E04 事件/动作时间分析。"
+      "next_action": "补 E04 事件/动作时间；对后续不可观测量显式报告。"
     },
     {
       "id": "ACC-P02-ANALYSIS-02",
       "status": "pass",
-      "rationale": "对最终三组原始日志重复处理：汇总和派生 CSV 字节一致，原始文件 SHA-256 无变化；缺悬停标记拒绝，独立复核高度 RMS 匹配。分析离线，无控制连接。",
+      "rationale": "E02 已发布摘要逐字节复现；E03 同输入复算摘要与 CSV 完全一致，原始哈希不变，独立 RMS 复核，含非有限风样本的副本被拒绝。",
       "evidence": [
         {
           "type": "calculation",
@@ -496,6 +555,14 @@
         {
           "type": "private_reference",
           "ref": "data/prototypes/p02-flight-sim/e00-e02/raw-manifest.json"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e03/analysis-audit.json"
+        },
+        {
+          "type": "private_reference",
+          "ref": "data/prototypes/p02-flight-sim/e03/raw-manifest.json"
         }
       ],
       "next_action": ""
@@ -503,7 +570,7 @@
     {
       "id": "ACC-P02-ANALYSIS-03",
       "status": "pending",
-      "rationale": "已有 E02 日志读取、绘图与复算证据，原始格式和资源范围记录。",
+      "rationale": "E02/E03 读取、绘图、独立复算的 CPU/RSS/耗时及大小已经记录，原始格式和窗口清楚。",
       "evidence": [
         {
           "type": "simulation",
@@ -512,9 +579,17 @@
         {
           "type": "calculation",
           "ref": "data/prototypes/p02-flight-sim/e00-e02/analysis-audit.json"
+        },
+        {
+          "type": "inspection",
+          "ref": "data/prototypes/p02-flight-sim/e03/resources.json"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e03/analysis-audit.json"
         }
       ],
-      "next_action": "补 E03/E04 及汇总的分析资源与复算。"
+      "next_action": "继续记录 E04 与合并分析的资源/格式/复算。"
     },
     {
       "id": "ACC-P02-MODEL-01",

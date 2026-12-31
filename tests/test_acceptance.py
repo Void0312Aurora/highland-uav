@@ -139,11 +139,11 @@ class AcceptanceTests(unittest.TestCase):
         self.assertFalse(bench_result["failed"])
         self.assertEqual(self.item(proposal, "ACC-P02-03")["status"], "pending")
         for rid in ("ACC-P02-03", "ACC-P02-HOST-01", "ACC-P02-HOST-02", "ACC-P02-HOST-03",
-                    "ACC-P02-SITL-01", "ACC-P02-SITL-02", "ACC-P02-GCS-01", "ACC-P02-ANALYSIS-02"):
+                    "ACC-P02-SITL-01", "ACC-P02-SITL-02", "ACC-P02-GCS-01", "ACC-P02-ANALYSIS-02", "ACC-P02-05"):
             with self.subTest(rid=rid):
                 self.assertNotIn(rid, bench_result["blocked"])
                 self.assertEqual(self.item(bench, rid)["status"], "pass")
-        for rid in ("ACC-P02-04", "ACC-P02-05", "ACC-P02-06", "ACC-P02-07",
+        for rid in ("ACC-P02-04", "ACC-P02-06", "ACC-P02-07", "ACC-P02-SITL-03",
                     "ACC-P02-ANALYSIS-01", "ACC-P02-MODEL-01", "ACC-S3-01", "ACC-M5-02"):
             with self.subTest(rid=rid):
                 self.assertIn(rid, bench_result["blocked"])
@@ -167,6 +167,30 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertLessEqual(max(run["nominal"]["maximum_window_gap_s"].values()), 1)
                 self.assertEqual(run["tlog"]["arming_transitions"], [False, True, False])
                 self.assertGreater(manifest[f"runs/{run['run']}/telemetry.tlog"]["bytes"], 0)
+
+    def test_p02_bench_e03_evidence_uses_matched_wind_groups_and_fixed_windows(self):
+        evidence = ROOT / 'data/prototypes/p02-flight-sim/e03'
+        result = read_json(evidence / 'summary.json')
+        manifest = read_json(evidence / 'raw-manifest.json')
+        self.assertEqual({k: v['n'] for k, v in result['groups'].items()},
+                         {'historical_E02': 3, 'W00': 1, 'W02': 3, 'W04': 3})
+        names = {r['run'] for r in result['run_results']}
+        self.assertEqual(len(names), 10)
+        for run in result['run_results']:
+            with self.subTest(run=run['run']):
+                if run['comparison_group'] == 'historical_E02':
+                    self.assertIsNone(run['exposure_check'])
+                    continue
+                self.assertFalse(run['needs_error_review'])
+                cfg = run['exposure_check']['config']
+                window = run['windows']['primary']
+                self.assertEqual(cfg['readback']['SIM_WIND_T'], 1)
+                self.assertEqual(cfg['readback']['SIM_WIND_DIR'], 180)
+                self.assertEqual(cfg['readback_count'], 1370)
+                self.assertGreaterEqual(window['bounds_boot_s'][1]-window['bounds_boot_s'][0], 30.99)
+                self.assertLessEqual(run['exposure_check']['fdm_flight_max_gap_s'], 1)
+                self.assertLessEqual(abs(window['fdm_truth_wind_n_e_d_mps']['north']['mean']-run['set_wind_mps']), .08)
+                self.assertIn(f"runs/{run['run']}/fdm-wind.csv", manifest)
 
     def test_p02_document_cannot_pass_actual_software_tests(self):
         current = read_json(ROOT / "data/acceptance/p02-bench.json")

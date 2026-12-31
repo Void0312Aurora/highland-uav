@@ -3,7 +3,15 @@
 set -euo pipefail
 umask 077
 base=$(realpath -- "$(dirname -- "${BASH_SOURCE[0]}")")
-[[ $# -eq 2 && "$1" =~ ^(e01|e02)$ && "$2" =~ ^[a-zA-Z0-9][-_.a-zA-Z0-9]*$ ]]
+[[ $# -ge 2 && "$1" =~ ^(e01|e02|e03)$ && "$2" =~ ^[a-zA-Z0-9][-_.a-zA-Z0-9]*$ ]]
+extra=()
+if [[ $1 == e03 ]]; then
+  [[ $# -eq 3 && $3 =~ ^(0|2|4)$ ]]
+  test -s "$base/evidence/e03-plan.md"
+  extra=(--wind-mps "$3" --reference-params "$base/runs/P02-E02-r03/mav.parm" --fdm-layout "$base/evidence/e03-fdm-layout.json")
+else
+  [[ $# -eq 2 ]]
+fi
 user=$(id -un)
 [[ $user != root ]]
 mkdir -p "$base/runs" "$base/evidence"
@@ -14,6 +22,7 @@ test ! -e "$out" && test ! -e "$base/evidence/$2.log"
 /usr/bin/time -v sudo -n unshare --net --fork --kill-child /bin/bash -c '
   set -euo pipefail
   ip link set dev lo up
-  exec runuser -u "$1" -- /usr/bin/env -i HOME="$2" LANG=C.UTF-8 PATH="$3/venv-headless/bin:/usr/bin:/bin" \
-    "$3/venv-headless/bin/python" -u "$3/run_quad_smoke.py" "$4" "$3/ardupilot" "$5"
-' launcher "$user" "$HOME" "$base" "$1" "$out" 2>&1 | tee "$base/evidence/$2.log"
+  user=$1; home=$2; base=$3; mode=$4; out=$5; shift 5
+  exec runuser -u "$user" -- /usr/bin/env -i HOME="$home" LANG=C.UTF-8 PATH="$base/venv-headless/bin:/usr/bin:/bin" \
+    "$base/venv-headless/bin/python" -u "$base/run_quad_smoke.py" "$mode" "$base/ardupilot" "$out" "$@"
+' launcher "$user" "$HOME" "$base" "$1" "$out" "${extra[@]}" 2>&1 | tee "$base/evidence/$2.log"

@@ -38,7 +38,7 @@ def stop(proc):
             continue
 
 
-def run(mode, source, output):
+def run(mode, source, output, wind=None):
     assert source.is_absolute() and output.is_absolute()
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     links = subprocess.check_output(['ip', '-j', 'link', 'show'], text=True)
@@ -48,8 +48,9 @@ def run(mode, source, output):
     output.mkdir(mode=0o700, parents=False, exist_ok=False)
     firmware = source / 'build/sitl/bin/arducopter'
     defaults = source / 'Tools/autotest/default_params/copter.parm'
+    defaults_arg = str(defaults) if wind is None else wind.setup(firmware, output, defaults)
     command_sitl = [str(firmware), '--model', '+', '--speedup', '1', '--home', HOME,
-                    '--defaults', str(defaults), '--sim-address=127.0.0.1', '-w']
+                    '--defaults', defaults_arg, '--sim-address=127.0.0.1', '-w']
     command_proxy = [sys.executable, str(Path(__file__).with_name('mavproxy_drain.py')),  '--master=tcp:127.0.0.1:5760',
                      '--out=udp:127.0.0.1:14550', '--streamrate=10', '--non-interactive',
                      '--logfile=telemetry.tlog', '--cmd=set flushlogs True']
@@ -115,6 +116,8 @@ def run(mode, source, output):
             if k == 'GLOBAL_POSITION_INT':
                 boot = msg.time_boot_ms
                 altitude = msg.relative_alt / 1000.0
+                if wind is not None:
+                    wind.observe(boot, armed)
                 if not math.isfinite(altitude) or altitude > 2*ALT_M:
                     raise RuntimeError(f'Invalid altitude or virtual safety limit exceeded: {altitude}')
             elif k == 'SYS_STATUS':
@@ -174,6 +177,9 @@ def run(mode, source, output):
             mark('heartbeat_and_position', f'{source_id}; rel_alt_m={altitude}')
             command(M.MAV_CMD_REQUEST_MESSAGE, 'request_version', M.MAVLINK_MSG_ID_AUTOPILOT_VERSION, acknowledge=False)
             requested = ('FRAME_CLASS', 'FRAME_TYPE', 'ARMING_SKIPCHK', 'LOG_DISARMED', 'SIM_SPEEDUP', 'SIM_WIND_SPD')
+            if wind is not None:
+                wind.open_sample(sim, output)
+                requested = tuple(dict.fromkeys([*requested, *wind.values]))
             for name in requested:
                 link.mav.param_request_read_send(*source_id, name.encode(), -1)
             wait(lambda _: version is not None and all(n in params for n in requested), 25,
@@ -185,8 +191,11 @@ def run(mode, source, output):
             if params['ARMING_SKIPCHK'] != 0:
                 raise RuntimeError('Unexpected nonzero ARMING_SKIPCHK; not arming')
             mark('version_and_params', json.dumps({'version': version, 'selected_params': {n:params[n] for n in requested}}))
-            if params['SIM_WIND_SPD'] != 0 or params['SIM_SPEEDUP'] != 1:
-                raise RuntimeError(f'Expected no added wind and real-time simulation: {params}')
+            if wind is None:
+                if params['SIM_WIND_SPD'] != 0 or params['SIM_SPEEDUP'] != 1:
+                    raise RuntimeError(f'Expected no added wind and real-time simulation: {params}')
+            elif params['SIM_SPEEDUP'] != 1 or any(abs(params[k]-v)>1e-6 for k,v in wind.values.items()):
+                raise RuntimeError('E03 wind or speed does not match declared prearm readback')
             wait(lambda _: prearm and not armed, 80, 'healthy ArduCopter pre-arm status while disarmed')
             mark('prearm_ready', f'MAV_SYS_STATUS_PREARM_CHECK healthy; custom_mode={heartbeat.custom_mode}')
             (output / 'observed-parameters.json').write_text(json.dumps(params, sort_keys=True, indent=2)+'\n')
@@ -213,6 +222,11 @@ def run(mode, source, output):
 
                 wait(guided_ready, 90, 'guided pre-arm and initialized absolute EKF position')
                 mark('guided_ready', 'healthy pre-arm and absolute-position flags stable >=2 boot seconds')
+                if wind is not None:
+                    wind.verify(output)
+                    wait(lambda _: wind.stable() and prearm and ekf_position_ok and not armed,
+                         45, 'stable directly observed model wind and prearm checks')
+                    mark('e03_wind_ready', f'FDM vector at prearm: {wind.latest}')
                 command(M.MAV_CMD_COMPONENT_ARM_DISARM, 'arm', 1)
                 wait(lambda _: armed, 15, 'heartbeat armed')
                 mark('armed')
@@ -234,7 +248,7 @@ def run(mode, source, output):
                     nonlocal previous_boot
                     if msg is None or msg.get_type() != 'GLOBAL_POSITION_INT':
                         return False
-                    if not 9 <= altitude <= 11 or not 0 < boot-previous_boot <= 1000:
+                    if not 0 < boot-previous_boot <= 1000 or (wind is None and not 9 <= altitude <= 11):
                         raise RuntimeError(f'Nominal hover violated: est_alt={altitude}, interval_ms={boot-previous_boot}')
                     previous_boot = boot
                     return boot-hold_boot >= 1000*HOLD_S
@@ -271,6 +285,8 @@ def run(mode, source, output):
             time.sleep(0.75)  # Drain/flush proxy logs with its upstream stream stopped.
             stop(proxy)
             link.close()
+            if wind is not None:
+                wind.close()
             (output / 'process-summary.json').write_text(json.dumps({'rss_hwm_kib': pos_max_rss, 'last_sampled_cpu_s': cpu_s,
                 'sitl_exit': None if sim is None else sim.returncode, 'proxy_exit':None if proxy is None else proxy.returncode,
                 'duration_s': time.monotonic()-ready_since}, indent=2) + '\n')
@@ -285,11 +301,22 @@ def run(mode, source, output):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('mode', choices=['e01','e02'])
+    p.add_argument('mode', choices=['e01','e02','e03'])
     p.add_argument('source', type=Path)
     p.add_argument('output', type=Path)
+    p.add_argument('--wind-mps', type=int)
+    p.add_argument('--reference-params', type=Path)
+    p.add_argument('--fdm-layout', type=Path)
     a = p.parse_args()
-    run(a.mode, a.source.resolve(strict=True), a.output.absolute())
+    extra = (a.wind_mps,a.reference_params,a.fdm_layout)
+    if a.mode == 'e03' and all(x is not None for x in extra):
+        from e03_wind import WindCase
+        wind = WindCase(*extra)
+    elif a.mode != 'e03' and all(x is None for x in extra):
+        wind = None
+    else:
+        p.error('exactly the three wind options are required for E03 only')
+    run(a.mode, a.source.resolve(strict=True), a.output.absolute(), wind)
 
 
 if __name__ == '__main__':
