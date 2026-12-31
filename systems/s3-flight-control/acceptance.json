@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "profiles": [
+    {
+      "id": "S3",
+      "title": "飞行控制",
+      "level": "system",
+      "parent": "PROJECT",
+      "state": "partial",
+      "scope_note": "S3 仅 M5 下属 P02 软件范围已开始；M6 真实导航、实际机载系统集成和资源、环境、安全、合法路径仍待研究。继承本系统实际职责相关项目要求，整机法定义务联合验证；P02 仅选择适用的软件阶段要求。",
+      "inherits": [
+        "ACC-PLT-01",
+        "ACC-PLT-05",
+        "ACC-PRJ-06",
+        "ACC-ENV-01",
+        "ACC-ENV-03",
+        "ACC-ENV-04",
+        "ACC-ENV-05",
+        "ACC-REG-01",
+        "ACC-REG-06",
+        "ACC-REG-07",
+        "ACC-REG-08"
+      ],
+      "configuration_ref": "systems/s3-flight-control/README.md",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "状态、测量、控制及异常边界；实际 M6/系统未完成。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "继承构型/实现取舍；任务级实际精度等仍按 P05/P07 补足。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "保留此对象使用的实际逻辑/软件数据接口、版本和变更回归。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "按本对象范围核算现有资源、实际软件依赖/投入，不默认未知成本为零。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "系统预算闭合为后续实际集成要求；模块配额待核。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "虚拟/实物功能保护与恢复责任需逐级证明，P02 不代替系统可靠性。"
+        },
+        "environment": {
+          "state": "defined",
+          "rationale": "继承实际任务海拔/温度/风和安全边界；P02 仅验证模型，S3 真实环境尚未验证。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "实际飞控保护、环境/运行边界和人工介入须联合实物验证。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "继承实际合规路径、识别/激活及运行安全相关顶层义务；分工尚待实际方案。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "保存本对象版本、配置、诊断与回归材料；尚未实施部分保持待验证。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "通过可验证的逻辑边界和变更复验保留替换及扩展自由，不预先锁定实物接口。"
+        }
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ACC-S3-01",
+      "owner": "S3",
+      "group": "flight-control",
+      "category": "compatibility",
+      "related_categories": [
+        "functionality",
+        "maintainability",
+        "extensibility"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "分阶段的状态、控制与故障边界",
+      "acceptance": "按当前范围记录飞控、导航测量、动力对象和地面指令/状态的参与方、时钟、单位、数据方向及异常/停止边界；P02 中区分虚拟测量、估计和实际硬件接口，后续实物逐级补验证，不能以数字代理代替实物验收。",
+      "verification": "在独立仿真阶段结合 E01–E04 运行、状态/目标/告警日志、实际数据字段与接口记录核查；后续 M5/M6/M9 与动力接口实际配置重新验收。",
+      "sources": [
+        "systems/s3-flight-control/README.md",
+        "docs/architecture.md",
+        "prototypes/p02-flight-sim/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation",
+        "bench",
+        "inspection"
+      ]
+    }
+  ]
+}

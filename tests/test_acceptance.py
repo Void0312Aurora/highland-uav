@@ -91,6 +91,78 @@ class AcceptanceTests(unittest.TestCase):
         self.assertNotIn("ACC-REG-06", ids)
         self.assertNotIn("ACC-ENV-01", ids)
 
+    def test_p02_scope_and_partial_parent_requirements(self):
+        profiles, rules = validate_baseline(self.baseline)
+        self.assertEqual(profiles["S3"]["state"], "partial")
+        self.assertEqual(profiles["M5"]["state"], "partial")
+        self.assertEqual(profiles["M6"]["state"], "planned")
+        _, included, effective = effective_rules(self.baseline, "P02")
+        self.assertEqual(included, {"P02", "P02-HOST", "P02-SITL", "P02-GCS",
+                                    "P02-ANALYSIS", "P02-MODEL"})
+        ids = {r["id"] for r in effective}
+        self.assertEqual(profiles["P02"]["parent"], "M5")
+        for rid in ("ACC-S3-01", "ACC-M5-01", "ACC-M5-02", "ACC-REG-09",
+                    "ACC-P02-03", "ACC-P02-HOST-01", "ACC-P02-SITL-04",
+                    "ACC-P02-GCS-01", "ACC-P02-ANALYSIS-02", "ACC-P02-MODEL-02"):
+            self.assertIn(rid, ids)
+        # Real-aircraft obligations remain in the appropriate parent review;
+        # they are not claimed as passed or silently made conditional in P02.
+        _, _, s3_rules = effective_rules(self.baseline, "S3")
+        s3_ids = {r["id"] for r in s3_rules}
+        for rid in ("ACC-REG-01", "ACC-REG-06", "ACC-REG-07", "ACC-REG-08",
+                    "ACC-PLT-05", "ACC-ENV-05", "ACC-PRJ-06"):
+            self.assertNotIn(rid, ids)
+            self.assertIn(rid, s3_ids)
+            self.assertFalse(rules[rid]["conditional"])
+
+    def test_p02_explicit_category_audit(self):
+        rows = category_rows(self.baseline, "P02")
+        self.assertEqual(len(rows), 6 * len(CATEGORY_IDS))
+        self.assertTrue(all(r["explicit"] for r in rows))
+        na = {(r["profile_id"], r["category"]) for r in rows if r["state"] == "not_applicable"}
+        self.assertEqual(na, {(p, "environment") for p in ("P02-HOST", "P02-GCS", "P02-ANALYSIS")})
+        self.assertEqual(sum(r["state"] == "defined" for r in rows), 63)
+        self.assertFalse(any(r["state"] == "not_started" for r in rows))
+        for pid in ("S3", "M5"):
+            parent_rows = [r for r in category_rows(self.baseline, pid) if r["profile_id"] == pid]
+            self.assertEqual(len(parent_rows), len(CATEGORY_IDS))
+            self.assertTrue(all(r["explicit"] for r in parent_rows))
+
+    def test_p02_proposal_and_bench_have_no_claimed_experiments(self):
+        proposal = read_json(ROOT / "data/acceptance/p02-proposal.json")
+        bench = read_json(ROOT / "data/acceptance/p02-bench.json")
+        prop_result = assess(self.baseline, proposal)
+        bench_result = assess(self.baseline, bench)
+        self.assertEqual(prop_result["result"], "CONDITIONAL")
+        self.assertFalse(prop_result["blocked"])
+        self.assertEqual(bench_result["result"], "BLOCKED")
+        self.assertEqual(len(bench_result["blocked"]), 24)
+        self.assertFalse(bench_result["failed"])
+        self.assertEqual(proposal["items"], bench["items"])
+        for rid in ("ACC-P02-03", "ACC-P02-04", "ACC-P02-05", "ACC-P02-06",
+                    "ACC-P02-ANALYSIS-01", "ACC-P02-MODEL-01"):
+            self.assertIn(rid, bench_result["blocked"])
+            self.assertEqual(self.item(bench, rid)["status"], "pending")
+
+    def test_p02_document_cannot_pass_actual_software_tests(self):
+        current = read_json(ROOT / "data/acceptance/p02-bench.json")
+        for rid in ("ACC-P02-03", "ACC-P02-04", "ACC-P02-SITL-02",
+                    "ACC-P02-MODEL-01", "ACC-P02-MODEL-02"):
+            with self.subTest(rid=rid):
+                review = copy.deepcopy(current)
+                self.item(review, rid).update(status="pass", evidence=[{"type": "document", "ref": "synthetic"}])
+                with self.assertRaisesRegex(Invalid, "pass requires"):
+                    assess(self.baseline, review)
+
+    def test_p02_component_can_be_reviewed_independently(self):
+        _, included, rules = effective_rules(self.baseline, "P02-HOST")
+        ids = {r["id"] for r in rules}
+        self.assertEqual(included, {"P02-HOST"})
+        self.assertIn("ACC-P02-HOST-01", ids)
+        self.assertIn("ACC-P02-01", ids)
+        self.assertNotIn("ACC-P02-SITL-01", ids)
+        self.assertNotIn("ACC-P02-03", ids)
+
     def test_component_can_be_reviewed_independently(self):
         _, included, rules = effective_rules(self.baseline, "P01-BOARD")
         ids = {r["id"] for r in rules}
@@ -307,8 +379,12 @@ class AcceptanceTests(unittest.TestCase):
                       review_date=self.baseline["as_of"], operation_ref="synthetic")
         _, _, rules = effective_rules(self.baseline, "PROJECT")
         for item, rule in zip(review["items"], rules):
+            # Use a rule's allowed evidence type in this purely synthetic
+            # status fixture: P02's software tests require simulation or
+            # calculation evidence rather than a declared physical bench test.
+            evidence_type = (rule.get("pass_evidence_any") or ["bench"])[0]
             item.update(rationale="synthetic", next_action="synthetic",
-                        evidence=[{"type": "bench", "ref": "synthetic"}])
+                        evidence=[{"type": evidence_type, "ref": "synthetic"}])
             item["status"] = {"hard": "pass", "target": "reference_met",
                               "preference": "reviewed"}[rule["kind"]]
         result = assess(self.baseline, review)

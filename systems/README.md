@@ -6,7 +6,7 @@
 |---|---|---|
 | S1 飞行平台 | M1 机械结构、M2 动力 | 尚未建立局部研发目录 |
 | S2 电源 | M3 储能与充电、M4 电源管理 | 尚未建立局部研发目录 |
-| S3 飞行控制 | M5 飞控、M6 导航 | [P02 仿真任务（待开展）](../prototypes/README.md) |
+| S3 飞行控制 | M5 飞控、M6 导航 | [S3](s3-flight-control/README.md) / [M5](s3-flight-control/m5-flight-control/README.md) 部分开展，P02 软件仿真准备；M6 尚未开展实物研发 |
 | S4 摄影载荷 | M7 摄像、M8 云台 | [S4 摄影载荷](s4-photography/README.md)，M7 已部分定义，M8 尚未开展 |
 | S5 通信与地面控制 | M9 遥控与遥测、M10 视频传输 | 尚未建立局部研发目录 |
 

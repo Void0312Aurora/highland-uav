@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "profiles": [
+    {
+      "id": "M5",
+      "title": "飞控",
+      "level": "module",
+      "parent": "S3",
+      "state": "partial",
+      "scope_note": "本次开展 M5 纯软件参考/自研实验准备；实际控制器、传感器、执行器、飞控固件、实时能力与合规分工仍待 P05/P07 等建立和验收。项目实际系统硬项按适用范围保留，P02 不承担整机实际功能。",
+      "inherits": [
+        "ACC-S3-01",
+        "ACC-PLT-01",
+        "ACC-PLT-05",
+        "ACC-PRJ-06",
+        "ACC-ENV-05",
+        "ACC-REG-01",
+        "ACC-REG-08"
+      ],
+      "configuration_ref": "systems/s3-flight-control/m5-flight-control/README.md",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "已开始软件参考和闭环诊断；实物控制、估计和保护待验。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "软件参考与诊断已定义；MCU 实际实时性、精度、资源和控制门槛尚待选型与测试。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "保留此对象使用的实际逻辑/软件数据接口、版本和变更回归。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "按本对象范围核算现有资源、实际软件依赖/投入，不默认未知成本为零。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "继承实际资源预算共同约束；实际 MCU 和功耗/实时资源未分配。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "按对象的独立可重复测试及异常、恢复条件核查，尚无实验结果。"
+        },
+        "environment": {
+          "state": "defined",
+          "rationale": "继承实际环境安全边界；软件结果与真实飞控器件环境验证分开。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "仅限当前工作边界，保留适用安全与终止/异常要求；真实航空器另验收。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "真实 M5 参与实际合规路径、空域保持/人工介入的适用职责；P02 不表示完成。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "保存本对象版本、配置、诊断与回归材料；尚未实施部分保持待验证。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "通过可验证的逻辑边界和变更复验保留替换及扩展自由，不预先锁定实物接口。"
+        }
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ACC-M5-01",
+      "owner": "M5",
+      "group": "flight-control",
+      "category": "economics",
+      "related_categories": [
+        "extensibility",
+        "compatibility",
+        "compliance"
+      ],
+      "kind": "preference",
+      "due_gate": "proposal",
+      "title": "参考实现与渐进自研",
+      "acceptance": "先建立成熟开源软件的可复现参考，再用可观测问题驱动离线模型/算法开发；不提前锁定构型、飞控板、传感器、MCU 或实物固件。第三方参考实现保留独立版本与许可。",
+      "verification": "比较可直接运行的参考、纯自研及可扩展仿真路线的开销、复用、局限与退出条件；记录本次可运行候选及依赖，不宣称尚未运行的能力。",
+      "sources": [
+        "systems/s3-flight-control/m5-flight-control/README.md",
+        "prototypes/p02-flight-sim/tools.md",
+        "docs/development.md",
+        "docs/decisions.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-M5-02",
+      "owner": "M5",
+      "group": "flight-control",
+      "category": "functionality",
+      "related_categories": [
+        "performance",
+        "reliability",
+        "safety",
+        "maintainability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "闭环行为与诊断证据",
+      "acceptance": "当前软件验证须有真实运行产生的目标/状态、模式、关键事件、参数版本及失效/终止记录；比较估计与可获得的仿真真值，明确误差来源；单独记录实际飞行控制行为未验证。",
+      "verification": "E01–E04 实际日志及时间序列核对；联系 P02 基准和异常案例，实际硬件方案仍需实时性、传感器/执行器及保护证据。",
+      "sources": [
+        "systems/s3-flight-control/m5-flight-control/README.md",
+        "prototypes/p02-flight-sim/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation",
+        "bench"
+      ]
+    }
+  ]
+}

@@ -1,17 +1,17 @@
-# 分层配置要求与阶段验收（V0.2）
+# 分层配置要求与阶段验收（V0.3）
 
-决策 D-019 / D-021，2026-12-29。V0.2 新增横向类别与逐对象适用性审查，旧 ACC ID、目标和阶段语义保留。**不是先完成所有系统的详细需求设计。** 顶层已讨论的任务与合规约束保留，具体配置要求随着当前研发对象逐级建立、继承、验证。配置有要求和证据记录，不等于设备已达到要求。
+决策 D-019 / D-021 / D-022。2026-12-31 V0.3 接入 S3/M5 部分要求及 P02；沿用 V0.2 的 schema、11 类横向类别及逐对象适用性审查，旧 ACC ID、目标和阶段语义保留。**不是先完成所有系统的详细需求设计。** 顶层已讨论的任务与合规约束保留，具体配置要求随着当前研发对象逐级建立、继承、验证。配置有要求和证据记录，不等于设备已达到要求。
 
 ## 1. 单一要求基线、逐级建立 profile
 
-[config/acceptance-baseline.json](../config/acceptance-baseline.json) 是当前机读验收统一入口；[requirements.md](requirements.md) 与此前专题/决策文档是原始设计依据。根文件保存项目级规则和待开展对象登记，`includes` 指向 [M7 局部配置](../systems/s4-photography/m7-camera/acceptance.json) 和 [P01 局部配置](../prototypes/p01-camera/acceptance.json) 等独立片段。检查器合并后统一判定，禁止重复定义同一 profile/ACC 条目。详见 [配置索引](../config/README.md)。合并后的 JSON 中：
+[config/acceptance-baseline.json](../config/acceptance-baseline.json) 是当前机读验收统一入口；[requirements.md](requirements.md) 与此前专题/决策文档是原始设计依据。根文件保存项目级规则和待开展对象登记，`includes` 指向 [M7 局部配置](../systems/s4-photography/m7-camera/acceptance.json) 、[P01 局部配置](../prototypes/p01-camera/acceptance.json)、[S3](../systems/s3-flight-control/acceptance.json)、[M5](../systems/s3-flight-control/m5-flight-control/acceptance.json) 及 [P02](../prototypes/p02-flight-sim/acceptance.json) 等独立片段。检查器合并后统一判定，禁止重复定义同一 profile/ACC 条目。详见 [配置索引](../config/README.md)。合并后的 JSON 中：
 
 - `profiles`：配置/验收对象的树，包含项目、S1–S5、M1–M10、原型及各具体组件/可复用试验条件。
 - `categories`：统一横向验收维度目录；`requirements`：具有唯一 ACC 编号、所属对象 `owner`、主要类别 `category`、可选交叉类别 `related_categories`、级别、最迟验收阶段 `due_gate`、要求、验证方法及来源的条目。共同过程约束 `cascade: true` 自动适用于各级。其余条目在自己的所属层验收，通过 `inherits` 显式流转给有关子级；不要求每个组件独自实现全机功能。例如，摄像板不独自达到整机续航，实际飞行的合规功能则必须由足够的系统/组件共同实现。
 - `partial` 表示已有部分要求或下属对象开展，**不能宣布该整体配置验收通过**；`planned` 为占位，未建立局部要求；`active` 仅表示本级已建立可审查要求，不表示已采购或实测。
 - 对后续新开展的 S/M 或组件，先从父级和项目基线确认关联（包括合规流转），写明继承/不在本阶段范围的条件，再按实际需求建立该对象的局部条目。系统整合可通过多个子对象验证共同目标。参数未知保留待定，不能写成零或猜测指标。
 
-实际对象和进度以 [系统/模块索引](../systems/README.md)、[原型路线](../prototypes/README.md) 为入口。当前已定义的局部对象是 [P01 与各组件/工具](../prototypes/p01-camera/README.md)；其具体局部要求与配置摘要见 [P01 工作计划](../prototypes/p01-camera/work-plan.md)。在父级/项目层审查一并核对包含的子级，不把独立相机的通过作为完整摄影载荷或整机通过。
+实际对象和进度以 [系统/模块索引](../systems/README.md)、[原型路线](../prototypes/README.md) 为入口。当前已定义的局部对象是 [P01 与各组件/工具](../prototypes/p01-camera/README.md) 及 [P02 与软件/辅助条件](../prototypes/p02-flight-sim/README.md)，其具体要求分别见 [P01 工作计划](../prototypes/p01-camera/work-plan.md)、[P02 工作计划](../prototypes/p02-flight-sim/work-plan.md)。S3/M5 与 M7 等父级仍为部分定义。在父级/项目层审查一并核对包含的子级，不把独立相机的通过作为完整摄影载荷或整机通过。
 
 ## 2. 横向验收类别与约束的性质
 
@@ -45,7 +45,7 @@
 
 若某类别已有适用的本级、继承或共同 ACC，不可用 `not_started` 或 `not_applicable` 移除这些要求；覆盖定义后仍可能有尚待研究的细化指标、后续约束和台架/任务验证。后续新增的适用要求继续使用原类别并按版本/阶段审查。对 planned / 尚未逐类审查的 partial 对象，未登记的类别显示“暂未开展 / 未逐类审查”，**不自动判不适用**，已有条目仍执行；完整 profile 未建立也不能通过父级整体验收。分类字段本身不能证明法规适用性或覆盖充分性，须人工审查内容与证据。
 
-当前 [P01 类别复核](../data/acceptance/p01-category-review.md) 完整审查原型及其七个子对象。其它系统和模块虽共享统一类别目录、已存在条目已分类，但不预先填充指标、选型或完整类别适用性。
+[P01 类别复核](../data/acceptance/p01-category-review.md) 完整审查原型及其七个子对象；[P02 启动审查](../data/acceptance/p02-start-review.md) 同样审查软件台架及五个子对象，S3/M5 已逐类登记但仅部分定义（适用真实义务继续保留）。其它未开展对象不提前填充指标或完整类别适用性。
 
 ### 2.2 约束的性质
 
@@ -65,7 +65,7 @@
 |---|---|---|
 | proposal 方案审查 | 可比较/推荐候选 | 覆盖适用要求、来源、型号/报价、依赖、取舍和已知风险；当期硬性/取舍审查必须完成 |
 | purchase 采购前 | 当前已确认选项可提交用户采购决策 | 当期兼容、实际商品/报价、配套/复用、必要合规条件与安全条件；无采购的范围同样按适用要求审查 |
-| bench 台架 | 本级独立软件、地面模块或集成阶段验证 | 当期硬项具有真实的计算、仿真、台架或实物证据（按各条目要求）；当前 P01 的 E01–E04 仅证明基本工作链 |
+| bench 台架 | 本级独立软件、地面模块或集成阶段验证 | 当期硬项具有真实的计算、仿真、台架或实物证据（按各条目要求）；当前 P01 的 E01–E04 仅证明基本工作链，P02 的 E00–E06 仅验收独立 PC 软件/模型范围 |
 | outdoor 首次/逐次室外飞行前 | 只供 PROJECT 完整实际配置的试飞前内部审查 | 所有相关系统/模块/组件已建立验收并具备当期证据，实际安全边界、合法手续/空域和试验计划齐全；每次真实飞行单独核查，项目脚本不是许可 |
 | mission 任务验收 | 只供 PROJECT 完整配置在已确认目标下验收 | 所有适用硬性条件/目标决策、真实任务工况与整体实测证据；已生效的合规要求持续满足 |
 
@@ -92,8 +92,10 @@ python3 tools/check_acceptance.py --resolved
 # 逐类显示覆盖状态、对应适用 ACC 和待办/重审条件（不等于通过）
 python3 tools/check_acceptance.py --categories P01
 python3 tools/check_acceptance.py --categories P01-BOARD
+python3 tools/check_acceptance.py --categories P02
 # 检查 P01（包括各下属物料和工具）的当前方案记录
 python3 tools/check_acceptance.py data/acceptance/p01-proposal.json
+python3 tools/check_acceptance.py data/acceptance/p02-proposal.json
 # 为某级/具体组件生成待填写模板（不会自动判通过）
 python3 tools/check_acceptance.py --template P01-BOARD proposal --configuration-id board-candidate-02
 python3 tools/check_acceptance.py --template P01 purchase --configuration-id p01-rev01
@@ -103,4 +105,6 @@ python3 -m unittest discover -s tests
 
 输出 JSON 模板可另存于 [data/acceptance/](../data/acceptance/README.md)。真实流程使用有版本的实际配置/报价及实验路径；`outdoor` 和 `mission` 另需运行/任务记录 ID。检查器仅检查结构、对象/父子覆盖、类别定义/适用性与到期缺项、要求状态/证据引用是否齐全及阶段阻塞规则，**不验证文件中的工程数据、证据真实性、实际设备能力、许可证或法律适用性**。
 
-当前已填 [P01 类别复核](../data/acceptance/p01-category-review.md)、[候选方案审查](../data/acceptance/p01-proposal.json) 与 [采购关复核](../data/acceptance/p01-purchase.md)（[JSON 记录](../data/acceptance/p01-purchase.json)）。采购关 BLOCKED 只因当前实际购前条件待核；尚未到期的台架、任务验证不阻塞采购。没有实物到货/连接/运行、实验或监管审批结果。当前步骤仍是确认 A/A M 及相机包装、现有卡槽/卡/线材/PC 条件和到手价，然后按用户决定采购和实际测试。
+当前 P01 已填 [P01 类别复核](../data/acceptance/p01-category-review.md)、[候选方案审查](../data/acceptance/p01-proposal.json) 与 [采购关复核](../data/acceptance/p01-purchase.md)（[JSON 记录](../data/acceptance/p01-purchase.json)）。采购关 BLOCKED 只因当前实际购前条件待核；尚未到期的台架、任务验证不阻塞采购。没有实物到货/连接/运行、实验或监管审批结果。当前步骤仍是确认 A/A M 及相机包装、现有卡槽/卡/线材/PC 条件和到手价，然后按用户决定采购和实际测试。
+
+P02 已填 [V0.3 启动审查](../data/acceptance/p02-start-review.md)、[方案审查](../data/acceptance/p02-proposal.json) 和 [初始软件 bench 审查](../data/acceptance/p02-bench.json)：候选范围/工具资料可审查，实际运行证据仍缺失。无硬件采购，E00–E02 是首条软件参考链；此阶段不确认任何实机性能或操作许可。

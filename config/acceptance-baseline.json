@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "baseline_id": "HUA-ACCEPTANCE",
-  "revision": "0.2",
-  "as_of": "2026-12-29",
+  "revision": "0.3",
+  "as_of": "2026-12-31",
   "jurisdiction": "中国大陆；个人非经营自驾旅拍为当前场景，具体类别和运行范围未定",
   "gates": [
     "proposal",
@@ -68,10 +68,13 @@
       "definition": "可替换/复用、合理开放边界、软件/硬件升级及变更后的兼容、资源与回归；不要求预购未知扩展。"
     }
   ],
-  "note": "D-019 / D-021：共同约束与 11 类横向验收维度由根配置提供。按 profile 逐类明确已建立 / 暂未开展 / 不适用；未逐类审查的 partial/planned 不推断为不适用。V0.2 只完整复核 P01 及其组件/试验条件；项目、S4、M7 仍部分定义，其余系统/模块仅登记待开展。候选目标、机载接口和实际选型未冻结。",
+  "note": "D-019 / D-021 / D-022：沿用 V0.2 schema_version=2 与 11 类横向维度、阶段判定及共同约束。V0.3 新增 S3/M5 的部分要求及 P02 纯软件台架（含五个实际软件/辅助条件 profile）；P01 及其本轮以前的条目、适用范围和候选值不变。未实际执行的验收仍为 pending，partial/planned 不宣称完成；实际选型/接口、任务指标和整机合规不冻结。",
   "includes": [
     "systems/s4-photography/m7-camera/acceptance.json",
-    "prototypes/p01-camera/acceptance.json"
+    "prototypes/p01-camera/acceptance.json",
+    "systems/s3-flight-control/acceptance.json",
+    "systems/s3-flight-control/m5-flight-control/acceptance.json",
+    "prototypes/p02-flight-sim/acceptance.json"
   ],
   "requirements": [
     {
@@ -766,26 +769,6 @@
       "title": "电源管理",
       "level": "module",
       "parent": "S2",
-      "state": "planned",
-      "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
-      "inherits": [],
-      "configuration_ref": "docs/architecture.md"
-    },
-    {
-      "id": "S3",
-      "title": "飞行控制",
-      "level": "system",
-      "parent": "PROJECT",
-      "state": "planned",
-      "scope_note": "未开展具体系统配置验收；顶层需求保留，按实际研发进度建立本级及组件要求。",
-      "inherits": [],
-      "configuration_ref": "docs/architecture.md"
-    },
-    {
-      "id": "M5",
-      "title": "飞控",
-      "level": "module",
-      "parent": "S3",
       "state": "planned",
       "scope_note": "尚未建立本模块验收配置；不提前规定 SKU、接口、资源阈值或测试指标。",
       "inherits": [],

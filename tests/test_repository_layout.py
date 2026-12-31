@@ -29,7 +29,8 @@ class RepositoryLayoutTests(unittest.TestCase):
     def test_baseline_and_current_review_local_references(self):
         baseline = load_baseline(DEFAULT_BASELINE)
         reviews = [read_json(ROOT / "data/acceptance" / filename)
-                   for filename in ("p01-proposal.json", "p01-purchase.json")]
+                   for filename in ("p01-proposal.json", "p01-purchase.json",
+                                    "p02-proposal.json", "p02-bench.json")]
         refs = [
             ref for profile in baseline["profiles"]
             if (ref := profile.get("configuration_ref"))

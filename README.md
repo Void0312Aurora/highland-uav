@@ -10,7 +10,12 @@
 
 - [进入 P01](prototypes/p01-camera/README.md)：选型依据、采购清单、实验计划、当前审查与记录。
 - [P01 采购清单](prototypes/p01-camera/purchase-list.csv)：先盘点已有 microSD/读卡方式、USB 数据线和电脑条件，核实具体商品、随附排线及实际到手价。
-- [研发路线](prototypes/README.md)：P02 飞控 PC 仿真可并行，无新增硬件需求；后续系统按原型结果开展。
+**[P02 · 飞控软件仿真](prototypes/p02-flight-sim/README.md) — 已启动，工具准备，尚未运行。**
+
+复用 PC，首轮采用 ArduPilot Copter SITL 内置参考模型 + MAVProxy；E00–E02 先建立可复现的虚拟闭环日志，无新增硬件需求。
+
+- [进入 P02](prototypes/p02-flight-sim/README.md)：[工具及上手步骤](prototypes/p02-flight-sim/tools.md)、[E00–E06 实验计划](prototypes/p02-flight-sim/work-plan.md)、[软件阶段审查](data/acceptance/p02-start-review.md)。
+- [研发路线](prototypes/README.md)：P01 与 P02 并行；后续系统按原型结果开展。
 
 ## 项目地图
 
@@ -23,7 +28,7 @@
 | [hardware/](hardware/README.md) | 跨系统的整机候选 BOM 与预算口径，不是原型采购清单 |
 | [data/](data/README.md) | 阶段性审查、实验记录及数据管理 |
 
-首个已开展模块：[S4 摄影载荷 → M7 摄像](systems/s4-photography/m7-camera/README.md)。尚未开展的系统不提前建立空目录或锁定型号、接口、性能与成本。
+已部分开展模块：[S4 摄影载荷 → M7 摄像](systems/s4-photography/m7-camera/README.md)、[S3 飞行控制 → M5 飞控](systems/s3-flight-control/m5-flight-control/README.md)。尚未开展的系统不提前建立空目录或锁定型号、接口、性能与成本。
 
 ## 研发约定
 
@@ -32,10 +37,11 @@
 ```bash
 python3 tools/check_acceptance.py
 python3 tools/check_acceptance.py data/acceptance/p01-proposal.json
+python3 tools/check_acceptance.py data/acceptance/p02-proposal.json
 python3 -m unittest discover -s tests
 ```
 
-P01 审查仅条件性推荐候选组合；尚无整机定型、实际部件验收、注册/激活或合法可飞结论。
+P01/P02 的方案审查仅为相应候选；P02 软件 bench 初始记录仍待实验证据。尚无整机定型、实际部件验收、注册/激活或合法可飞结论。
 
 ## 开源协作
 

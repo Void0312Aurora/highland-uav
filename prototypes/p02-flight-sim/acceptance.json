@@ -1,0 +1,967 @@
+{
+  "schema_version": 2,
+  "profiles": [
+    {
+      "id": "P02",
+      "title": "飞控软件仿真",
+      "level": "prototype",
+      "parent": "M5",
+      "state": "active",
+      "scope_note": "本轮活动对象：现有 PC 上单实例参考 SITL、地面软件、离线分析和简化模型。只有软件阶段验收；M1/M2/M6/M9 为虚拟代理，不代表已选型或验证。",
+      "inherits": [
+        "ACC-PLT-01",
+        "ACC-REG-09",
+        "ACC-S3-01",
+        "ACC-M5-01",
+        "ACC-M5-02"
+      ],
+      "configuration_ref": "prototypes/p02-flight-sim/work-plan.md",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "E01–E02 名义闭环与 E04 虚拟保护；仅软件参考范围。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "E02 初始软件判据和 E03/E05 对照指标；不当作真实任务精度或抗风指标。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "保留此对象使用的实际逻辑/软件数据接口、版本和变更回归。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "按本对象范围核算现有资源、实际软件依赖/投入，不默认未知成本为零。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "本机安装/运行资源与交接；不是机载 MCU 的资源测量。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "按对象的独立可重复测试及异常、恢复条件核查，尚无实验结果。"
+        },
+        "environment": {
+          "state": "defined",
+          "rationale": "E03 可核实的虚拟风和 E05 理想化大气/模型耦合；真实高原工况未验证。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "纯软件隔离、异常、故障保护及停止/恢复要求。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "按范围执行第三方许可/公开数据及继承的相关法规要求；不宣称实机合规。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "保存本对象版本、配置、诊断与回归材料；尚未实施部分保持待验证。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "通过可验证的逻辑边界和变更复验保留替换及扩展自由，不预先锁定实物接口。"
+        }
+      }
+    },
+    {
+      "id": "P02-HOST",
+      "title": "PC/WSL2 或 Linux 环境",
+      "level": "support",
+      "parent": "P02",
+      "state": "active",
+      "scope_note": "复用现有 PC 和本机 Linux/WSL2 开发环境；实际主机配置/实际依赖待 E00。",
+      "inherits": [
+        "ACC-P02-01",
+        "ACC-P02-02"
+      ],
+      "configuration_ref": "prototypes/p02-flight-sim/tools.md",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "实际开发环境、源码依赖、构建及启动能力。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "实测构建时间、运行速度和资源对名义实验的影响。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "保留此对象使用的实际逻辑/软件数据接口、版本和变更回归。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "按本对象范围核算现有资源、实际软件依赖/投入，不默认未知成本为零。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "盘点/测量实际主机 CPU/RAM、磁盘、运行时间和日志占用。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "按对象的独立可重复测试及异常、恢复条件核查，尚无实验结果。"
+        },
+        "environment": {
+          "state": "not_applicable",
+          "rationale": "现有普通室内 PC 是地面开发条件，本轮不作为机载或户外设备；主机资源/异常和安全另有要求。",
+          "sources": [
+            "prototypes/p02-flight-sim/work-plan.md",
+            "prototypes/p02-flight-sim/tools.md"
+          ],
+          "revisit_when": "该对象改用于实际机载、现场或其他特殊工作环境，或承担实际环境模型验证职责时重新审查。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "专用目录/环境、隔离、安装影响、异常及进程退出。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "按范围执行第三方许可/公开数据及继承的相关法规要求；不宣称实机合规。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "保存本对象版本、配置、诊断与回归材料；尚未实施部分保持待验证。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "通过可验证的逻辑边界和变更复验保留替换及扩展自由，不预先锁定实物接口。"
+        }
+      }
+    },
+    {
+      "id": "P02-SITL",
+      "title": "参考飞控与内置物理仿真",
+      "level": "component",
+      "parent": "P02",
+      "state": "active",
+      "scope_note": "候选 Copter-4.7.2 内置 quad，虚拟飞控/物理和测量；尚未实装、构建或运行。",
+      "inherits": [
+        "ACC-P02-01",
+        "ACC-P02-02"
+      ],
+      "configuration_ref": "prototypes/p02-flight-sim/tools.md",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "参考代码、物理对象和可观测的虚拟闭环。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "时间基准、采样、目标/估计/真值与实际仿真日志。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "保留此对象使用的实际逻辑/软件数据接口、版本和变更回归。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "按本对象范围核算现有资源、实际软件依赖/投入，不默认未知成本为零。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "实际仿真记录和日志资源，不等同飞控 MCU 算力。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "默认独立重启、失效注入、恢复以及日志/时序。"
+        },
+        "environment": {
+          "state": "defined",
+          "rationale": "参考模型确实支持的虚拟环境输入与空气密度的耦合核查。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "仅限当前工作边界，保留适用安全与终止/异常要求；真实航空器另验收。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "按范围执行第三方许可/公开数据及继承的相关法规要求；不宣称实机合规。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "保存本对象版本、配置、诊断与回归材料；尚未实施部分保持待验证。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "通过可验证的逻辑边界和变更复验保留替换及扩展自由，不预先锁定实物接口。"
+        }
+      }
+    },
+    {
+      "id": "P02-GCS",
+      "title": "本机 MAVProxy",
+      "level": "component",
+      "parent": "P02",
+      "state": "active",
+      "scope_note": "仅本机虚拟遥测和控制端；实装及日志待 E00–E04；不实现实际 M9 无线链路。",
+      "inherits": [
+        "ACC-P02-01",
+        "ACC-P02-02",
+        "ACC-REG-09"
+      ],
+      "configuration_ref": "prototypes/p02-flight-sim/tools.md",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "仅本机虚拟实例的心跳、状态、参数和控制反馈。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "可观测遥测质量，不等同真实无线链路延迟。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "保留此对象使用的实际逻辑/软件数据接口、版本和变更回归。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "按本对象范围核算现有资源、实际软件依赖/投入，不默认未知成本为零。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "实际遥测记录体积与增长；只在 PC 上测。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "按对象的独立可重复测试及异常、恢复条件核查，尚无实验结果。"
+        },
+        "environment": {
+          "state": "not_applicable",
+          "rationale": "仅在本机的软件程序，不承担物理环境/无线链路适应性；虚拟扰动按 P02/SITL 验收。",
+          "sources": [
+            "prototypes/p02-flight-sim/work-plan.md",
+            "prototypes/p02-flight-sim/tools.md"
+          ],
+          "revisit_when": "该对象改用于实际机载、现场或其他特殊工作环境，或承担实际环境模型验证职责时重新审查。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "本机虚拟端点、无外部链路、正常退出/重连。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "继承条件性无线链路法规审查；此方案无无线控制发射，第三方许可仍适用。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "保存本对象版本、配置、诊断与回归材料；尚未实施部分保持待验证。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "通过可验证的逻辑边界和变更复验保留替换及扩展自由，不预先锁定实物接口。"
+        }
+      }
+    },
+    {
+      "id": "P02-ANALYSIS",
+      "title": "离线日志分析",
+      "level": "component",
+      "parent": "P02",
+      "state": "active",
+      "scope_note": "采用实际日志结构/只读工具，Python 指标程序在日志取得后研发；未实施，不设实际机载接口。",
+      "inherits": [
+        "ACC-P02-01",
+        "ACC-P02-02"
+      ],
+      "configuration_ref": "prototypes/p02-flight-sim/work-plan.md",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "实际日志的离线解析、指标/图表及异常标识。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "目标/估计/真值口径、时序、误差和可复算性。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "保留此对象使用的实际逻辑/软件数据接口、版本和变更回归。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "按本对象范围核算现有资源、实际软件依赖/投入，不默认未知成本为零。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "离线分析资源消耗与格式版本。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "可重复分析、缺/坏字段显式处理，不虚构数据。"
+        },
+        "environment": {
+          "state": "not_applicable",
+          "rationale": "只在室内 PC 离线读文件，模型工况由 P02/SITL/离线模型验证，不是该工具的物理工作环境。",
+          "sources": [
+            "prototypes/p02-flight-sim/work-plan.md",
+            "prototypes/p02-flight-sim/tools.md"
+          ],
+          "revisit_when": "该对象改用于实际机载、现场或其他特殊工作环境，或承担实际环境模型验证职责时重新审查。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "只读原始文件、无控制接口与私密数据保护。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "按范围执行第三方许可/公开数据及继承的相关法规要求；不宣称实机合规。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "保存本对象版本、配置、诊断与回归材料；尚未实施部分保持待验证。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "通过可验证的逻辑边界和变更复验保留替换及扩展自由，不预先锁定实物接口。"
+        }
+      }
+    },
+    {
+      "id": "P02-MODEL",
+      "title": "离线物理与数值模型",
+      "level": "component",
+      "parent": "P02",
+      "state": "active",
+      "scope_note": "合成大气/简化运动模型的离线计算与自研验证入口；无真实载具与执行能力，代码和参数待 E05/E06。",
+      "inherits": [
+        "ACC-P02-01",
+        "ACC-P02-02"
+      ],
+      "configuration_ref": "prototypes/p02-flight-sim/work-plan.md",
+      "category_coverage": {
+        "functionality": {
+          "state": "defined",
+          "rationale": "离线标准大气和合成单自由度数值模型；随后才决定反馈模块。"
+        },
+        "performance": {
+          "state": "defined",
+          "rationale": "解析/数值、步长比较和同条件的指标，不外推真实能力。"
+        },
+        "compatibility": {
+          "state": "defined",
+          "rationale": "保留此对象使用的实际逻辑/软件数据接口、版本和变更回归。"
+        },
+        "economics": {
+          "state": "defined",
+          "rationale": "按本对象范围核算现有资源、实际软件依赖/投入，不默认未知成本为零。"
+        },
+        "resources": {
+          "state": "defined",
+          "rationale": "实际离线计算时间、内存与输出数据规模。"
+        },
+        "reliability": {
+          "state": "defined",
+          "rationale": "相同输入/求解器重复、检验异常及记录边界。"
+        },
+        "environment": {
+          "state": "defined",
+          "rationale": "明确大气模型的理想化环境输入及现实因素缺项。"
+        },
+        "safety": {
+          "state": "defined",
+          "rationale": "仅合成参数离线计算，不连接真实载具、不输出实机部署配置。"
+        },
+        "compliance": {
+          "state": "defined",
+          "rationale": "按范围执行第三方许可/公开数据及继承的相关法规要求；不宣称实机合规。"
+        },
+        "maintainability": {
+          "state": "defined",
+          "rationale": "保存本对象版本、配置、诊断与回归材料；尚未实施部分保持待验证。"
+        },
+        "extensibility": {
+          "state": "defined",
+          "rationale": "通过可验证的逻辑边界和变更复验保留替换及扩展自由，不预先锁定实物接口。"
+        }
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ACC-P02-01",
+      "owner": "P02",
+      "group": "p02",
+      "category": "functionality",
+      "related_categories": [
+        "safety",
+        "compatibility"
+      ],
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "纯 PC 软件台架与隔离范围",
+      "acceptance": "方案明确当前只在 PC 软件环境运行单一虚拟对象和本机控制/离线分析；不使用真实飞控、无线控制链路和额外硬件，不对外转发、不以关闭检查取得通过，不授权实物装机或飞行；物理代理及未知项明确。",
+      "verification": "方案/实验计划核对对象、输入输出、网络/设备隔离及停止边界；实际隔离和进程清理由 HOST/GCS 等 bench 条目复核。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "prototypes/p02-flight-sim/tools.md",
+        "docs/compliance.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-P02-02",
+      "owner": "P02",
+      "group": "p02",
+      "category": "economics",
+      "related_categories": [
+        "compatibility",
+        "compliance",
+        "maintainability",
+        "extensibility"
+      ],
+      "kind": "hard",
+      "due_gate": "proposal",
+      "title": "软件版本、增量费用与取舍",
+      "acceptance": "明确可获得参考版本、主机与软件依赖、必需/可选工具、许可及外部来源；只复用现有 PC 和无需新增许可证费的工具，无新增硬件采购。未知网络/资源/开发投入保留待测，复杂平台或付费服务不预购。",
+      "verification": "用工具选型表、确切候选 tag/commit、官方版本/文档/许可及不同实现路线对比核查；实装及实际费用后续 E00–E06 记录。",
+      "sources": [
+        "prototypes/p02-flight-sim/tools.md",
+        "prototypes/p02-flight-sim/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false
+    },
+    {
+      "id": "ACC-P02-03",
+      "owner": "P02",
+      "group": "p02",
+      "category": "functionality",
+      "related_categories": [
+        "performance",
+        "reliability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "首个名义闭环与三次重复",
+      "acceptance": "E01 启动/通信后，在默认虚拟 quad 同一基线以相对起始地面 10 m 为目标完成 E02 指令、估计高度 60 仿真秒内进入 9–11 m 并连续保持/观测至少 30 仿真秒（最大采样缺口 1 s，窗口有效样本均在范围内），正常虚拟着地及解除解锁（降落指令后 60 仿真秒内）和可读日志。3 次独立运行按同一判据复现；此为软件试验筛查，不是真实飞行精度。",
+      "verification": "实际 E01、E02 三次的源配置、命令/时序、状态/高度和模式/事件、日志、退出与失败记录；核对估计相对高度参考原点和数据质量；不符合则保留失败、修订版本后重验。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-04",
+      "owner": "P02",
+      "group": "p02",
+      "category": "safety",
+      "related_categories": [
+        "functionality",
+        "reliability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "虚拟保护与停止行为",
+      "acceptance": "E04 对虚拟遥控/控制输入失联、导航测量异常及低电量分别独立验证启用的保护（每类至少 1 次）；注入前明确参数含义、预期允许保护状态和观察期限，记录触发、实际事件/动作、终止、恢复。禁止为求通过关闭检查；不支持、未触发或不符保留未证实/失败，安全关键未解释缺项不通过。",
+      "verification": "逐类 E04 实际模拟故障、告警/状态变更、虚拟结果与停止/洁净重启证据；相同基线 E02 对照。仅参数表或文档不是通过。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md",
+        "docs/requirements.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-05",
+      "owner": "P02",
+      "group": "p02",
+      "category": "performance",
+      "related_categories": [
+        "environment",
+        "reliability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "扰动对照与指标口径",
+      "acceptance": "E03 从未加附加风的工作基线，分别对同一模型输入 0、2、4 m/s 的稳定水平风（相同方向，逐次独立），确认模型实际输入及数据可读。报告每组高度/姿态、如可得位置/真值、误差 RMS/峰值、恢复、饱和/失败和时间窗，不因没有实测阈值填入虚构值或宣布高原抗风能力。",
+      "verification": "每个条件至少一次实际仿真、有可读的定时序列、实际输入/版本与量测脚本/摘要；模型不支持须先保留缺项并调整方案，不以设置文档替代运行证据。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md",
+        "prototypes/p02-flight-sim/tools.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-06",
+      "owner": "P02",
+      "group": "p02",
+      "category": "environment",
+      "related_categories": [
+        "safety",
+        "performance"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "高原环境模型适用边界",
+      "acceptance": "E05 完成 0、2500、5000 m MSL 标准大气离线温压/密度计算并核实参考 SITL 实际空气密度输入与力学耦合；无法验证的关系明确限制、不得称为高原仿真通过。区分海拔、密度高度、相对地面高度及真实强风、低温电池、结冰等未建模/未实测因素。",
+      "verification": "真实 E05 计算、来源/假设/单位、参考模型实际源码/运行核查及影响说明；后续实物 M1–M6/P06/P07 时确认实际工况与安全边界。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "prototypes/p02-flight-sim/tools.md",
+        "docs/requirements.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "calculation",
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-07",
+      "owner": "P02",
+      "group": "p02",
+      "category": "maintainability",
+      "related_categories": [
+        "resources",
+        "economics",
+        "reliability",
+        "extensibility",
+        "compatibility"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "复现、资源与后续交接",
+      "acceptance": "记录完整实际软件环境、复现命令、运行数据/版本与配置、时间/CPU/RAM/存储及实际支出和改动回归；E00–E06 的结果、失败和限制可追溯。换版本/构型/软件后端重做相关对照。提供 P05 实物验证清单，不将数字配置当实际 BOM、接口、飞行安全或能力证据。",
+      "verification": "E00–E06 实际运行记录、独立重复性、去标识化证据索引及下一步清单；检查实际资源、费用、实验和变更；不提前冻结真实接口。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "prototypes/p02-flight-sim/tools.md",
+        "data/prototypes/p02-flight-sim/README.md",
+        "docs/modular-design.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation",
+        "inspection",
+        "calculation"
+      ]
+    },
+    {
+      "id": "ACC-P02-HOST-01",
+      "owner": "P02-HOST",
+      "group": "p02",
+      "category": "compatibility",
+      "related_categories": [
+        "functionality",
+        "maintainability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "主机开发、构建与运行兼容",
+      "acceptance": "核实实际 PC/64 位 Linux 或 WSL2 环境、工具版本、指定参考源码/子模块及依赖安装；能编译并启动本次单实例参考程序，不假定所有 Windows/Linux 或 CPU 架构相同。",
+      "verification": "E00 记录 OS/WSL、架构、Git/编译器/Python/包版本、来源与实装情况；E01 实际构建/启动和依赖错误处理记录。",
+      "sources": [
+        "prototypes/p02-flight-sim/tools.md",
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "inspection",
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-HOST-02",
+      "owner": "P02-HOST",
+      "group": "p02",
+      "category": "resources",
+      "related_categories": [
+        "performance",
+        "economics",
+        "reliability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "主机资源与实用运行",
+      "acceptance": "测量可用/实占磁盘、RAM、CPU、构建/仿真墙钟时间、日志体量；名义单实例 1 倍配置能完成规定实验，不因主机资源耗尽、中断或异常加速造成不可解释的数据失真。建议资源不是实际硬件最低门槛。",
+      "verification": "E00、E01–E02 的实际资源盘点、测量口径与运行日志；若存在内存、CPU、空间/时间瓶颈先记录并调轻量方案，不直接要求增购。",
+      "sources": [
+        "prototypes/p02-flight-sim/tools.md",
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "inspection",
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-HOST-03",
+      "owner": "P02-HOST",
+      "group": "p02",
+      "category": "safety",
+      "related_categories": [
+        "reliability",
+        "maintainability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "独立环境、运行目录与安全退出",
+      "acceptance": "只在允许的本机仿真环境执行，不接真实飞控/执行器、不开放外部仿真端口；上游代码、项目、软件环境与逐次审查运行目录分离。安装对系统包的影响确认、原始证据不覆盖，结束后清理仅属本次的进程；异常时停止并恢复洁净配置。",
+      "verification": "E00–E02 实际环境/目录、网络/设备隔离检查，正常停止及重启记录；若条件未知保留 pending，不仅凭启动参数认定隔离。",
+      "sources": [
+        "prototypes/p02-flight-sim/tools.md",
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "inspection",
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-SITL-01",
+      "owner": "P02-SITL",
+      "group": "p02",
+      "category": "functionality",
+      "related_categories": [
+        "compatibility",
+        "extensibility",
+        "maintainability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "明确的参考软件与内置模型",
+      "acceptance": "实际使用所审查的 Copter 参考 tag 对应的完整 commit 与子模块、内置 quad 模型、单实例、独立运行目录和初始参数。版本/模型替换有新配置及回归；参考模型不锁定实际构型。",
+      "verification": "E00/E01 实际 git 版本、子模块、模型和状态启动日志、参数快照与复现命令；E02 独立初始化记录。",
+      "sources": [
+        "prototypes/p02-flight-sim/tools.md",
+        "prototypes/p02-flight-sim/work-plan.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "inspection",
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-SITL-02",
+      "owner": "P02-SITL",
+      "group": "p02",
+      "category": "performance",
+      "related_categories": [
+        "functionality",
+        "reliability",
+        "resources"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "仿真闭环数据与时序",
+      "acceptance": "名义 E02 内部模拟测量/参考控制确实运行，提供目标/估计状态、可得真值（或明确缺项）、模式及事件；对应日志字段单位/时钟/频率和缺口可核查。运行状态、仿真时间与墙钟时间区分；日志及运行资源实测，不以估计值冒充真值。",
+      "verification": "E01/E02 原始来源索引、格式、消息/时间与高度/姿态字段、日志大小和样本频率；实际有效名义运行日志与失败信息。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md",
+        "prototypes/p02-flight-sim/tools.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-SITL-03",
+      "owner": "P02-SITL",
+      "group": "p02",
+      "category": "environment",
+      "related_categories": [
+        "performance"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "可验证模拟工况与限制",
+      "acceptance": "扰动和环境模型参数按当前确切版本的输入语义使用；确认 E03 风输入与对照，核查 E05 大气/空气密度如何参与物理模型，未实现或无法观测的耦合注明。模拟测量改变不能单独证明真实高原/环境性能。",
+      "verification": "E03 实际模拟输入与输出及对照；E05 模型源码/实际语义核查与局限，以数据与版本为依据。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "prototypes/p02-flight-sim/tools.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-SITL-04",
+      "owner": "P02-SITL",
+      "group": "p02",
+      "category": "safety",
+      "related_categories": [
+        "reliability",
+        "maintainability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "模拟故障注入与状态恢复",
+      "acceptance": "只在本软件运行中按本版实际支持机制逐次引入 E04 故障，保留保护，不强制解除检查；记录检测、期望/实际行为和终止，恢复新目录/默认条件后名义过程可重新建立。",
+      "verification": "E04 三类虚拟输入、状态事件和恢复后运行记录；每次仅变更已确认输入，不把注入参数的设置成功当保护通过。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-GCS-01",
+      "owner": "P02-GCS",
+      "group": "p02",
+      "category": "functionality",
+      "related_categories": [
+        "compatibility",
+        "maintainability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "本机虚拟连接与指令/状态",
+      "acceptance": "MAVProxy 仅连接明确的本机参考实例，获取实际心跳、参数、模式、状态和指令反馈；E02 虚拟工作链有状态/事件可观测，未支持的信息明确注明。",
+      "verification": "E01 已实际使用的版本、端点、数据流、心跳/参数输出、E02 指令/状态切换及对应日志。",
+      "sources": [
+        "prototypes/p02-flight-sim/tools.md",
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-GCS-02",
+      "owner": "P02-GCS",
+      "group": "p02",
+      "category": "performance",
+      "related_categories": [
+        "resources",
+        "reliability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "遥测记录质量与资源",
+      "acceptance": "保存实际本机遥测记录，核对状态时间、消息频率、缺口、文件大小/增长速率及命令反馈；墙钟/仿真时间分开，不能以 PC 仿真延迟当真实无线链路性能。",
+      "verification": "E01–E04 实际 tlog 或对应原始日志、时间和消息说明、反馈/异常及存储资源记录。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "prototypes/p02-flight-sim/tools.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-GCS-03",
+      "owner": "P02-GCS",
+      "group": "p02",
+      "category": "safety",
+      "related_categories": [
+        "reliability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "端点隔离、停止及重新连接",
+      "acceptance": "确认无真实载具或外部链路、无意外输出；仅从本地虚拟端连接和停止。异常时控制端和仿真进程可终止，复位洁净基线可重新连接获取状态；任何虚拟失联故障与需要未来实物验证的链路分开。",
+      "verification": "E01 隔离检查、E02 停止/正常新实例连接、E04 适用断开/恢复记录；不能仅凭端口数字证明隔离。",
+      "sources": [
+        "prototypes/p02-flight-sim/tools.md",
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation",
+        "inspection"
+      ]
+    },
+    {
+      "id": "ACC-P02-ANALYSIS-01",
+      "owner": "P02-ANALYSIS",
+      "group": "p02",
+      "category": "performance",
+      "related_categories": [
+        "functionality",
+        "compatibility"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "数据来源、字段与可计算指标",
+      "acceptance": "使用同一版本的实际日志，定义目标、估计、可取得真值、时间窗、采样与单位；离线报告 E02/E03 的关键曲线、有效样本率/缺口、误差和模式事件，及 E04 实际事件/动作时间；不规则采样和缺字段报告处理方式。",
+      "verification": "实际 .BIN/.tlog 原始索引、格式、离线读取/指标脚本或可重做步骤、图表和数值；独立复核至少一个指标计算，未测不得填零。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "prototypes/p02-flight-sim/tools.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation",
+        "calculation"
+      ]
+    },
+    {
+      "id": "ACC-P02-ANALYSIS-02",
+      "owner": "P02-ANALYSIS",
+      "group": "p02",
+      "category": "reliability",
+      "related_categories": [
+        "safety",
+        "maintainability",
+        "compliance"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "只读、重复分析和数据异常",
+      "acceptance": "分析端只读原始数据、不发送飞行控制；版本、参数和分析输入/哈希可追溯。同一日志/脚本/窗口重复得到相同结果（注明输出数值容差）；缺失、损坏、非有限、单位或时序异常显式报告；不得覆盖源文件或公开私人资料。",
+      "verification": "对实际日志重复处理及至少一种缺字段/异常输入检查，保存脚本/步骤、异常处理、哈希和结果比较。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md",
+        "data/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "simulation",
+        "calculation",
+        "inspection"
+      ]
+    },
+    {
+      "id": "ACC-P02-ANALYSIS-03",
+      "owner": "P02-ANALYSIS",
+      "group": "p02",
+      "category": "resources",
+      "related_categories": [
+        "compatibility",
+        "extensibility",
+        "maintainability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "分析资源与格式边界",
+      "acceptance": "记录实际解析/绘图所需时间、内存及输入输出体量；记录读取工具/依赖、格式版本与开放的单位/字段解释，不预定机载协议。替换解析程序或字段映射保持可追溯并重算对照。",
+      "verification": "对 E02–E04 一组及汇总日志实际分析的资源记录、软件版本、数据格式以及复算验证。",
+      "sources": [
+        "prototypes/p02-flight-sim/tools.md",
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "inspection",
+        "calculation",
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-MODEL-01",
+      "owner": "P02-MODEL",
+      "group": "p02",
+      "category": "performance",
+      "related_categories": [
+        "functionality",
+        "compatibility",
+        "extensibility"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "可检验的简化数值模型",
+      "acceptance": "E06 至少实现并运行一个合成单自由度微分方程的离线数值模型，记录单位、坐标/符号、方程/参数及初值、算法和步长；用解析解/平衡点核对并进行至少两个步长的非平凡输入收敛比较。仅在相同模型与条件内比较，不宣称完整飞行控制等价。",
+      "verification": "实际代码、解析/数值输出、步长对照与误差测试；若方法在某输入上精确，注明原因并补有非平凡误差的检验。SITL 模型差异与未知项记录。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "systems/s3-flight-control/m5-flight-control/README.md",
+        "docs/development.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "calculation",
+        "simulation"
+      ]
+    },
+    {
+      "id": "ACC-P02-MODEL-02",
+      "owner": "P02-MODEL",
+      "group": "p02",
+      "category": "environment",
+      "related_categories": [
+        "performance"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "标准大气独立计算",
+      "acceptance": "E05 按记录的模型和标准状态计算 0/2500/5000 m MSL 温度、压强和空气密度，数值/单位可追溯，说明理想化对流层假设及与实地天气、动力、电池的差异。",
+      "verification": "提供真实计算程序/表及来源、单位、标准点/量纲或独立数值核对，不从大气结果直接推出飞行安全或所需真实硬件参数。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "docs/requirements.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "ACC-P02-MODEL-03",
+      "owner": "P02-MODEL",
+      "group": "p02",
+      "category": "reliability",
+      "related_categories": [
+        "safety",
+        "resources",
+        "maintainability"
+      ],
+      "kind": "hard",
+      "due_gate": "bench",
+      "title": "离线可复现及用途隔离",
+      "acceptance": "合成模型明确非真实机体；无真实设备/控制端口或实际部署程序，参数/依赖和输出版本记录。相同输入/求解器重复结果可核对，异常或失效检验可观测；报告实际计算时间/内存和输出数据量。",
+      "verification": "E05/E06 离线代码/真实重复计算、测试、实际资源和数据范围说明；未建立真实模型参数或控制等价性保持待研究，替换时回归。",
+      "sources": [
+        "prototypes/p02-flight-sim/work-plan.md",
+        "data/prototypes/p02-flight-sim/README.md"
+      ],
+      "conditional": false,
+      "cascade": false,
+      "pass_evidence_any": [
+        "calculation",
+        "simulation"
+      ]
+    }
+  ]
+}

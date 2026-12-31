@@ -1,10 +1,10 @@
 {
   "baseline_id": "HUA-ACCEPTANCE",
-  "baseline_revision": "0.2",
+  "baseline_revision": "0.3",
   "configuration_id": "P01-CANDIDATE-2026-12-29-v01",
   "profile_id": "P01",
   "gate": "proposal",
-  "review_date": "2026-12-29",
+  "review_date": "2026-12-31",
   "configuration_refs": [
     "prototypes/p01-camera/purchase-list.csv",
     "prototypes/p01-camera/selection.md",
@@ -13,7 +13,7 @@
     "prototypes/p01-camera/acceptance.json",
     "data/acceptance/p01-category-review.md"
   ],
-  "limitations": "仅用户暂定的非飞行 P01 有线台架候选方案：Mini A + SC3336 B（A M 仅推荐）。未确认订单/到货、实际接口、卡槽/转接、数据线、实物性能；整机 BOM、机载接口、最终任务指标均未冻结。不授权购买、无线发射、安装飞行或宣称合规。 V0.2 新增横向类别、补漏及阶段复核；沿用此前公开资料与报价（非本次新询价），实物/实际采购证据未增加。类别已建立不表示已通过；尚未开展的潜在机载环境要求必须按阶段补足。",
+  "limitations": "仅用户暂定的非飞行 P01 有线台架候选方案：Mini A + SC3336 B（A M 仅推荐）。未确认订单/到货、实际接口、卡槽/转接、数据线、实物性能；整机 BOM、机载接口、最终任务指标均未冻结。不授权购买、无线发射、安装飞行或宣称合规。 V0.2 新增横向类别、补漏及阶段复核；沿用此前公开资料与报价（非本次新询价），实物/实际采购证据未增加。类别已建立不表示已通过；尚未开展的潜在机载环境要求必须按阶段补足。 2026-12-31 V0.3 仅新增独立 P02/S3/M5；以 V0.2 2026-12-29 最新证据快照做结构性复核，P01 适用条目、类别、逐项状态、配置和证据均原样保留，不重新询价/不新增采购或实测证据。",
   "items": [
     {
       "id": "ACC-PRJ-01",
