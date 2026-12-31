@@ -107,3 +107,47 @@ venv-headless/bin/python audit_e04.py "$LAB" "$LAB/analysis-e04-r02" \
 ```
 
 矩阵脚本先核实 N00 正常停止；每个故障后用新实例验证恢复，非零退出也保留。`SYSTEM_TIME.time_boot_ms` 是独立观测时钟；事件以接收时最近的独立时标标记，机载精确事件单列。`SIM_STATE` 不随 GNSS 测量失效而消失；轨迹估计只在近期 EKF 旗标有效时参与对照。检测限时未观察到保护、仅见参数应答或由脚本人工发 LAND 都不计为自动保护。数据和分析目录分开。
+
+
+## E04 独立低电量候选与默认恢复
+
+只在本项目软件台架使用。见 [候选审批与预登记](../../../data/prototypes/p02-flight-sim/e04-batt-land/plan.md)。在 `$LAB` 复用上一节已有脚本，对新实验把 `run_quad_smoke.py`、`run_in_netns.sh`、`e04_fault.py`、`e04_checks.py`、`analyze_e04.py`、`analyze_e04_batt.py` 和 `run_batt_land_matrix.sh` 放在 `$LAB` 根，从同一项目复制；不覆盖历史运行目录。以下示例使用新修订 02：
+
+```bash
+cd "$LAB"
+test -s evidence/e04-batt-land-plan.md
+n=P02-E04-BATT-LAND-N00-r02
+if bash run_in_netns.sh e04-batt-land "$n" N00; then rc=0; else rc=$?; fi
+(set -C; printf '%s\n' "$rc" > "evidence/$n.exit")
+bash run_batt_land_matrix.sh 02
+export MPLCONFIGDIR="$LAB/analysis-mplconfig"
+venv-headless/bin/python analyze_e04_batt.py "$LAB" "$LAB/analysis-e04-batt-land-r02" 02
+```
+
+先审计 N00 真实日志，再启动候选 F03；随后 R00 用 E02 默认且完整核对参数。候选启动覆盖由脚本写到本次运行目录，恢复/历史运行不会加载。旧 F03 继续允许告警后明确人工 LAND；独立候选需连贯低压、机载 `ERR`、`MODE.Rsn=4`、触地/自动解除解锁才计自动保护。
+
+## E05 离线标准大气与海拔对照
+
+[预登记](../../../data/prototypes/p02-flight-sim/e05/plan.md)与[校准输出补登记](../../../data/prototypes/p02-flight-sim/e05/plan-amendment.md)。同一 `$LAB` 内同步 `run_quad_smoke.py`、`run_in_netns.sh`、`e04_fault.py`、`analyze_e04.py`、`e05_probe.py`、`standard_atmosphere.py`、`analyze_e05.py` 等依赖。使用 E02 原始 `mav.parm` 作参照；不继承 E03 剖面和 E04 电池候选。先执行离线计算，再仅运行三个无解锁环境实例。以新编号 `03` 为例；应先按计划归档已有 `evidence/e05-ground-gate.json`，不覆盖历史门证据。地面门成功且计划允许后才启动闭环。
+
+```bash
+cd "$LAB"
+export MPLCONFIGDIR="$LAB/analysis-mplconfig"
+venv-headless/bin/python standard_atmosphere.py "$LAB/atmosphere-e05-r03"
+[ -s evidence/e05-layout.json ] || venv-headless/bin/python e05_probe.py ardupilot evidence/e05-layout.json
+for c in H00 H25 H50; do
+  n="P02-E05-$c-GROUND-r03"
+  if bash run_in_netns.sh e05-ground "$n" "$c"; then rc=0; else rc=$?; fi
+  (set -C; printf '%s\n' "$rc" > "evidence/$n.exit")
+done
+venv-headless/bin/python analyze_e05.py "$LAB" evidence/e05-ground-gate.json 03 --ground-gate-only
+# Only continue when the previous command exits successfully and the evidence has been inspected.
+for c in H00 H25 H50; do
+  n="P02-E05-$c-FLIGHT-r03"
+  if bash run_in_netns.sh e05-flight "$n" "$c"; then rc=0; else rc=$?; fi
+  (set -C; printf '%s\n' "$rc" > "evidence/$n.exit")
+done
+venv-headless/bin/python analyze_e05.py "$LAB" "$LAB/analysis-e05-r03" 03 --with-flights
+```
+
+布局辅助程序只根据固定编译头和符号计算成员偏移，不重建固件；每次只读取同一控制进程自己创建的 SITL 子进程。E05 使用实际各自 `ground_level`，不套用 E04 的 15 m；两个气压地面校准字段是传感器派生输出，不是配置变更。离线标准大气程序不导入 pymavlink、也不连接控制端口。

@@ -12,6 +12,10 @@ CASES = ('N00', 'F01', 'R01', 'F02', 'R02', 'F03', 'R03')
 INPUTS = {'F01': ('SIM_RC_FAIL', 0, 1, 2), 'F02': ('SIM_GPS1_ENABLE', 1, 0, 2),
           'F03': ('SIM_BATT_VOLTAGE', 12.6, 10, 9)}  # MAV_PARAM_TYPE_INT8, REAL32
 WINDOW = {'F01': 15, 'F02': 90, 'F03': 45}
+BATT_CASES = ('N00', 'F03', 'R00')
+BATT_CONFIG = 'P02-E04-BATT-LAND-v01'
+BASE_CONFIG = 'P02-CANDIDATE-2026-12-31-v01'
+BATT_ACTION = 'BATT_FS_LOW_ACT'
 RC_MASK = 1 << 16
 
 
@@ -21,19 +25,24 @@ def match_echo(name, value, kind, msg):
             and math.isfinite(msg.param_value) and abs(msg.param_value - value) <= 1e-5)
 
 
-def compare_parameters(observed, reference):
+def compare_parameters(observed, reference, batt_land=False):
     if len(reference) != E02_COUNT or observed.keys() != reference.keys():
         raise ValueError('E04 full prearm parameter set differs from E02')
-    changed = [key for key in reference if observed[key] != reference[key]]
+    if batt_land and reference.get(BATT_ACTION) != 0:
+        raise ValueError('Candidate requires default BATT_FS_LOW_ACT=0 as reference')
+    expected = reference | ({BATT_ACTION:1} if batt_land else {})
+    changed = [key for key in reference if observed[key] != expected[key]]
     if changed:
         raise ValueError(f'E04 unexpected prearm parameter change: {changed}')
 
 
 class FaultCase:
-    def __init__(self, case, reference):
-        if case not in CASES:
+    def __init__(self, case, reference, batt_matrix=False):
+        if case not in (BATT_CASES if batt_matrix else CASES):
             raise ValueError(f'Unregistered E04 case {case!r}')
         self.case = case
+        self.batt_matrix = batt_matrix
+        self.batt_land = batt_matrix and case in ('N00', 'F03')
         self.name = INPUTS[case][0] if case in INPUTS else None
         self.reference = read_params(reference)
         self.active = False
@@ -42,6 +51,7 @@ class FaultCase:
         self.latest = {}
         self.health = None
         self.truth_ok = False
+        self.ground_m = 15.0
         self.last_truth_wall = None
         self.armed = False
         self.state = None
@@ -64,6 +74,14 @@ class FaultCase:
                 or sha(src/'Tools/autotest/default_params/copter.parm') != DEFAULTS_SHA
                 or subprocess.check_output(['git','-C',src,'rev-parse','HEAD'], text=True).strip() != SOURCE):
             raise RuntimeError('E04 requires the unchanged E02 firmware, source and defaults')
+
+    def defaults(self, base, output):
+        if not self.batt_land:
+            return str(base)
+        path = output/'candidate-boot.parm'
+        with path.open('x') as f:
+            f.write(f'{BATT_ACTION} 1\n')
+        return f'{base},{path}'
 
     def open(self, output):
         self.output = output
@@ -97,10 +115,17 @@ class FaultCase:
                 return False
             if len(result) < E02_COUNT:
                 return False
-            compare_parameters(result, self.reference)
+            compare_parameters(result, self.reference, self.batt_land)
+            if self.batt_matrix:
+                config = {'configuration_id':BATT_CONFIG if self.batt_land else BASE_CONFIG,
+                          'parent_configuration_id':BASE_CONFIG,
+                          'parameters_checked':len(result), 'snapshot_sha256':sha(output/'mav.parm'),
+                          'differences_from_default':{k:[v,result[k]] for k,v in self.reference.items() if v!=result[k]}}
+                (output/'e04-batt-config.json').write_text(json.dumps(config,indent=2)+'\n')
             return True
         wait(snapshot, 25, 'complete unchanged E02 prearm snapshot')
-        self.event('param_baseline_verified', f'{E02_COUNT} params including default E02 zero wind')
+        self.event('param_baseline_verified', f'{E02_COUNT} params; E02 zero wind; ' +
+                   (f'{BATT_ACTION}=1 only' if self.batt_land else 'unchanged default'))
 
     def fresh(self, kind, seconds=1.0):
         ts = self.latest.get(kind)
@@ -147,7 +172,7 @@ class FaultCase:
                             self.confirm_input(f'RC UDP frame timestamp froze at {frame} ms (gap >=200 ms)')
         elif k == 'SIM_STATE':
             # SIM_STATE alt is absolute (not GNSS); latitude/longitude integer MAVLink2 extensions.
-            lat, lng, alt = msg.lat_int*1e-7, msg.lon_int*1e-7, msg.alt-15
+            lat, lng, alt = msg.lat_int*1e-7, msg.lon_int*1e-7, msg.alt-self.ground_m
             r = 6371000*math.hypot(math.radians(lat-10), math.radians(lng-20)*math.cos(math.radians(10)))
             self.truth_ok = (all(map(math.isfinite, (alt, r, msg.roll, msg.pitch, msg.yaw)))
                              and alt <= 20 and r <= 25)
@@ -161,7 +186,7 @@ class FaultCase:
                 self.mode = msg.custom_mode
                 self.event('mode', str(self.mode))
             if self.active and self.req is not None and not self.manual and self.mode != 4 and self.action is None:
-                allowed = {'F01': (6, 9), 'F02': (6, 9), 'F03': ()}[self.case]
+                allowed = {'F01': (6, 9), 'F02': (6, 9), 'F03': (9,) if self.batt_land else ()}[self.case]
                 if self.mode not in allowed:
                     raise RuntimeError(f'Unexpected mode under {self.case}: {self.mode}')
                 self.action = self.boot
@@ -244,7 +269,9 @@ class FaultCase:
         wait(detected, WINDOW[self.case]+5, 'virtual detection observation')
         if self.detector is None:
             self.event('observation_limit', 'no detector in the preregistered window')
-        if self.case == 'F03' or self.detector is None:
+        if self.batt_land and self.detector is None:
+            raise TimeoutError('Candidate low battery detection was not observed within 45 simulation seconds')
+        if (self.case == 'F03' and not self.batt_land) or self.detector is None:
             if not self.fallback_safe():
                 raise RuntimeError('E04 cannot safely request manual LAND')
             self.manual = True

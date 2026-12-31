@@ -1,0 +1,9 @@
+{
+  "configuration_id": "P02-E04-BATT-LAND-v01",
+  "parent_configuration_id": "P02-CANDIDATE-2026-12-31-v01",
+  "baseline_parameter_count": 1370,
+  "candidate_config_difference": {"BATT_FS_LOW_ACT": [0, 1]},
+  "recovery_config_difference": {},
+  "not_changes_to_protection_config": {"F03_simulated_input": "SIM_BATT_VOLTAGE 12.6 -> 10.0 -> 12.6 V"},
+  "basis": "Full prearm MAVProxy parameter snapshots in N00/F03/R00; hashes in summary.json"
+}

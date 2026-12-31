@@ -1,0 +1,606 @@
+{
+  "configuration_id": "P02-E05-ATM-v01",
+  "revision": "02",
+  "sites": [
+    {
+      "configuration_id": "P02-E05-ATM-v01",
+      "phase": "e05-ground",
+      "site": "H00",
+      "declared_ground_msl_m": 0,
+      "battery_low_action": 0,
+      "parameters_checked": 1370,
+      "unchanged_config_overrides": [],
+      "barometer_boot_calibration_values_pa": {
+        "BARO1_GND_PRESS": [
+          101143.757812,
+          101323.84375
+        ],
+        "BARO2_GND_PRESS": [
+          101145.101562,
+          101325.195312
+        ]
+      },
+      "network_isolated": true,
+      "run": "P02-E05-H00-GROUND-r02",
+      "state_sha256": "f8d7c46a34444aaef1700b55d4f9dbe779cd1286b27ff4711f658697a29de3e4",
+      "passed": true,
+      "saw_armed": false,
+      "raw_heartbeat_frames": 31,
+      "pressure_expected_using_nominal_msl_pa": 101325.0,
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9056,
+          "proxy": 74856
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 3.81,
+          "proxy": 13.64
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 31.911660658999608
+      },
+      "window": {
+        "window_boot_s": [
+          23.709,
+          29.709
+        ],
+        "model_samples": 61,
+        "baro_samples": 60,
+        "model_stream": {
+          "samples": 61,
+          "average_hz": 10.166666666666666,
+          "max_internal_gap_s": 0.1,
+          "uncovered_edges_s": [
+            0.0,
+            0.0
+          ]
+        },
+        "actual_ground_msl_m": {
+          "samples": 61,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "rmse": null
+        },
+        "actual_truth_msl_m": {
+          "samples": 61,
+          "min": 0.1,
+          "max": 0.1,
+          "mean": 0.1,
+          "rmse": null
+        },
+        "truth_model_ground_relative_m": {
+          "samples": 61,
+          "min": 0.1,
+          "max": 0.1,
+          "mean": 0.1,
+          "rmse": null
+        },
+        "native_fdm_agl_m": {
+          "samples": 61,
+          "min": -1.4901161415892261e-09,
+          "max": -1.4901161415892261e-09,
+          "mean": -1.4901161415892261e-09,
+          "rmse": null
+        },
+        "aircraft_body_frame_height_m": {
+          "samples": 61,
+          "min": 0.10000000149011612,
+          "max": 0.10000000149011612,
+          "mean": 0.10000000149011612,
+          "rmse": null
+        },
+        "air_density_kg_m3": {
+          "samples": 61,
+          "min": 1.224988341331482,
+          "max": 1.224988341331482,
+          "mean": 1.224988341331482,
+          "rmse": null
+        },
+        "predicted_density_at_truth_msl_kg_m3": {
+          "samples": 61,
+          "min": 1.2250005054230129,
+          "max": 1.2250005054230129,
+          "mean": 1.2250005054230129,
+          "rmse": null
+        },
+        "observed_minus_predicted_density_kg_m3": {
+          "samples": 61,
+          "min": -1.2164091530930676e-05,
+          "max": -1.2164091530930676e-05,
+          "mean": -1.2164091530930676e-05,
+          "rmse": 1.2164091530930676e-05
+        },
+        "pressure_sensor_pa": {
+          "samples": 60,
+          "min": 101323.84033203125,
+          "max": 101323.84033203125,
+          "mean": 101323.84033203125,
+          "rmse": null
+        },
+        "temperature_sensor_c": {
+          "samples": 60,
+          "min": 30.46,
+          "max": 31.27,
+          "mean": 30.878833333333333,
+          "rmse": null
+        }
+      },
+      "log": {
+        "bytes": 252686,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 2
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.309,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.109,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.109,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [],
+        "fault_parameter_echoes": []
+      }
+    },
+    {
+      "configuration_id": "P02-E05-ATM-v01",
+      "phase": "e05-ground",
+      "site": "H25",
+      "declared_ground_msl_m": 2500,
+      "battery_low_action": 0,
+      "parameters_checked": 1370,
+      "unchanged_config_overrides": [],
+      "barometer_boot_calibration_values_pa": {
+        "BARO1_GND_PRESS": [
+          101143.757812,
+          74690.820312
+        ],
+        "BARO2_GND_PRESS": [
+          101145.101562,
+          74691.890625
+        ]
+      },
+      "network_isolated": true,
+      "run": "P02-E05-H25-GROUND-r02",
+      "state_sha256": "3db3e4c92080c9833850fc84468bdf80d8a44ad4cc25631e62c964418ca8a0f6",
+      "passed": true,
+      "saw_armed": false,
+      "raw_heartbeat_frames": 31,
+      "pressure_expected_using_nominal_msl_pa": 74691.5126914857,
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 8948,
+          "proxy": 75220
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 3.83,
+          "proxy": 13.55
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 31.887539736999315
+      },
+      "window": {
+        "window_boot_s": [
+          23.702,
+          29.702
+        ],
+        "model_samples": 61,
+        "baro_samples": 60,
+        "model_stream": {
+          "samples": 61,
+          "average_hz": 10.166666666666666,
+          "max_internal_gap_s": 0.102,
+          "uncovered_edges_s": [
+            0.0,
+            0.0
+          ]
+        },
+        "actual_ground_msl_m": {
+          "samples": 61,
+          "min": 2500.0,
+          "max": 2500.0,
+          "mean": 2500.0,
+          "rmse": null
+        },
+        "actual_truth_msl_m": {
+          "samples": 61,
+          "min": 2500.1,
+          "max": 2500.1,
+          "mean": 2500.1,
+          "rmse": null
+        },
+        "truth_model_ground_relative_m": {
+          "samples": 61,
+          "min": 0.09999999999990905,
+          "max": 0.09999999999990905,
+          "mean": 0.09999999999990905,
+          "rmse": null
+        },
+        "native_fdm_agl_m": {
+          "samples": 61,
+          "min": -9.765625145519152e-05,
+          "max": -9.765625145519152e-05,
+          "mean": -9.765625145519152e-05,
+          "rmse": null
+        },
+        "aircraft_body_frame_height_m": {
+          "samples": 61,
+          "min": 0.10000000149011612,
+          "max": 0.10000000149011612,
+          "mean": 0.10000000149011612,
+          "rmse": null
+        },
+        "air_density_kg_m3": {
+          "samples": 61,
+          "min": 0.9569447040557861,
+          "max": 0.9569447040557861,
+          "mean": 0.9569447040557861,
+          "rmse": null
+        },
+        "predicted_density_at_truth_msl_kg_m3": {
+          "samples": 61,
+          "min": 0.9569513900323754,
+          "max": 0.9569513900323754,
+          "mean": 0.9569513900323754,
+          "rmse": null
+        },
+        "observed_minus_predicted_density_kg_m3": {
+          "samples": 61,
+          "min": -6.6859765892601786e-06,
+          "max": -6.6859765892601786e-06,
+          "mean": -6.6859765892601786e-06,
+          "rmse": 6.6859765892601786e-06
+        },
+        "pressure_sensor_pa": {
+          "samples": 60,
+          "min": 74690.8203125,
+          "max": 74690.8203125,
+          "mean": 74690.8203125,
+          "rmse": null
+        },
+        "temperature_sensor_c": {
+          "samples": 60,
+          "min": 21.08,
+          "max": 21.58,
+          "mean": 21.320833333333333,
+          "rmse": null
+        }
+      },
+      "log": {
+        "bytes": 252689,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 2
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.302,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [],
+        "fault_parameter_echoes": []
+      }
+    },
+    {
+      "configuration_id": "P02-E05-ATM-v01",
+      "phase": "e05-ground",
+      "site": "H50",
+      "declared_ground_msl_m": 5000,
+      "battery_low_action": 0,
+      "parameters_checked": 1370,
+      "unchanged_config_overrides": [],
+      "barometer_boot_calibration_values_pa": {
+        "BARO1_GND_PRESS": [
+          101143.757812,
+          54047.582031
+        ],
+        "BARO2_GND_PRESS": [
+          101145.101562,
+          54048.386719
+        ]
+      },
+      "network_isolated": true,
+      "run": "P02-E05-H50-GROUND-r02",
+      "state_sha256": "a883e6de25d8cba4199f7470551b28d3363a68047bdb0ff15f5d729cba5c29ef",
+      "passed": true,
+      "saw_armed": false,
+      "raw_heartbeat_frames": 31,
+      "pressure_expected_using_nominal_msl_pa": 54047.9226283647,
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 8964,
+          "proxy": 75096
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 3.87,
+          "proxy": 12.39
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 31.88390294400233
+      },
+      "window": {
+        "window_boot_s": [
+          23.699,
+          29.699
+        ],
+        "model_samples": 61,
+        "baro_samples": 60,
+        "model_stream": {
+          "samples": 61,
+          "average_hz": 10.166666666666666,
+          "max_internal_gap_s": 0.1,
+          "uncovered_edges_s": [
+            0.0,
+            0.0
+          ]
+        },
+        "actual_ground_msl_m": {
+          "samples": 61,
+          "min": 5000.0,
+          "max": 5000.0,
+          "mean": 5000.0,
+          "rmse": null
+        },
+        "actual_truth_msl_m": {
+          "samples": 61,
+          "min": 5000.1,
+          "max": 5000.1,
+          "mean": 5000.1,
+          "rmse": null
+        },
+        "truth_model_ground_relative_m": {
+          "samples": 61,
+          "min": 0.1000000000003638,
+          "max": 0.1000000000003638,
+          "mean": 0.1000000000003638,
+          "rmse": null
+        },
+        "native_fdm_agl_m": {
+          "samples": 61,
+          "min": -9.765625145519152e-05,
+          "max": -9.765625145519152e-05,
+          "mean": -9.765625145519152e-05,
+          "rmse": null
+        },
+        "aircraft_body_frame_height_m": {
+          "samples": 61,
+          "min": 0.10000000149011612,
+          "max": 0.10000000149011612,
+          "mean": 0.10000000149011612,
+          "rmse": null
+        },
+        "air_density_kg_m3": {
+          "samples": 61,
+          "min": 0.7364209294319153,
+          "max": 0.7364209294319153,
+          "mean": 0.7364209294319153,
+          "rmse": null
+        },
+        "predicted_density_at_truth_msl_kg_m3": {
+          "samples": 61,
+          "min": 0.7364233935381674,
+          "max": 0.7364233935381674,
+          "mean": 0.7364233935381674,
+          "rmse": null
+        },
+        "observed_minus_predicted_density_kg_m3": {
+          "samples": 61,
+          "min": -2.4641062521535417e-06,
+          "max": -2.4641062521535417e-06,
+          "mean": -2.4641062521535417e-06,
+          "rmse": 2.4641062521535417e-06
+        },
+        "pressure_sensor_pa": {
+          "samples": 60,
+          "min": 54047.5830078125,
+          "max": 54047.5830078125,
+          "mean": 54047.5830078125,
+          "rmse": null
+        },
+        "temperature_sensor_c": {
+          "samples": 60,
+          "min": 10.89,
+          "max": 12.71,
+          "mean": 11.770833333333334,
+          "rmse": null
+        }
+      },
+      "log": {
+        "bytes": 252689,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 2
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.299,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.099,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.099,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [],
+        "fault_parameter_echoes": []
+      }
+    }
+  ],
+  "flight_gate_passed": true,
+  "sensor_pressure_monotonic": true,
+  "sensor_temperature_monotonic": true
+}

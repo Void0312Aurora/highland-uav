@@ -14,9 +14,11 @@
     "systems/s3-flight-control/m5-flight-control/acceptance.json",
     "data/prototypes/p02-flight-sim/e00-e02/README.md",
     "data/prototypes/p02-flight-sim/e03/README.md",
-    "data/prototypes/p02-flight-sim/e04/README.md"
+    "data/prototypes/p02-flight-sim/e04/README.md",
+    "data/prototypes/p02-flight-sim/e04-batt-land/review.json",
+    "data/prototypes/p02-flight-sim/e05/review.json"
   ],
-  "limitations": "HEI 独立回环软件台架已执行 E00–E04；E04 观察到虚拟 RC 自动 RTL、GNSS 失效后 EKF 自动 LAND、默认虚拟低电量仅告警及三次洁净复位闭环。自动低电量动作、E05–E06 与实际硬件/实飞未验证；到期硬项仍有 pending，P02 bench 仍 BLOCKED，S3、M5 和整机不能据此通过。不冻结实际机体/飞控/传感器/接口。",
+  "limitations": "HEI 独立纯软件台架取得 E00–E05 运行与计算证据。E04 默认低电量只告警，自动 LAND 仅在 P02-E04-BATT-LAND-v01 独立候选中验证；E05 使用原默认，不把模型海拔结果外推实机。E06 及完整交接未完成；P02 bench 仍 BLOCKED。继承到 P02 的 S3/M5 条目仅评价软件证据，真实系统/整机、接口和实飞未验收。",
   "operation_ref": "",
   "items": [
     {
@@ -70,7 +72,7 @@
     {
       "id": "ACC-PRJ-04",
       "status": "pending",
-      "rationale": "E00–E04 同一软件台架基线、运行日志和复算可追溯；低电量自动动作、环境/离线模型和未来真实接口变化尚未验证。",
+      "rationale": "E00–E05 在隔离软件范围内的版本、输入、接口边界及复算已记录；E06、后续接口与实际模块变化未验证。",
       "evidence": [
         {
           "type": "simulation",
@@ -83,9 +85,13 @@
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e04/summary.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e05/README.md"
         }
       ],
-      "next_action": "开展 E05/E06；低电量自动动作须独立候选并获批准；不冻结机载接口。"
+      "next_action": "完成 E06 和未来接口验证；不要冻结机载接口。"
     },
     {
       "id": "ACC-PRJ-05",
@@ -157,8 +163,8 @@
     },
     {
       "id": "ACC-S3-01",
-      "status": "pending",
-      "rationale": "已追加 E04 实际 RC、导航、低电量证据；默认电池无自动动作，未验证真实 S3 的硬件、接口与安全保护。",
+      "status": "pass",
+      "rationale": "仅继承到 P02 的软件台架范围：E01–E04 含批准候选的目标、状态、虚拟导航/动力/地面端参与方、时钟、数据方向和保护停止边界有真实日志；真实 S3 硬件及接口不在此结论内。",
       "evidence": [
         {
           "type": "simulation",
@@ -175,9 +181,13 @@
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e04/README.md"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e04-batt-land/README.md"
         }
       ],
-      "next_action": "保留软件与硬件层级独立判定；需要时补独立低电量软件候选；以后按 S3 阶段验证实物。"
+      "next_action": ""
     },
     {
       "id": "ACC-M5-01",
@@ -201,8 +211,8 @@
     },
     {
       "id": "ACC-M5-02",
-      "status": "pending",
-      "rationale": "已追加 E04 软件台架的输入、估计、仿真真值、保护模式与恢复证据；自动低电量保护以及 M5 真实飞控接口/传感器未验证。",
+      "status": "pass",
+      "rationale": "仅 P02 软件范围：基准、扰动、三类虚拟故障、估计/真值、模式/停止及候选电池原因和洁净恢复有实测证据。真实飞控、传感器、执行器及故障能力仍未验证。",
       "evidence": [
         {
           "type": "simulation",
@@ -219,9 +229,13 @@
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e04/summary.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e04-batt-land/event-timeline.csv"
         }
       ],
-      "next_action": "先补相关软件缺项；真实设备、接口和安全流程按 M5 适用阶段另验证。"
+      "next_action": ""
     },
     {
       "id": "ACC-P02-01",
@@ -285,15 +299,23 @@
     },
     {
       "id": "ACC-P02-04",
-      "status": "pending",
-      "rationale": "RC 失联自动 RTL 和单一 GNSS 失效后 EKF 自动 LAND 均随真实着地、自动解除解锁及洁净恢复验证；低电量 10.5 V/10 s 的告警已实证，但默认动作 0，末段为人工 LAND，未验证自动低电量保护。",
+      "status": "pass",
+      "rationale": "RC、GNSS 使用 E04 默认实证的保护与停止；默认 F03 仅告警。仅独立候选 P02-E04-BATT-LAND-v01 将 BATT_FS_LOW_ACT 从 0 改为 1，以 DataFlash 电池原因 4 验证自动 LAND、着地及解除解锁；R00 全量默认恢复。",
       "evidence": [
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e04/event-timeline.csv"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e04-batt-land/summary.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e04/README.md"
         }
       ],
-      "next_action": "若要验证自动低电量 LAND，批准只改 BATT_FS_LOW_ACT=1 的独立软件候选；不改默认基线、阈值或计时。"
+      "next_action": ""
     },
     {
       "id": "ACC-P02-05",
@@ -317,15 +339,24 @@
     },
     {
       "id": "ACC-P02-06",
-      "status": "pending",
-      "rationale": "只查到参考源码有空气密度相关计算，尚未做标准大气数值/参考物理模型耦合核查。",
-      "evidence": [],
-      "next_action": "E05 实际计算并核对 0/2500/5000 m 温压/密度，检查该版本具体模型实际使用及缺项。"
+      "status": "pass",
+      "rationale": "已计算 0/2500/5000 m 标准大气并独立 RK4 复核；固定源码与地面/闭环核实 MSL 经分层模型密度进入桨力和阻力。量测温度不等同环境，未验证真实高原、低温电池或复杂天气。",
+      "evidence": [
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e05/summary.json"
+        },
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e05/atmosphere.json"
+        }
+      ],
+      "next_action": ""
     },
     {
       "id": "ACC-P02-07",
       "status": "pending",
-      "rationale": "E00–E03 证据已有运行日志、版本、异常、耗时/资源、脚本与哈希索引，可按匹配剖面复现。",
+      "rationale": "E00–E05 已归档依赖、资源、失败、复算和结果；E06 以及后续完整验证交接清单待补。",
       "evidence": [
         {
           "type": "simulation",
@@ -346,9 +377,13 @@
         {
           "type": "inspection",
           "ref": "data/prototypes/p02-flight-sim/e03/resources.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e05/README.md"
         }
       ],
-      "next_action": "E04–E06 与 P05 验证清单仍待补；换模型/版本先复验。"
+      "next_action": "完成 E06 后集中审查 P02 全量复现和后续 P05 交接。"
     },
     {
       "id": "ACC-P02-HOST-01",
@@ -448,8 +483,8 @@
     },
     {
       "id": "ACC-P02-SITL-03",
-      "status": "pending",
-      "rationale": "E03 同版本实际 FDM 风、风剖面、NED 方向与对照已有证据；未验证高原气压/空气密度耦合。",
+      "status": "pass",
+      "rationale": "E03 实测风语义与对照保留；E05 实测不同真值 MSL、模型同源密度及气压计传感器值，固定版物理和测量路径分别核查。",
       "evidence": [
         {
           "type": "simulation",
@@ -458,18 +493,26 @@
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e03/summary.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e05/model-coupling.md"
         }
       ],
-      "next_action": "继续 E05 的标准大气计算、源码和实际耦合核查；实物环境另验。"
+      "next_action": ""
     },
     {
       "id": "ACC-P02-SITL-04",
       "status": "pass",
-      "rationale": "三种内部虚拟输入均有独立生效证据、动作或告警、停止记录；R01/R02/R03 用默认配置、全新运行目录和 EEPROM 重新完成严格名义流程。电池自动动作不属本条注入/复位通过范围。",
+      "rationale": "原 E04 的三种注入与洁净恢复已实证；独立电池候选补验仅改批准配置，故障压力条件和默认恢复有全量核对。",
       "evidence": [
         {
           "type": "simulation",
           "ref": "data/prototypes/p02-flight-sim/e04/summary.json"
+        },
+        {
+          "type": "simulation",
+          "ref": "data/prototypes/p02-flight-sim/e04-batt-land/configuration-delta.json"
         }
       ],
       "next_action": ""
@@ -643,17 +686,27 @@
     },
     {
       "id": "ACC-P02-MODEL-02",
-      "status": "pending",
-      "rationale": "仅定义 E05 输入与计算方法，尚无真实计算记录。",
-      "evidence": [],
-      "next_action": "E05 计算标准大气温压/密度并独立核查数值/假设和单位。"
+      "status": "pass",
+      "rationale": "E05 主要测点温度、压强、密度由离线公式和独立积分核对；公式、单位、假设、资源、负例与复算归档。",
+      "evidence": [
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e05/atmosphere-audit.json"
+        }
+      ],
+      "next_action": ""
     },
     {
       "id": "ACC-P02-MODEL-03",
       "status": "pending",
-      "rationale": "离线模型及实测计算资源、重复/异常测试尚无证据。",
-      "evidence": [],
-      "next_action": "E05/E06 保存实际可复现程序/配置、重复和异常输入验证、资源及输出。"
+      "rationale": "E05 离线用途隔离、计算重复性、异常输入和资源已记；E06 简化动力学求解器、解析验证及复算未开展。",
+      "evidence": [
+        {
+          "type": "calculation",
+          "ref": "data/prototypes/p02-flight-sim/e05/analysis-audit.json"
+        }
+      ],
+      "next_action": "E06 补离线运行、独立解验证及资源，确保无真实设备用途。"
     }
   ]
 }

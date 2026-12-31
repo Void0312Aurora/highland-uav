@@ -6,7 +6,7 @@ E = Path(__file__).resolve().parents[1]/'prototypes/p02-flight-sim/experiments'
 if str(E) not in sys.path:
     sys.path.insert(0,str(E))
 from e04_checks import classify, lag, validate_clock
-from e04_fault import FaultCase, match_echo, compare_parameters
+from e04_fault import FaultCase, match_echo, compare_parameters, BATT_ACTION
 from types import SimpleNamespace
 
 
@@ -51,3 +51,19 @@ class FaultRegression(unittest.TestCase):
             validate_clock(rows[::-1])
         with self.assertRaisesRegex(ValueError,'stale'):
             validate_clock([rows[0]|{'clock_age_ms':'1001'}])
+
+    def test_battery_candidate_single_preapproved_change(self):
+        ref = {f'PARAM{i}':i for i in range(1369)} | {BATT_ACTION:0}
+        changed = ref | {BATT_ACTION:1}
+        compare_parameters(changed,ref,batt_land=True)
+        compare_parameters(ref,ref) # Default recovery keeps warning only.
+        for shot,allowed in ((changed,False),(ref,True),(changed|{'PARAM9':0},True)):
+            with self.subTest(allowed=allowed), self.assertRaises(ValueError):
+                compare_parameters(shot,ref,batt_land=allowed)
+
+    def test_battery_auto_reason_and_no_manual_command(self):
+        self.assertEqual(classify('F03',True,True,True,4,False,True,batt_land=True),'automatic_protection')
+        for reason,manual in ((None,False),(2,False),(4,True)):
+            self.assertEqual(classify('F03',True,True,True,reason,manual,True,batt_land=True),
+                             'automatic_protection_unverified')
+        self.assertEqual(classify('F03',True,True,True,None,True,True),'alert_only')

@@ -21,8 +21,8 @@ def validate_clock(events):
                 raise ValueError(f'E04 stale event-time sample: {r["event"]}')
 
 
-def classify(case, completed, confirmed, detector, auto_reason, manual, terminal):
-    if case in ('N00','R01','R02','R03'):
+def classify(case, completed, confirmed, detector, auto_reason, manual, terminal, *, batt_land=False):
+    if case in ('N00','R00','R01','R02','R03'):
         return 'nominal_pass' if completed and terminal else 'run_failed'
     if not confirmed:
         return 'input_unconfirmed'
@@ -31,6 +31,9 @@ def classify(case, completed, confirmed, detector, auto_reason, manual, terminal
     if not detector:
         return 'protection_unobserved'
     if case == 'F03':
+        if batt_land:
+            return ('automatic_protection' if auto_reason == 4 and not manual
+                    else 'automatic_protection_unverified')
         # Alert-only baseline. In particular, stopped via manual LAND is not automatic protection.
         return 'alert_only' if manual and auto_reason is None else 'unexpected_action'
     if case == 'F01' and auto_reason == 3 and not manual:

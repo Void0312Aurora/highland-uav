@@ -1,0 +1,13 @@
+{
+  "record_type": "P02 scoped evidence review; not a standalone full bench assessment",
+  "baseline_revision": "0.3",
+  "configuration_id": "P02-E04-BATT-LAND-v01",
+  "parent_configuration_id": "P02-CANDIDATE-2026-12-31-v01",
+  "items": [
+    {"id": "ACC-P02-04", "status": "pass", "evidence": ["../e04/summary.json", "summary.json", "event-timeline.csv"], "reason": "默认基线 RC/导航自动动作，独立候选低电量检测、原因 4 的自动 LAND、触地及自动解除解锁，有洁净恢复；默认低电量仍仅告警。"},
+    {"id": "ACC-S3-01", "status": "pass", "evidence": ["README.md", "event-timeline.csv"], "reason": "仅指继承到 P02 的仿真参与方、数据方向、单位、时钟与保护/停止边界；真实接口待下一阶段独立复验。"},
+    {"id": "ACC-M5-02", "status": "pass", "evidence": ["../e04/summary.json", "summary.json"], "reason": "仅指软件台架真实日志、目标/估计/真值、模式和终止证据；不认定真实飞控行为。"},
+    {"id": "ACC-P02-SITL-04", "status": "pass", "evidence": ["configuration-delta.json", "summary.json", "raw-manifest.json"], "reason": "候选和原始配置隔离；故障仅在本模拟内，清除输入及 R00 全量默认复现有证据。"}
+  ],
+  "limits_and_next_step": "不配置真实设备，不把候选混入默认或 E05。换软件版本/构型后重做对照；真实 S3/M5 与整机仍不能通过。"
+}

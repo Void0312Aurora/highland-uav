@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 base=$(realpath -- "$(dirname -- "${BASH_SOURCE[0]}")")
-[[ $# -ge 2 && "$1" =~ ^(e01|e02|e03|e04)$ && "$2" =~ ^[a-zA-Z0-9][-_.a-zA-Z0-9]*$ ]]
+[[ $# -ge 2 && "$1" =~ ^(e01|e02|e03|e04|e04-batt-land|e05-ground|e05-flight)$ && "$2" =~ ^[a-zA-Z0-9][-_.a-zA-Z0-9]*$ ]]
 extra=()
 if [[ $1 == e03 ]]; then
   [[ $# -eq 3 && $3 =~ ^(0|2|4)$ ]]
@@ -12,6 +12,16 @@ if [[ $1 == e03 ]]; then
 elif [[ $1 == e04 ]]; then
   [[ $# -eq 3 && $3 =~ ^(N00|F01|R01|F02|R02|F03|R03)$ ]]
   test -s "$base/evidence/e04-plan.md"
+  extra=(--case "$3" --reference-params "$base/runs/P02-E02-r03/mav.parm")
+elif [[ $1 == e04-batt-land ]]; then
+  [[ $# -eq 3 && $3 =~ ^(N00|F03|R00)$ && $2 =~ ^P02-E04-BATT-LAND-${3}-r[0-9][0-9]$ ]]
+  test -s "$base/evidence/e04-batt-land-plan.md"
+  extra=(--case "$3" --reference-params "$base/runs/P02-E02-r03/mav.parm")
+elif [[ $1 == e05-ground || $1 == e05-flight ]]; then
+  phase=${1#e05-}; phase=${phase^^}
+  [[ $# -eq 3 && $3 =~ ^(H00|H25|H50)$ && $2 =~ ^P02-E05-${3}-${phase}-r[0-9][0-9]$ ]]
+  test -s "$base/evidence/e05-plan.md"
+  if [[ $1 == e05-flight ]]; then test -s "$base/evidence/e05-ground-gate.json"; fi
   extra=(--case "$3" --reference-params "$base/runs/P02-E02-r03/mav.parm")
 else
   [[ $# -eq 2 ]]

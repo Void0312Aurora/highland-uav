@@ -141,12 +141,13 @@ class AcceptanceTests(unittest.TestCase):
         for rid in ("ACC-P02-03", "ACC-P02-HOST-01", "ACC-P02-HOST-02", "ACC-P02-HOST-03",
                     "ACC-P02-SITL-01", "ACC-P02-SITL-02", "ACC-P02-SITL-04",
                     "ACC-P02-GCS-01", "ACC-P02-GCS-02", "ACC-P02-GCS-03",
-                    "ACC-P02-ANALYSIS-01", "ACC-P02-ANALYSIS-02", "ACC-P02-ANALYSIS-03", "ACC-P02-05"):
+                    "ACC-P02-ANALYSIS-01", "ACC-P02-ANALYSIS-02", "ACC-P02-ANALYSIS-03", "ACC-P02-05",
+                    "ACC-P02-04", "ACC-P02-06", "ACC-P02-SITL-03", "ACC-P02-MODEL-02",
+                    "ACC-S3-01", "ACC-M5-02"):
             with self.subTest(rid=rid):
                 self.assertNotIn(rid, bench_result["blocked"])
                 self.assertEqual(self.item(bench, rid)["status"], "pass")
-        for rid in ("ACC-P02-04", "ACC-P02-06", "ACC-P02-07", "ACC-P02-SITL-03",
-                    "ACC-PRJ-04", "ACC-P02-MODEL-01", "ACC-S3-01", "ACC-M5-02"):
+        for rid in ("ACC-PRJ-04", "ACC-P02-07", "ACC-P02-MODEL-01", "ACC-P02-MODEL-03"):
             with self.subTest(rid=rid):
                 self.assertIn(rid, bench_result["blocked"])
                 self.assertEqual(self.item(bench, rid)["status"], "pending")
@@ -169,6 +170,34 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual([runs[i]["auto_mode_reason"] for i in (1,3,5)], [3,6,None])
         self.assertEqual(runs[5]["verdict"], "alert_only")
         self.assertTrue(runs[5]["manual_land"])
+
+    def test_p02_battery_candidate_and_atmosphere_evidence_are_independent(self):
+        d = ROOT / 'data/prototypes/p02-flight-sim'
+        a = read_json(d/'e04-batt-land/summary.json')
+        b = read_json(d/'e05/summary.json')
+        self.assertTrue(a['passed'])
+        self.assertEqual(a['configuration_id'], 'P02-E04-BATT-LAND-v01')
+        self.assertEqual([r['verdict'] for r in a['runs']], ['nominal_pass','automatic_protection','nominal_pass'])
+        self.assertEqual([r['configuration']['differences_from_default'] for r in a['runs']],
+                         [{'BATT_FS_LOW_ACT':[0,1]}, {'BATT_FS_LOW_ACT':[0,1]}, {}])
+        self.assertEqual(a['runs'][1]['auto_mode_reason'], 4)
+        self.assertFalse(a['runs'][1]['manual_land'])
+        self.assertEqual(a['prior_default_f03']['verdict'], 'alert_only')
+        self.assertEqual(b['configuration_id'], 'P02-E05-ATM-v01')
+        self.assertTrue(b['ground']['flight_gate_passed'])
+        ground = b['ground']['sites']
+        self.assertEqual([x['declared_ground_msl_m'] for x in ground], [0,2500,5000])
+        for x in ground:
+            self.assertFalse(x['saw_armed'])
+            self.assertTrue(x['passed'])
+        for x in b['flights']:
+            self.assertTrue(x['nominal_pass'])
+            self.assertAlmostEqual(x['hover_environment']['actual_ground_msl_m']['mean'], x['declared_ground_msl_m'])
+        for x in ground+b['flights']:
+            self.assertEqual(x['battery_low_action'],0)
+            self.assertEqual(x['parameters_checked'],1370)
+            self.assertFalse(x['unchanged_config_overrides'])
+            self.assertEqual(set(x['barometer_boot_calibration_values_pa']), {'BARO1_GND_PRESS','BARO2_GND_PRESS'})
 
     def test_p02_bench_e02_evidence_binds_three_independent_nominal_runs(self):
         evidence = ROOT / "data/prototypes/p02-flight-sim/e00-e02"

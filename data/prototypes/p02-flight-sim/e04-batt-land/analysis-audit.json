@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "deterministic": [
+    "summary.json",
+    "event-timeline.csv"
+  ],
+  "source_count": {
+    "e00-e02": 93,
+    "e03": 147,
+    "e04": 161,
+    "e04-batt-land": 72
+  },
+  "candidate_raw_bytes": 27871379,
+  "wall_s": 7.954531622999639,
+  "cpu_s": 15.83972,
+  "max_rss_kib": 162284
+}

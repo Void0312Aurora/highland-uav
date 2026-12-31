@@ -51,7 +51,10 @@ def run(mode, source, output, wind=None, fault=None):
     firmware = source / 'build/sitl/bin/arducopter'
     defaults = source / 'Tools/autotest/default_params/copter.parm'
     defaults_arg = str(defaults) if wind is None else wind.setup(firmware, output, defaults)
-    command_sitl = [str(firmware), '--model', '+', '--speedup', '1', '--home', HOME,
+    if fault is not None:
+        defaults_arg = fault.defaults(defaults, output)
+    home_arg = fault.home_arg if mode.startswith('e05-') else HOME
+    command_sitl = [str(firmware), '--model', '+', '--speedup', '1', '--home', home_arg,
                     '--defaults', defaults_arg, '--sim-address=127.0.0.1', '-w']
     command_proxy = [sys.executable, str(Path(__file__).with_name('mavproxy_drain.py')),  '--master=tcp:127.0.0.1:5760',
                      '--out=udp:127.0.0.1:14550', '--streamrate=10', '--non-interactive',
@@ -182,6 +185,8 @@ def run(mode, source, output, wind=None, fault=None):
         try:
             sim = subprocess.Popen(command_sitl, stdin=subprocess.DEVNULL, stdout=slog, stderr=subprocess.STDOUT, env=child_env)
             time.sleep(1)
+            if mode.startswith('e05-'):
+                fault.open_model(firmware, sim, source.parent/'evidence/e05-layout.json')
             if fault is not None and fault.case == 'F01':
                 from e04_rc import RCFrameClock
                 fault.rc_sample = RCFrameClock(firmware, sim, source.parent/'evidence/e04-rc-layout.json')
@@ -217,7 +222,10 @@ def run(mode, source, output, wind=None, fault=None):
                 fault.check_parameters(output, wait)
                 for mid in (M.MAVLINK_MSG_ID_SYSTEM_TIME, M.MAVLINK_MSG_ID_SIM_STATE):
                     command(M.MAV_CMD_SET_MESSAGE_INTERVAL, f'e04_stream_{mid}', mid, 100_000)
-            if mode == 'e01':
+            if mode == 'e05-ground':
+                wait(lambda _: fault.environment_observed() and not armed, 28, 'E05 independent environment samples')
+                fault.event('ground_observed', 'no arming command issued')
+            elif mode == 'e01':
                 wait(lambda _: time.monotonic()-ready_since >= 20, 25, 'telemetry observation')
                 if armed:
                     raise RuntimeError('E01 was expected to remain disarmed')
@@ -323,13 +331,13 @@ def run(mode, source, output, wind=None, fault=None):
         raise RuntimeError(f'MAVProxy stopped abnormally: {proxy.returncode}')
     if not Path('telemetry.tlog').is_file() or Path('telemetry.tlog').stat().st_size == 0:
         raise RuntimeError('Missing MAVProxy telemetry log')
-    if mode != 'e01' and not list(Path('logs').glob('*.BIN')):
+    if mode not in ('e01','e05-ground') and not list(Path('logs').glob('*.BIN')):
         raise RuntimeError('Missing DataFlash BIN')
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('mode', choices=['e01','e02','e03','e04'])
+    p.add_argument('mode', choices=['e01','e02','e03','e04','e04-batt-land','e05-ground','e05-flight'])
     p.add_argument('source', type=Path)
     p.add_argument('output', type=Path)
     p.add_argument('--wind-mps', type=int)
@@ -338,18 +346,24 @@ def main():
     p.add_argument('--case')
     a = p.parse_args()
     fault = None
-    if a.mode == 'e04':
-        from e04_fault import FaultCase, CASES
-        if a.case not in CASES or a.reference_params is None or a.wind_mps is not None or a.fdm_layout is not None:
+    if a.mode in ('e04','e04-batt-land'):
+        from e04_fault import FaultCase, CASES, BATT_CASES
+        is_batt = a.mode == 'e04-batt-land'
+        if a.case not in (BATT_CASES if is_batt else CASES) or a.reference_params is None or a.wind_mps is not None or a.fdm_layout is not None:
             p.error('E04 requires a registered case and reference snapshot, without wind options')
-        fault = FaultCase(a.case, a.reference_params)
+        fault = FaultCase(a.case, a.reference_params, batt_matrix=is_batt)
+    elif a.mode.startswith('e05-'):
+        from e05_probe import EnvironmentCase, SITES
+        if a.case not in SITES or a.reference_params is None or a.wind_mps is not None or a.fdm_layout is not None:
+            p.error('E05 requires a registered environment and E02 parameter snapshot')
+        fault = EnvironmentCase(a.case, a.reference_params, a.mode)
     elif a.case is not None:
         p.error('case is only supported in E04')
     extra = (a.wind_mps,a.reference_params,a.fdm_layout)
     if a.mode == 'e03' and all(x is not None for x in extra):
         from e03_wind import WindCase
         wind = WindCase(*extra)
-    elif a.mode == 'e04' or (a.mode != 'e03' and all(x is None for x in extra)):
+    elif fault is not None or (a.mode != 'e03' and all(x is None for x in extra)):
         wind = None
     else:
         p.error('exactly the three wind options are required for E03 only')

@@ -1,0 +1,13 @@
+{
+  "files": {
+    "e00-e02": 93,
+    "e03": 147,
+    "e04": 161,
+    "e05": 205
+  },
+  "raw_bytes": 31075635,
+  "readonly_and_summary_byte_identical": true,
+  "runtime_s": 8.690745590000006,
+  "cpu_s": 16.573459999999997,
+  "maximum_rss_kib": 186432
+}

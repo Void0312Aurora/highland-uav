@@ -173,7 +173,7 @@ def stats_for_window(s, start, end, hover=False):
             'euler':angular}
 
 
-def run_analysis(lab, path, case):
+def run_analysis(lab, path, case, *, batt_land=False):
     events=csv_data(path/'e04-events.csv')
     t=timeline(events)
     s=read_state(path/'e04-state.jsonl')
@@ -281,11 +281,22 @@ def run_analysis(lab, path, case):
     raw['input_evidence']=evidence
     raw['input_confirmed']=confirmed
     manual='manual_land' in t
-    raw['manual_land']=manual
-    detected=text is not None and (bool(detect_match) or case=='F03')
+    detected=text is not None and (bool(detect_match) or (case=='F03' and not batt_land))
+    if batt_land:
+        # DataFlash raw pack monitor must span the configured 10 s, allowing one logged sample step.
+        low_interval=(evidence or {}).get('dataflash_first_low_sample_to_alert_s')
+        recorded_low_samples=[x for x,r in d.get('BAT',[]) if r['Inst']==0 and
+                              (evidence or {}).get('first_dataflash_below_10p5_s',math.inf) is not None and
+                              (evidence or {}).get('first_dataflash_below_10p5_s',math.inf)<=x<=t.get('T_detect',-math.inf)]
+        detected=detected and bool(low_interval is not None and 9.8<=low_interval<=10.5 and
+                                   len(recorded_low_samples)>=2 and max(b-a for a,b in zip(recorded_low_samples,recorded_low_samples[1:]))<=.25)
+        # Also rule out unlabelled/manual LAND sent via the experiment's one control link.
+        manual = manual or any((x['boot_s'] is not None and x['boot_s']>=t.get('T_req',-math.inf)
+                                 and x['command'] in (176,21)) for x in m['ack_events'])
     if confirmed and detected and lag(t['T_input'],t['T_detect'])>WINDOW[case]:
         detected=False
-    raw['verdict']=classify(case,completed,confirmed,detected,auto,manual,terminal)
+    raw['manual_land']=manual
+    raw['verdict']=classify(case,completed,confirmed,detected,auto,manual,terminal,batt_land=batt_land)
     raw['terminal_valid']=terminal
     net=json.loads((path/'network.json').read_text())
     raw['network_isolated']= [y['ifname'] for y in net['links']]==['lo'] and not net['routes']
@@ -344,6 +355,24 @@ def plot(out, runs):
     save_svg(fig,out/'clean-recovery.svg');plt.close(fig)
 
 
+def timeline_csv(out, runs):
+    with (out/'event-timeline.csv').open('x',encoding='utf-8',newline='') as f:
+        keys=['run','event','boot_ms','wall_since_start_s','clock_age_ms','detail']
+        w=csv.DictWriter(f,fieldnames=keys,lineterminator='\n');w.writeheader()
+        for r,events,_,d in runs:
+            rows=[dict(e) for e in events]
+            for key,fmt in {
+                'MODE': lambda x: f"mode={x['ModeNum']}; reason={x['Rsn']}",
+                'ERR': lambda x: f"subsystem={x['Subsys']}; code={x['ECode']}",
+                'ARM': lambda x: f"armed={x['ArmState']}; forced={x['Forced']}; method={x['Method']}",
+                'EV': lambda x: f"id={x['Id']}" if x['Id'] in (11,17,18) else None,
+            }.items():
+                for x,val in d.get(key,[]):
+                    if (detail:=fmt(val)) is not None:
+                        rows.append(dict(event='DF_'+key,boot_ms=round(x*1000,3),detail=detail))
+            for e in sorted(rows,key=lambda e:float(e['boot_ms'] or -1)):
+                w.writerow({'run':r['run'],**e})
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('lab',type=Path);p.add_argument('out',type=Path);p.add_argument('runs',nargs='+')
@@ -367,22 +396,7 @@ def main():
             # not a subtraction between boot clocks of different SITL instances.
             r['restart_to_ready_boot_s']=r['boot_events'].get('T_ready')
     write_json(a.out/'summary.json',{'runs':[x for x,_,_,_ in runs]})
-    with (a.out/'event-timeline.csv').open('x',encoding='utf-8',newline='') as f:
-        keys=['run','event','boot_ms','wall_since_start_s','clock_age_ms','detail']
-        w=csv.DictWriter(f,fieldnames=keys,lineterminator='\n');w.writeheader()
-        for r,events,_,d in runs:
-            rows=[dict(e) for e in events]
-            for key,fmt in {
-                'MODE': lambda x: f"mode={x['ModeNum']}; reason={x['Rsn']}",
-                'ERR': lambda x: f"subsystem={x['Subsys']}; code={x['ECode']}",
-                'ARM': lambda x: f"armed={x['ArmState']}; forced={x['Forced']}; method={x['Method']}",
-                'EV': lambda x: f"id={x['Id']}" if x['Id'] in (11,17,18) else None,
-            }.items():
-                for x,val in d.get(key,[]):
-                    if (detail:=fmt(val)) is not None:
-                        rows.append(dict(event='DF_'+key,boot_ms=round(x*1000,3),detail=detail))
-            for e in sorted(rows,key=lambda e:float(e['boot_ms'] or -1)):
-                w.writerow({'run':r['run'],**e})
+    timeline_csv(a.out, runs)
     if not a.no_plot: plot(a.out,runs)
 
 

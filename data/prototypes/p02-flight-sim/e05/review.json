@@ -1,0 +1,14 @@
+{
+  "record_type": "P02 scoped evidence review; not a standalone full bench assessment",
+  "baseline_revision": "0.3",
+  "configuration_id": "P02-E05-ATM-v01",
+  "parent_configuration_id": "P02-CANDIDATE-2026-12-31-v01",
+  "items": [
+    {"id": "ACC-P02-MODEL-02", "status": "pass", "evidence": ["atmosphere.json", "atmosphere-audit.json"], "reason": "0/2500/5000 m 标准大气独立实算，方程、单位、海平面、RK4 和负例通过。"},
+    {"id": "ACC-P02-06", "status": "pass", "evidence": ["model-coupling.md", "ground-gate.json", "summary.json"], "reason": "固定版几何 MSL 到旋翼与阻力密度项的源码链与三种环境实际观察；分开测量与真值，不外推高原实机能力。"},
+    {"id": "ACC-P02-SITL-03", "status": "pass", "evidence": ["../e03/summary.json", "model-coupling.md", "summary.json"], "reason": "分别核实 E03 受控风和 E05 海拔输入的实际语义、同源观测和量测局限。"},
+    {"id": "ACC-P02-MODEL-03", "status": "pending", "evidence": ["atmosphere-audit.json", "analysis-audit.json"], "reason": "E05 已有用途隔离、可复算、异常输入和资源证据；E06 简化动力学求解器、验证与复算未开展。"},
+    {"id": "ACC-P02-MODEL-01", "status": "pending", "evidence": [], "reason": "属于 E06，本轮未开展。"}
+  ],
+  "limits_and_next_step": "仅允许继续 E06 离线模型；真实高原天气、低温电池、复杂载荷、强风、结冰、飞行性能和适用工况须另验。"
+}

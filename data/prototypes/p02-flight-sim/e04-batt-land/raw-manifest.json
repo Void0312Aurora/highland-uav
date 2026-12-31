@@ -1,0 +1,290 @@
+{
+  "evidence/P02-E04-BATT-LAND-F03-r01.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "evidence/P02-E04-BATT-LAND-F03-r01.log": {
+    "bytes": 4484,
+    "sha256": "f8f32c05e395c6b89267a790e50712aab45e368011195881653e41439ceed278"
+  },
+  "evidence/P02-E04-BATT-LAND-N00-r01.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "evidence/P02-E04-BATT-LAND-N00-r01.log": {
+    "bytes": 3996,
+    "sha256": "581a677466e555d54ff3f67e00bdc5841f56e14153686ddd96bd1916ad40653d"
+  },
+  "evidence/P02-E04-BATT-LAND-R00-r01.exit": {
+    "bytes": 2,
+    "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+  },
+  "evidence/P02-E04-BATT-LAND-R00-r01.log": {
+    "bytes": 3992,
+    "sha256": "85105884bd203cb46791b8459ef614f6be6f678d8cc34250d56081e2482dc78b"
+  },
+  "evidence/e04-batt-land-plan.md": {
+    "bytes": 1940,
+    "sha256": "b181bba30f010fe0fa3e4fff2d43f1a273be5197f1def9023255875dc65c6bdb"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/candidate-boot.parm": {
+    "bytes": 18,
+    "sha256": "9472eeb6388f3b85602e8ebc49b00eb063d260e104a421fc2dfa3b029f445427"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/commands.json": {
+    "bytes": 916,
+    "sha256": "fb5ae95803000c2757cb7349bb87570472d5e9c86a98028df88feb9e0daa22d5"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/e04-batt-config.json": {
+    "bytes": 319,
+    "sha256": "a0c19734e4a9be3097ecdf184dd39fac3130f99c875aa2caf6f82114e65475a1"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/e04-events.csv": {
+    "bytes": 894,
+    "sha256": "ee6b25f1cf08eac2a8784131b71ad4020b1b904c699346091a480c40bb627a4e"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/e04-state.jsonl": {
+    "bytes": 1867387,
+    "sha256": "7a3f19be5ad209be6e8194ad988b957b45547f45ce1f1425b35cfc2d551f92eb"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/eeprom.bin": {
+    "bytes": 16384,
+    "sha256": "42699ee76ccade37973ed96e2ee51150b353b6268228374e259156382fd3eceb"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/events.csv": {
+    "bytes": 3169,
+    "sha256": "faca1cae8a26d1ebe41651f4147a5b6acce6dbfba78e317023c741896e8e16f1"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/listeners.txt": {
+    "bytes": 735,
+    "sha256": "0a27d89156ed6adc57c6c714b6545f11a61c7c9a6f0901df3d185377e4db7adf"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/logs/00000001.BIN": {
+    "bytes": 5902336,
+    "sha256": "81024f7e581e74c6de8551645a31c876c11d0c4d540b38add6f0ee3fdb117af7"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/logs/LASTLOG.TXT": {
+    "bytes": 3,
+    "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/mav.parm": {
+    "bytes": 30745,
+    "sha256": "18afdfdfb17c1972260bc6277f46514633888eee0f74f74e8b42c4784cf98646"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/mavproxy-console.log": {
+    "bytes": 2561,
+    "sha256": "f642e0c2f9b40695cd3dbf31aa9e1e6bcf617367495cbba053d31d3359d9e577"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/process-summary.json": {
+    "bytes": 207,
+    "sha256": "bb63c9d19e1cea899897dfc76530581c2d16e188af5da082a8a5050d5be17736"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/sitl-console.log": {
+    "bytes": 1000,
+    "sha256": "6d0dbcfa64ff8028adcf35c0963ad28ec178a6d4ea312ce4af7aedb440774c87"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/telemetry.tlog": {
+    "bytes": 1459607,
+    "sha256": "94b538f0e3d900ef01823a8e5d6719365d5152364dda5c646022c4b9a347f9bf"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/telemetry.tlog.raw": {
+    "bytes": 1145402,
+    "sha256": "b53c13f0b8e780420a2f709cd42854c1292f73f33325877ec1ecc222ecb67c14"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/terrain/N09E019.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/terrain/N09E020.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/terrain/N10E019.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-F03-r01/terrain/N10E020.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/candidate-boot.parm": {
+    "bytes": 18,
+    "sha256": "9472eeb6388f3b85602e8ebc49b00eb063d260e104a421fc2dfa3b029f445427"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/commands.json": {
+    "bytes": 916,
+    "sha256": "5662695e85bbfe2ae6ddd3d2dd7aec3dba14c05887870a4c1961f0ba15ab878f"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/e04-batt-config.json": {
+    "bytes": 319,
+    "sha256": "a0c19734e4a9be3097ecdf184dd39fac3130f99c875aa2caf6f82114e65475a1"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/e04-events.csv": {
+    "bytes": 407,
+    "sha256": "7d773ee14b49706808e4d8dee694bacad66817cfe648d190fb90714ba48a565b"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/e04-state.jsonl": {
+    "bytes": 1597952,
+    "sha256": "3fb11020e1cda5c39e4474099f66b47c3ab84ee65ed2809ea6ca015016f3a13f"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/eeprom.bin": {
+    "bytes": 16384,
+    "sha256": "ab471f4d3a0cbf6dd182ecca92c4f87c18e27ee396663be37e8771469f655f1f"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/events.csv": {
+    "bytes": 3150,
+    "sha256": "96c6e2079bc4c38842c3d991421feb2bf00f589a8dbfdc894b5251841c3f269c"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/listeners.txt": {
+    "bytes": 735,
+    "sha256": "44d7007d8a2402e1c79db78eb4effd64a438bc2cb93e68000fac25a9472260bc"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/logs/00000001.BIN": {
+    "bytes": 4804608,
+    "sha256": "e4f132b2554e463675cd9294017b964540888a41c4a722a0cc744e88229f3988"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/logs/LASTLOG.TXT": {
+    "bytes": 3,
+    "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/mav.parm": {
+    "bytes": 30745,
+    "sha256": "18afdfdfb17c1972260bc6277f46514633888eee0f74f74e8b42c4784cf98646"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/mavproxy-console.log": {
+    "bytes": 2509,
+    "sha256": "97a253dc464b39bf343751b7c50175040c8aed79208a435a8d0445192383398d"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/process-summary.json": {
+    "bytes": 207,
+    "sha256": "5aa46fc5a3f443a0c85b6b10c8036bd749027436d86f3c8ae76b148c39335183"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/sitl-console.log": {
+    "bytes": 1000,
+    "sha256": "616bbf35662ee782a04f13a780fd9fce94c7a41b12295cc212aa168c4e7cd0ee"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/telemetry.tlog": {
+    "bytes": 1263754,
+    "sha256": "ef23e40b8a51e56512f4ddce18c1f0f6395e6770293398834f001a38878c50db"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/telemetry.tlog.raw": {
+    "bytes": 984916,
+    "sha256": "2a870c95c9d09d9456c5ccc181e210ed5d339d20c6694fe2fc9081c65889b04e"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/terrain/N09E019.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/terrain/N09E020.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/terrain/N10E019.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-N00-r01/terrain/N10E020.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/commands.json": {
+    "bytes": 818,
+    "sha256": "ab2035904eafbe6ebcd16f3851e053142cab5051e3e31246fdebb2e94f3119d2"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/e04-batt-config.json": {
+    "bytes": 271,
+    "sha256": "111cbeb88aa941fc5e36ea5f7dd17d54ae6cf013c02ecebd31ec5c8ea881ed23"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/e04-events.csv": {
+    "bytes": 401,
+    "sha256": "d8ec32aab9e31d0dc18398f58a7b803cf17b0fd7dc30fb8538c3d367332de31a"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/e04-state.jsonl": {
+    "bytes": 1597684,
+    "sha256": "7a5a1b411bafc8f44ee9e15b8979eec533e7a513ff29acdb5c55e4bad5173991"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/eeprom.bin": {
+    "bytes": 16384,
+    "sha256": "a129ebd447381e85b767886599157df0298285093b940556bfb4a35d3bdee0c0"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/events.csv": {
+    "bytes": 3152,
+    "sha256": "9158925a36982ed5563b8ab61f68d26a9b7bdca309106373952f21a0c39ea025"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/listeners.txt": {
+    "bytes": 735,
+    "sha256": "b79e6a00b7d050a90e012da71a96e5e5089a67e498e5a94b612b9537cf742e55"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/logs/00000001.BIN": {
+    "bytes": 4808704,
+    "sha256": "acc336872ba01d7748af1b31608a26a960f7e434c9ee2463c53b858914dc1720"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/logs/LASTLOG.TXT": {
+    "bytes": 3,
+    "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/mav.parm": {
+    "bytes": 30745,
+    "sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/mavproxy-console.log": {
+    "bytes": 2509,
+    "sha256": "993762fabcb4ad63b5f94ccdcd45a59dfaa4f47dc99ba6093e6b12e014e93848"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/process-summary.json": {
+    "bytes": 207,
+    "sha256": "8f87f3258314f37b3e262f93c4db72fe12e928d3c59467d168616cfa3a8e5d38"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/sitl-console.log": {
+    "bytes": 1524,
+    "sha256": "c5e1b5cc7db6e72617fc68b514524a52d9685e80aa7543ef3de5fb88cbc5533f"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/telemetry.tlog": {
+    "bytes": 1264932,
+    "sha256": "1453afd161eaa76418109341ee5c782dc37da94b6b2968e08fa94a496e4b8fa0"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/telemetry.tlog.raw": {
+    "bytes": 985878,
+    "sha256": "6f90a3bc28fcda1df5d12900d49c5bfcb422af4cfc586d8e52380296ec70b6f0"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/terrain/N09E019.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/terrain/N09E020.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/terrain/N10E019.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/P02-E04-BATT-LAND-R00-r01/terrain/N10E020.DAT": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

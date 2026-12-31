@@ -1,0 +1,1597 @@
+{
+  "configuration_id": "P02-E04-BATT-LAND-v01",
+  "passed": true,
+  "prior_default_f03": {
+    "run": "P02-E04-F03-r01",
+    "verdict": "alert_only",
+    "input_evidence": {
+      "first_dataflash_below_10p5_s": 83.444109,
+      "monitored_v": {
+        "samples": 337,
+        "min": 10.0,
+        "max": 12.600000381469727,
+        "mean": 10.007715134663115,
+        "rmse": null
+      },
+      "monitored_amp": {
+        "samples": 337,
+        "min": 1.1436916680634263e-13,
+        "max": 37.764892578125,
+        "mean": 32.17024683386905,
+        "rmse": null
+      },
+      "used_mah": {
+        "samples": 337,
+        "min": 287.8938903808594,
+        "max": 588.2867431640625,
+        "mean": 450.5467468623945,
+        "rmse": null
+      },
+      "remaining_pct": {
+        "samples": 337,
+        "min": 82,
+        "max": 91,
+        "mean": 85.8753709198813,
+        "rmse": null
+      },
+      "all_logged_low_through_alert": true,
+      "dataflash_low_alert_s": 93.544234,
+      "dataflash_first_low_sample_to_alert_s": 10.100125
+    },
+    "boot_events": {
+      "param_baseline_verified": 23.409,
+      "T_ready": 43.409,
+      "T_req": 83.309,
+      "T_req_echo": 83.409,
+      "T_input": 83.509,
+      "T_detect": 93.509,
+      "manual_land": 93.509,
+      "T_land": 115.709,
+      "T_disarm": 117.009,
+      "clear": 117.009,
+      "clear_echo": 117.009,
+      "clear_inputs_observed": 117.109,
+      "T_stop": 120.109
+    },
+    "auto_mode_reason": null,
+    "manual_land": true
+  },
+  "runs": [
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.399,
+        "T_ready": 43.399,
+        "T_land": 105.499,
+        "T_disarm": 105.999,
+        "T_stop": 108.999
+      },
+      "case": "N00",
+      "run": "P02-E04-BATT-LAND-N00-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9360,
+          "proxy": 75164
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 14.84,
+          "proxy": 40.13
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 111.24912121799935
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.523417,
+          4,
+          2
+        ],
+        [
+          43.52425,
+          4,
+          2
+        ],
+        [
+          83.41662,
+          9,
+          2
+        ]
+      ],
+      "dataflash_errors": [],
+      "dataflash_arm": [
+        [
+          105.921781,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.524283,
+          57
+        ],
+        [
+          46.322297,
+          15
+        ],
+        [
+          47.281913,
+          28
+        ],
+        [
+          49.686784,
+          62
+        ],
+        [
+          104.612305,
+          17
+        ],
+        [
+          105.414484,
+          18
+        ],
+        [
+          105.921781,
+          11
+        ],
+        [
+          105.92428,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 105.414484,
+        "auto_disarm": 105.921781
+      },
+      "hover": {
+        "window_s": [
+          52.399,
+          83.399
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.069999694824219,
+          "max": 10.100000381469727,
+          "mean": 10.055819998983402,
+          "rmse": 0.12375695165587874
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.043158467138710015,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.214,
+          "max": 10.009,
+          "mean": 9.983205787781351,
+          "rmse": 0.0778604366056628
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.14400030517578166,
+          "mean": -0.07261421120205087,
+          "rmse": 0.08364457920756128
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986866150607,
+          "mean": 0.022423721650404245,
+          "rmse": 0.024234447737628232
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.10001584072856526,
+              "max": 0.07645985897262016,
+              "mean": -0.001711461294009615,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.06472815529947701,
+              "max": 0.29687894807093795,
+              "mean": 0.166896290201291,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.11266438140468026,
+              "max": 0.25762944276328487,
+              "mean": 0.1686077514953006,
+              "rmse": 0.1737208655204234
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.10630583797444537,
+              "max": 0.09785229826768438,
+              "mean": -0.0016623658654267219,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.04415662937044361,
+              "max": 0.2872696990019498,
+              "mean": 0.15467943264556208,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.10024480068407363,
+              "max": 0.24602262808192416,
+              "mean": 0.15634179851098878,
+              "rmse": 0.16180589979334725
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.2950316753851404,
+              "max": -0.0693169418541347,
+              "mean": -0.2258832192444073,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.00741937469473234,
+              "max": 0.015719538635018855,
+              "mean": 0.004223415265737126,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.08111677149491611,
+              "max": 0.2943487269211402,
+              "mean": 0.2301066345101444,
+              "rmse": 0.23539643870894852
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.142328262329102,
+          "max": 10.00957202911377,
+          "mean": 9.9820405467864,
+          "rmse": 0.08636724816201355
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.0
+      },
+      "telemetry": {
+        "bytes": 1263754,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 2,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.299,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.099,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.099,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.699,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.699,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.499,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.299,
+            "command": 22,
+            "result": 0
+          },
+          {
+            "boot_s": 83.399,
+            "command": 176,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [],
+        "fault_parameter_echoes": [],
+        "bytes_per_wall_s": 11359.676248800186,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 299,
+            "average_hz": 5.008375209380235,
+            "max_internal_gap_s": 0.2,
+            "uncovered_edges_s": [
+              0.0,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 61,
+            "average_hz": 1.0217755443886098,
+            "max_internal_gap_s": 1.0,
+            "uncovered_edges_s": [
+              0.7,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "dataflash_detect": [],
+      "detection_text": null,
+      "auto_mode_reason": null,
+      "input_evidence": null,
+      "input_confirmed": false,
+      "manual_land": false,
+      "verdict": "nominal_pass",
+      "terminal_valid": true,
+      "network_isolated": true,
+      "configuration": {
+        "configuration_id": "P02-E04-BATT-LAND-v01",
+        "parent_configuration_id": "P02-CANDIDATE-2026-12-31-v01",
+        "parameters_checked": 1370,
+        "snapshot_sha256": "18afdfdfb17c1972260bc6277f46514633888eee0f74f74e8b42c4784cf98646",
+        "differences_from_default": {
+          "BATT_FS_LOW_ACT": [
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.402,
+        "T_ready": 43.404,
+        "T_req": 83.404,
+        "T_req_echo": 83.504,
+        "T_input": 83.604,
+        "T_action": 93.604,
+        "T_detect": 93.604,
+        "T_land": 119.902,
+        "T_disarm": 121.004,
+        "clear": 121.004,
+        "clear_echo": 121.004,
+        "clear_inputs_observed": 121.202,
+        "T_stop": 124.204
+      },
+      "case": "F03",
+      "run": "P02-E04-BATT-LAND-F03-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9292,
+          "proxy": 75212
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 16.93,
+          "proxy": 44.46
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 126.48889323399999
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.528415,
+          4,
+          2
+        ],
+        [
+          43.529248,
+          4,
+          2
+        ],
+        [
+          93.644194,
+          9,
+          4
+        ]
+      ],
+      "dataflash_errors": [
+        [
+          93.644194,
+          6,
+          1
+        ]
+      ],
+      "dataflash_arm": [
+        [
+          120.32685,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.529281,
+          57
+        ],
+        [
+          46.417259,
+          15
+        ],
+        [
+          47.381873,
+          28
+        ],
+        [
+          49.786744,
+          62
+        ],
+        [
+          119.016541,
+          17
+        ],
+        [
+          119.819553,
+          18
+        ],
+        [
+          120.32685,
+          11
+        ],
+        [
+          120.329349,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 119.819553,
+        "auto_disarm": 120.32685
+      },
+      "hover": {
+        "window_s": [
+          52.502,
+          83.504
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.079999923706055,
+          "max": 10.100000381469727,
+          "mean": 10.056752477811465,
+          "rmse": 0.12279578345075526
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.04275044476611372,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.221,
+          "max": 10.011,
+          "mean": 9.983485530546623,
+          "rmse": 0.07697993224110854
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.1410000762939454,
+          "mean": -0.07326694726483975,
+          "rmse": 0.08378782292806887
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986866150607,
+          "mean": 0.021999301408908226,
+          "rmse": 0.02375646213672575
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.12661723308068978,
+              "max": 0.062232835065641444,
+              "mean": -0.0016832643932297474,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.06872154145758,
+              "max": 0.2980350109488155,
+              "mean": 0.16697977612957515,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.10415861226186249,
+              "max": 0.2574928923407375,
+              "mean": 0.1686630405228049,
+              "rmse": 0.17387603542636298
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.10893216577223427,
+              "max": 0.1216290872328913,
+              "mean": -0.0011388901216871968,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.048366944070813926,
+              "max": 0.2871305338976108,
+              "mean": 0.15546245110916515,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.09346926532543004,
+              "max": 0.2475006557552861,
+              "mean": 0.15660134123085234,
+              "rmse": 0.1620962673393153
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.3007777854678252,
+              "max": -0.07338027742027083,
+              "mean": -0.23766571906083087,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.005017499319468349,
+              "max": 0.01351041683437271,
+              "mean": 0.004316469304551209,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.08510918381745385,
+              "max": 0.302060605384218,
+              "mean": 0.2419821883653821,
+              "rmse": 0.24731213171506422
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.145491600036621,
+          "max": 10.01068115234375,
+          "mean": 9.982273867822462,
+          "rmse": 0.0858890798346612
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.002
+      },
+      "telemetry": {
+        "bytes": 1459607,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 1,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.302,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.702,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.702,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.504,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.402,
+            "command": 22,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [
+          {
+            "boot_s": 83.504,
+            "param": "SIM_BATT_VOLTAGE",
+            "value": 10.0,
+            "type": 9
+          },
+          {
+            "boot_s": 121.004,
+            "param": "SIM_BATT_VOLTAGE",
+            "value": 12.600000381469727,
+            "type": 9
+          }
+        ],
+        "fault_parameter_echoes": [
+          {
+            "boot_s": 83.504,
+            "param": "SIM_BATT_VOLTAGE",
+            "value": 10.0,
+            "type": 9
+          },
+          {
+            "boot_s": 121.004,
+            "param": "SIM_BATT_VOLTAGE",
+            "value": 12.600000381469727,
+            "type": 9
+          }
+        ],
+        "bytes_per_wall_s": 11539.408422997098,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 747,
+            "average_hz": 10.01313637704083,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 747,
+            "average_hz": 10.01313637704083,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 747,
+            "average_hz": 10.01313637704083,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 373,
+            "average_hz": 4.999865955336317,
+            "max_internal_gap_s": 0.202,
+            "uncovered_edges_s": [
+              0.1,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 747,
+            "average_hz": 10.01313637704083,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 747,
+            "average_hz": 10.01313637704083,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 76,
+            "average_hz": 1.018739443982735,
+            "max_internal_gap_s": 1.002,
+            "uncovered_edges_s": [
+              0.6,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 747,
+            "average_hz": 10.01313637704083,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 747,
+            "average_hz": 10.01313637704083,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 747,
+            "average_hz": 10.01313637704083,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 747,
+            "average_hz": 10.01313637704083,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "action_df_boot_s": 93.644194,
+      "dataflash_detect": [
+        [
+          93.644194,
+          6
+        ]
+      ],
+      "detection_text": "Battery 1 is low 10.00V used 388 mAh",
+      "auto_mode_reason": 4,
+      "detect_to_action_dataflash_s": 0.0,
+      "fault_window": {
+        "window_s": [
+          83.404,
+          121.004
+        ],
+        "hover_target_m": null,
+        "truth_alt_m": {
+          "samples": 377,
+          "min": 0.06999969482421875,
+          "max": 10.110000610351562,
+          "mean": 6.6423874078442,
+          "rmse": null
+        },
+        "truth_radius_m": {
+          "samples": 377,
+          "min": 0.015606342920557773,
+          "max": 0.05529487549022827,
+          "mean": 0.04004334989761354,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 377,
+          "min": -0.041,
+          "max": 10.013,
+          "mean": 6.515649867374005,
+          "rmse": null
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 377,
+          "min": -0.1690006866455076,
+          "max": -0.08499954223632855,
+          "mean": -0.1267375404701942,
+          "rmse": 0.13024595997893318
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 377,
+          "min": 0.0,
+          "max": 0.031212685708868846,
+          "mean": 0.022281403235608486,
+          "rmse": 0.023364128860179134
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 377,
+              "min": -0.07971823940279309,
+              "max": 0.07462556631428828,
+              "mean": 0.00019135168536511127,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 377,
+              "min": 0.03536238395302865,
+              "max": 0.194645450306554,
+              "mean": 0.1141076452265785,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 377,
+              "min": 0.09036691119534626,
+              "max": 0.13735632567222963,
+              "mean": 0.11391629354121338,
+              "rmse": 0.11417692943475884
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 377,
+              "min": -0.08820975869659906,
+              "max": 0.07630765380985598,
+              "mean": -0.002172685218057131,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 377,
+              "min": 0.019808218938751416,
+              "max": 0.18052395415627331,
+              "mean": 0.09960317002131595,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 377,
+              "min": 0.07978697902023958,
+              "max": 0.13024864964514352,
+              "mean": 0.10177585523937308,
+              "rmse": 0.10206912746502514
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 377,
+              "min": -0.21359359568335942,
+              "max": -0.15410226114636488,
+              "mean": -0.18603525631668574,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 377,
+              "min": -0.0364879811189589,
+              "max": 0.017799014407223698,
+              "mean": 0.006388668005930645,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 377,
+              "min": 0.16172346909833976,
+              "max": 0.2197080657387088,
+              "mean": 0.1924239243226164,
+              "rmse": 0.19301490904634733
+            }
+          }
+        }
+      },
+      "event_intervals_s": {
+        "request_to_echo": 0.1,
+        "request_to_input": 0.2,
+        "input_to_detect": 10.0,
+        "detect_to_action_observed": 0.0,
+        "action_to_land": 26.298,
+        "land_to_disarm": 1.102,
+        "disarm_to_stop": 3.2
+      },
+      "ekf_flag_transitions": [
+        [
+          83.404,
+          831
+        ]
+      ],
+      "ekf_pre_injection_flags": 831,
+      "gps_fix_transitions": [
+        [
+          83.404,
+          6
+        ]
+      ],
+      "fault_writes_match_registered_sequence": true,
+      "input_evidence": {
+        "first_dataflash_below_10p5_s": 83.544069,
+        "monitored_v": {
+          "samples": 376,
+          "min": 10.0,
+          "max": 12.600000381469727,
+          "mean": 10.006914894631569,
+          "rmse": null
+        },
+        "monitored_amp": {
+          "samples": 376,
+          "min": 0.0,
+          "max": 37.86481475830078,
+          "mean": 32.594867634061885,
+          "rmse": null
+        },
+        "used_mah": {
+          "samples": 376,
+          "min": 287.89361572265625,
+          "max": 627.57568359375,
+          "mean": 470.0875806605562,
+          "rmse": null
+        },
+        "remaining_pct": {
+          "samples": 376,
+          "min": 80,
+          "max": 91,
+          "mean": 85.22872340425532,
+          "rmse": null
+        },
+        "all_logged_low_through_alert": true,
+        "dataflash_low_alert_s": 93.644194,
+        "dataflash_first_low_sample_to_alert_s": 10.100125
+      },
+      "input_confirmed": true,
+      "manual_land": false,
+      "verdict": "automatic_protection",
+      "terminal_valid": true,
+      "network_isolated": true,
+      "configuration": {
+        "configuration_id": "P02-E04-BATT-LAND-v01",
+        "parent_configuration_id": "P02-CANDIDATE-2026-12-31-v01",
+        "parameters_checked": 1370,
+        "snapshot_sha256": "18afdfdfb17c1972260bc6277f46514633888eee0f74f74e8b42c4784cf98646",
+        "differences_from_default": {
+          "BATT_FS_LOW_ACT": [
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.402,
+        "T_ready": 43.404,
+        "T_land": 105.504,
+        "T_disarm": 106.004,
+        "T_stop": 109.002
+      },
+      "case": "R00",
+      "run": "P02-E04-BATT-LAND-R00-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9332,
+          "proxy": 75124
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 15.18,
+          "proxy": 41.91
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 111.33165423900209
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.528415,
+          4,
+          2
+        ],
+        [
+          43.529248,
+          4,
+          2
+        ],
+        [
+          83.521578,
+          9,
+          2
+        ]
+      ],
+      "dataflash_errors": [],
+      "dataflash_arm": [
+        [
+          106.02424,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.529281,
+          57
+        ],
+        [
+          46.422257,
+          15
+        ],
+        [
+          47.381873,
+          28
+        ],
+        [
+          49.786744,
+          62
+        ],
+        [
+          104.714764,
+          17
+        ],
+        [
+          105.516943,
+          18
+        ],
+        [
+          106.02424,
+          11
+        ],
+        [
+          106.026739,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 105.516943,
+        "auto_disarm": 106.02424
+      },
+      "hover": {
+        "window_s": [
+          52.502,
+          83.504
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.079999923706055,
+          "max": 10.100000381469727,
+          "mean": 10.056752483944418,
+          "rmse": 0.12292141347569388
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.04235923688931943,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.221,
+          "max": 10.011,
+          "mean": 9.983511254019293,
+          "rmse": 0.07697684121605204
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.1410000762939454,
+          "mean": -0.07324122992512475,
+          "rmse": 0.08387129411176368
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986854016611,
+          "mean": 0.022568222826280578,
+          "rmse": 0.02428262553140613
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.11256081049050934,
+              "max": 0.0673768879853734,
+              "mean": -0.0017211951456059954,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.0641186409573327,
+              "max": 0.3026328755185712,
+              "mean": 0.16713926963847858,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.1112676410699457,
+              "max": 0.2597224388415909,
+              "mean": 0.16886046478408456,
+              "rmse": 0.17396286503860284
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.1061533393269903,
+              "max": 0.10901106646333983,
+              "mean": -0.0016218152618026314,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.04562539018131411,
+              "max": 0.2796128701793804,
+              "mean": 0.15528066997520212,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.09507321835838917,
+              "max": 0.24695697995109403,
+              "mean": 0.15690248523700476,
+              "rmse": 0.1623129768131726
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.2949851714018461,
+              "max": -0.06749076671554882,
+              "mean": -0.22675430447677905,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.005539449335782298,
+              "max": 0.01373639504378497,
+              "mean": 0.004029915224324293,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.0812271617593338,
+              "max": 0.2963470003985769,
+              "mean": 0.23078421970110335,
+              "rmse": 0.23597876166532122
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.145503997802734,
+          "max": 10.010794639587402,
+          "mean": 9.982275928989534,
+          "rmse": 0.08588838442420513
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.002
+      },
+      "telemetry": {
+        "bytes": 1264932,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 2,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.302,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.702,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.702,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.504,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.402,
+            "command": 22,
+            "result": 0
+          },
+          {
+            "boot_s": 83.504,
+            "command": 176,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [],
+        "fault_parameter_echoes": [],
+        "bytes_per_wall_s": 11361.836026297584,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 298,
+            "average_hz": 4.999832220395288,
+            "max_internal_gap_s": 0.202,
+            "uncovered_edges_s": [
+              0.1,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 61,
+            "average_hz": 1.023455588738633,
+            "max_internal_gap_s": 1.002,
+            "uncovered_edges_s": [
+              0.6,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "dataflash_detect": [],
+      "detection_text": null,
+      "auto_mode_reason": null,
+      "input_evidence": null,
+      "input_confirmed": false,
+      "manual_land": false,
+      "verdict": "nominal_pass",
+      "terminal_valid": true,
+      "network_isolated": true,
+      "configuration": {
+        "configuration_id": "P02-CANDIDATE-2026-12-31-v01",
+        "parent_configuration_id": "P02-CANDIDATE-2026-12-31-v01",
+        "parameters_checked": 1370,
+        "snapshot_sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799",
+        "differences_from_default": {}
+      }
+    }
+  ]
+}
