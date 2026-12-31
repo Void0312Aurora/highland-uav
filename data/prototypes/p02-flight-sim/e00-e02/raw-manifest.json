@@ -1,0 +1,374 @@
+{
+  "runs/P02-E01-r01/commands.json": {
+    "bytes": 644,
+    "sha256": "951f7f42c11000c52948458cc2a97986cce7d0a079137af0013a9ce3e3980e38"
+  },
+  "runs/P02-E01-r01/events.csv": {
+    "bytes": 1687,
+    "sha256": "9143cf98baa0c33b4d9e9cd0c7cb46e06d99635751514762d7a92a4fefb9b88e"
+  },
+  "runs/P02-E01-r01/listeners.txt": {
+    "bytes": 735,
+    "sha256": "0e15befe7d2fbb89ac951352907ffaa0a3e0358322855ddefcf761eb938d1461"
+  },
+  "runs/P02-E01-r01/mav.parm": {
+    "bytes": 30745,
+    "sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799"
+  },
+  "runs/P02-E01-r01/mavproxy-console.log": {
+    "bytes": 2146,
+    "sha256": "058a0748f09a825bd231fafbac51fa85e3115ea37b24191def629edea90426d8"
+  },
+  "runs/P02-E01-r01/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E01-r01/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E01-r01/process-summary.json": {
+    "bytes": 208,
+    "sha256": "8918d7e7ae2b9449ce41967cf8be75ab9aef23b481215a4f0b0b791face0e16c"
+  },
+  "runs/P02-E01-r01/sitl-console.log": {
+    "bytes": 1553,
+    "sha256": "e1a32722580ab4812c4cef6c0c9bd70efbfd4a3f2557f2243dda0476fc12c611"
+  },
+  "runs/P02-E01-r01/telemetry.tlog": {
+    "bytes": 175177,
+    "sha256": "3cd61775fddaedb791f333f9e9a7c1e611d6aca225c26a0b341ebf985a4e45a3"
+  },
+  "runs/P02-E01-r01/telemetry.tlog.raw": {
+    "bytes": 95239,
+    "sha256": "919f09efae1abc3d95397fcfe3e22f5b05e640d79a6902b5b39f36f3170a5168"
+  },
+  "runs/P02-E01-r02/commands.json": {
+    "bytes": 676,
+    "sha256": "baccbcc0ea349819dc99141523fc7f5fa765cbe2b446f949920b5c384a60a946"
+  },
+  "runs/P02-E01-r02/events.csv": {
+    "bytes": 1677,
+    "sha256": "4904669f8a84e88c4f8fdfc87729e7f1f1efd7413221cab02bdf6004f53d761b"
+  },
+  "runs/P02-E01-r02/listeners.txt": {
+    "bytes": 735,
+    "sha256": "646143e2f2a27fd8c3cdc1d90192cc5d56a9e7b2faf17cb8c1d039c1ec3e1bef"
+  },
+  "runs/P02-E01-r02/mav.parm": {
+    "bytes": 30745,
+    "sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799"
+  },
+  "runs/P02-E01-r02/mavproxy-console.log": {
+    "bytes": 1763,
+    "sha256": "639552ea087dcaa4bfbbee1fbd2ce86f8a1ff8973d7d1bc8d86bd7abd68737eb"
+  },
+  "runs/P02-E01-r02/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E01-r02/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E01-r02/process-summary.json": {
+    "bytes": 206,
+    "sha256": "548d0eea24114907de00a633c6598811226515c68879941e4701f04b21da4214"
+  },
+  "runs/P02-E01-r02/sitl-console.log": {
+    "bytes": 1524,
+    "sha256": "c5e1b5cc7db6e72617fc68b514524a52d9685e80aa7543ef3de5fb88cbc5533f"
+  },
+  "runs/P02-E01-r02/telemetry.tlog": {
+    "bytes": 178768,
+    "sha256": "01b343a4a6881217b9351e542255ad9e7d615b1a618bf4923966b14866b852fd"
+  },
+  "runs/P02-E01-r02/telemetry.tlog.raw": {
+    "bytes": 96111,
+    "sha256": "c1c6a45cc147d3451c631abe6dc54f09c1aacea71213177a24d7acd04853c3d5"
+  },
+  "runs/P02-E01-r03/commands.json": {
+    "bytes": 808,
+    "sha256": "4bb24b0a25d690c6ef948da4a9c25d6753aaa3dc91a39364b9a5164886d35a12"
+  },
+  "runs/P02-E01-r03/events.csv": {
+    "bytes": 1684,
+    "sha256": "1e71e46ce20f74dd23a0f1f21a9ccc70ff98b41dd513cc7b934d6007208ce392"
+  },
+  "runs/P02-E01-r03/listeners.txt": {
+    "bytes": 735,
+    "sha256": "0519d310409b3e53ee1c4f69bb36494b1656f66c06b7b2f80ee7276c4904a963"
+  },
+  "runs/P02-E01-r03/mav.parm": {
+    "bytes": 30745,
+    "sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799"
+  },
+  "runs/P02-E01-r03/mavproxy-console.log": {
+    "bytes": 1766,
+    "sha256": "30c5acec1f6ed6ed2109b8f6ac314432a433c1c88d99437d3b56a31a54fb26d9"
+  },
+  "runs/P02-E01-r03/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E01-r03/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E01-r03/process-summary.json": {
+    "bytes": 206,
+    "sha256": "fa7a8236c42bceda83fe898207f96e02182d689e382128e1f0856447d7858690"
+  },
+  "runs/P02-E01-r03/sitl-console.log": {
+    "bytes": 1524,
+    "sha256": "c5e1b5cc7db6e72617fc68b514524a52d9685e80aa7543ef3de5fb88cbc5533f"
+  },
+  "runs/P02-E01-r03/telemetry.tlog": {
+    "bytes": 178768,
+    "sha256": "4f20a94f646450472ba3a77bb31e6725f091e99a537c0d1693b8014bf34753d4"
+  },
+  "runs/P02-E01-r03/telemetry.tlog.raw": {
+    "bytes": 96111,
+    "sha256": "33ebd8e7cbbb18cb5f49347c126bde4ac405cb4e9b0b58440a95d284dfd3a708"
+  },
+  "runs/P02-E02-r01/commands.json": {
+    "bytes": 644,
+    "sha256": "f4d922af29dc190d052432094c1fc1ebdc04d739c29fa9179c64e9b137cf5f90"
+  },
+  "runs/P02-E02-r01/events.csv": {
+    "bytes": 1918,
+    "sha256": "53690bb0fd26b9e7944e43ecf86341e0f22753e3ea9874f0237e9d8aec7b21ac"
+  },
+  "runs/P02-E02-r01/listeners.txt": {
+    "bytes": 959,
+    "sha256": "1ccabc95d46e7c83c34f2d69442105f1600d0c94da978621f3ff319c8f153625"
+  },
+  "runs/P02-E02-r01/logs/00000001.BIN": {
+    "bytes": 180224,
+    "sha256": "8f34e74b01c4e47b4f759e5d1311d07dac3bbd662aa3c21336d1cc05d2200b8d"
+  },
+  "runs/P02-E02-r01/mav.parm": {
+    "bytes": 30745,
+    "sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799"
+  },
+  "runs/P02-E02-r01/mavproxy-console.log": {
+    "bytes": 2331,
+    "sha256": "8c30745f90f26e163f3d33058d34c9edbb4d0be9cf5bccdee011493b29905d2b"
+  },
+  "runs/P02-E02-r01/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E02-r01/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E02-r01/process-summary.json": {
+    "bytes": 207,
+    "sha256": "8ea7206ff53928b3aedef9303022b76ea3f95dfa9f8f5f404fc07d7a7bfbbbd0"
+  },
+  "runs/P02-E02-r01/sitl-console.log": {
+    "bytes": 1553,
+    "sha256": "e1a32722580ab4812c4cef6c0c9bd70efbfd4a3f2557f2243dda0476fc12c611"
+  },
+  "runs/P02-E02-r01/telemetry.tlog": {
+    "bytes": 179258,
+    "sha256": "55625a7e4cd6d58e3124c42cbd31863966f0df28d8e1b8f37a1c63e420290113"
+  },
+  "runs/P02-E02-r01/telemetry.tlog.raw": {
+    "bytes": 95239,
+    "sha256": "292d2cea3e3dd5941b77e53ab44130df351e543de842207750f6ab94ff0f2c6d"
+  },
+  "runs/P02-E02-r02/commands.json": {
+    "bytes": 676,
+    "sha256": "a3ec213b74e6927cd61f8e13391104c01ddc7145cae082af6cfdff395a9415e5"
+  },
+  "runs/P02-E02-r02/events.csv": {
+    "bytes": 2992,
+    "sha256": "b047ed103f7b07033feff870468ea9816469f375113b9930488dde9892ba7ad0"
+  },
+  "runs/P02-E02-r02/listeners.txt": {
+    "bytes": 735,
+    "sha256": "6d70bf86161a5e8b9bae3a7e1a9f036d5f91aa796e5c32344fb27538edd7d069"
+  },
+  "runs/P02-E02-r02/logs/00000001.BIN": {
+    "bytes": 4812800,
+    "sha256": "255cf229f3ee642421417e4f041aba44f2aff77ef4b8ee3ff8076ef76b2ae1ed"
+  },
+  "runs/P02-E02-r02/mav.parm": {
+    "bytes": 30745,
+    "sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799"
+  },
+  "runs/P02-E02-r02/mavproxy-console.log": {
+    "bytes": 2412,
+    "sha256": "0e45f1b893e2f333729ebfd7f187c9c9738ee264b0f1a44375285a4e48c1eb74"
+  },
+  "runs/P02-E02-r02/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E02-r02/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E02-r02/process-summary.json": {
+    "bytes": 207,
+    "sha256": "1f6b9e563e3f1aada65b79fa46a4eca019ef59e89ccdfe9bfa0faa2122d40265"
+  },
+  "runs/P02-E02-r02/sitl-console.log": {
+    "bytes": 1524,
+    "sha256": "c5e1b5cc7db6e72617fc68b514524a52d9685e80aa7543ef3de5fb88cbc5533f"
+  },
+  "runs/P02-E02-r02/telemetry.tlog": {
+    "bytes": 1167948,
+    "sha256": "31194f1ad761f0ac2efad00b0b0ebca23c36853e8c29008e27945341d0799eee"
+  },
+  "runs/P02-E02-r02/telemetry.tlog.raw": {
+    "bytes": 896062,
+    "sha256": "0de40e6a0102c99bfbc99b7bb8ebd5ba06146da94d194bc31f320e06b6ab2334"
+  },
+  "runs/P02-E02-r03/commands.json": {
+    "bytes": 808,
+    "sha256": "1ec4a56faf1c9139ffcece9b2e96d3aeb4d6232fcdb121893a382302a9d41bec"
+  },
+  "runs/P02-E02-r03/events.csv": {
+    "bytes": 2988,
+    "sha256": "bbc69090da85d9ee35e6befacb49f130b29429d5539cde026ed34b9e6a5f6c97"
+  },
+  "runs/P02-E02-r03/listeners.txt": {
+    "bytes": 889,
+    "sha256": "3ab63ee4f452fff039a806184169cdfe99068163917468dcb6fed10fbd74938d"
+  },
+  "runs/P02-E02-r03/logs/00000001.BIN": {
+    "bytes": 4808704,
+    "sha256": "68737c41fdebacac88436d0a4895b45c03bcf86a7dac838e38a297a2705328ae"
+  },
+  "runs/P02-E02-r03/mav.parm": {
+    "bytes": 30745,
+    "sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799"
+  },
+  "runs/P02-E02-r03/mavproxy-console.log": {
+    "bytes": 2413,
+    "sha256": "30faaee6f52b47b36cb43198eaea42b4b41579fa5d3c6626db3f004c805af754"
+  },
+  "runs/P02-E02-r03/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E02-r03/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E02-r03/process-summary.json": {
+    "bytes": 206,
+    "sha256": "da5266a352c59c9339f1555e9cd952bf6993d8b28b6cc8ff33609851781c8ca2"
+  },
+  "runs/P02-E02-r03/sitl-console.log": {
+    "bytes": 1524,
+    "sha256": "c5e1b5cc7db6e72617fc68b514524a52d9685e80aa7543ef3de5fb88cbc5533f"
+  },
+  "runs/P02-E02-r03/telemetry.tlog": {
+    "bytes": 1168977,
+    "sha256": "24e5517c534aede967875d9f6c2d7cd4c4479141599a69d261cfb7c02a57fe37"
+  },
+  "runs/P02-E02-r03/telemetry.tlog.raw": {
+    "bytes": 896875,
+    "sha256": "26f3dafa1b82bd9bfb4aab8c974d0e6630aca57900b087df7f206df36dc610fd"
+  },
+  "runs/P02-E02-r04/commands.json": {
+    "bytes": 808,
+    "sha256": "1ec4a56faf1c9139ffcece9b2e96d3aeb4d6232fcdb121893a382302a9d41bec"
+  },
+  "runs/P02-E02-r04/events.csv": {
+    "bytes": 2984,
+    "sha256": "57b92f1790ce8a866978a1eb68eb9dc6e6757eee812cdcba42b135acdb079d4e"
+  },
+  "runs/P02-E02-r04/listeners.txt": {
+    "bytes": 889,
+    "sha256": "56cb96b6e06b15c3bc18debd632d23a032a8515b0908831a970ba6aade6a05c4"
+  },
+  "runs/P02-E02-r04/logs/00000001.BIN": {
+    "bytes": 4812800,
+    "sha256": "119bfa1667483421927551f51a826a2079d19494543b0b99d9f97a68b4fb8ce7"
+  },
+  "runs/P02-E02-r04/mav.parm": {
+    "bytes": 30745,
+    "sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799"
+  },
+  "runs/P02-E02-r04/mavproxy-console.log": {
+    "bytes": 2413,
+    "sha256": "4686fb3f3e75171692f3b6eb2d6e0977a75bdb42282afdd35d479f1ecf9606dd"
+  },
+  "runs/P02-E02-r04/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E02-r04/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E02-r04/process-summary.json": {
+    "bytes": 207,
+    "sha256": "41f4f6ca7d3f17bddde703d3552e6884a4c4ac0449a6deb75f2dddd29984b46a"
+  },
+  "runs/P02-E02-r04/sitl-console.log": {
+    "bytes": 1524,
+    "sha256": "c5e1b5cc7db6e72617fc68b514524a52d9685e80aa7543ef3de5fb88cbc5533f"
+  },
+  "runs/P02-E02-r04/telemetry.tlog": {
+    "bytes": 1167881,
+    "sha256": "a109aa507ccb617a0f2980d0456a977a14c89289da86dbd6d348c7016d6fb275"
+  },
+  "runs/P02-E02-r04/telemetry.tlog.raw": {
+    "bytes": 896003,
+    "sha256": "50ad22ff49451515dbd85e2a9e338335649f1b11c847c98643894a747de3a46e"
+  },
+  "runs/P02-E02-r05/commands.json": {
+    "bytes": 808,
+    "sha256": "1ec4a56faf1c9139ffcece9b2e96d3aeb4d6232fcdb121893a382302a9d41bec"
+  },
+  "runs/P02-E02-r05/events.csv": {
+    "bytes": 2988,
+    "sha256": "5a51e131b1c46e9373b2ecd20eb0dc85f6d157cb1396768ff85cc96a0c61dcba"
+  },
+  "runs/P02-E02-r05/listeners.txt": {
+    "bytes": 735,
+    "sha256": "02c986712ce05c5a174875a757fc21a6cc6439b5722b309405b89c4022d49f71"
+  },
+  "runs/P02-E02-r05/logs/00000001.BIN": {
+    "bytes": 4812800,
+    "sha256": "d9018ed02a4bc1cbed0797ab3f1738503827338a9abac84cedf9b2d40a3a62d5"
+  },
+  "runs/P02-E02-r05/mav.parm": {
+    "bytes": 30745,
+    "sha256": "5e6a1893f40464b8ce15d699ef42e37a56a20d9012d4566dd413a8da6bb49799"
+  },
+  "runs/P02-E02-r05/mavproxy-console.log": {
+    "bytes": 2413,
+    "sha256": "29133f06f2343ca44f2f84b58057bbb98102a528343c7e2f32def55794b9df51"
+  },
+  "runs/P02-E02-r05/network.json": {
+    "bytes": 431,
+    "sha256": "955c900bb95de47abacc7cc8b475601d41d48db97b8723a21b8912989fc7e8e4"
+  },
+  "runs/P02-E02-r05/observed-parameters.json": {
+    "bytes": 805,
+    "sha256": "0363b1b9594564b1093a99dd0d05f9c42df26360bac449bb71f5bd161bc50cf1"
+  },
+  "runs/P02-E02-r05/process-summary.json": {
+    "bytes": 207,
+    "sha256": "1ff4a8c0aa2dae58873bdb1627ae7791d6fa9f2252b5194758a793772e9a237b"
+  },
+  "runs/P02-E02-r05/sitl-console.log": {
+    "bytes": 1524,
+    "sha256": "c5e1b5cc7db6e72617fc68b514524a52d9685e80aa7543ef3de5fb88cbc5533f"
+  },
+  "runs/P02-E02-r05/telemetry.tlog": {
+    "bytes": 1167865,
+    "sha256": "27b8ac9e61fcba9ba43ef93bc5502ebc4149561b0dddf7c563a7628465f4be27"
+  },
+  "runs/P02-E02-r05/telemetry.tlog.raw": {
+    "bytes": 895979,
+    "sha256": "5c9c4d35d8dbf9804947adbd5f9ee240a58e8e9f85eba23a4a7b3dfecc90ddd0"
+  }
+}

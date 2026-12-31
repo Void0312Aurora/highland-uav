@@ -128,7 +128,7 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(len(parent_rows), len(CATEGORY_IDS))
             self.assertTrue(all(r["explicit"] for r in parent_rows))
 
-    def test_p02_proposal_and_bench_have_no_claimed_experiments(self):
+    def test_p02_proposal_and_bench_keep_unverified_experiments_pending(self):
         proposal = read_json(ROOT / "data/acceptance/p02-proposal.json")
         bench = read_json(ROOT / "data/acceptance/p02-bench.json")
         prop_result = assess(self.baseline, proposal)
@@ -136,13 +136,37 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(prop_result["result"], "CONDITIONAL")
         self.assertFalse(prop_result["blocked"])
         self.assertEqual(bench_result["result"], "BLOCKED")
-        self.assertEqual(len(bench_result["blocked"]), 24)
         self.assertFalse(bench_result["failed"])
-        self.assertEqual(proposal["items"], bench["items"])
-        for rid in ("ACC-P02-03", "ACC-P02-04", "ACC-P02-05", "ACC-P02-06",
-                    "ACC-P02-ANALYSIS-01", "ACC-P02-MODEL-01"):
-            self.assertIn(rid, bench_result["blocked"])
-            self.assertEqual(self.item(bench, rid)["status"], "pending")
+        self.assertEqual(self.item(proposal, "ACC-P02-03")["status"], "pending")
+        for rid in ("ACC-P02-03", "ACC-P02-HOST-01", "ACC-P02-HOST-02", "ACC-P02-HOST-03",
+                    "ACC-P02-SITL-01", "ACC-P02-SITL-02", "ACC-P02-GCS-01", "ACC-P02-ANALYSIS-02"):
+            with self.subTest(rid=rid):
+                self.assertNotIn(rid, bench_result["blocked"])
+                self.assertEqual(self.item(bench, rid)["status"], "pass")
+        for rid in ("ACC-P02-04", "ACC-P02-05", "ACC-P02-06", "ACC-P02-07",
+                    "ACC-P02-ANALYSIS-01", "ACC-P02-MODEL-01", "ACC-S3-01", "ACC-M5-02"):
+            with self.subTest(rid=rid):
+                self.assertIn(rid, bench_result["blocked"])
+                self.assertEqual(self.item(bench, rid)["status"], "pending")
+
+    def test_p02_bench_e02_evidence_binds_three_independent_nominal_runs(self):
+        evidence = ROOT / "data/prototypes/p02-flight-sim/e00-e02"
+        runs = read_json(evidence / "summary.json")["independent_runs"]
+        manifest = read_json(evidence / "raw-manifest.json")
+        self.assertEqual(len(runs), 3)
+        self.assertEqual(len({r["run"] for r in runs}), 3)
+        self.assertEqual(len({manifest[f"runs/{r['run']}/logs/00000001.BIN"]["sha256"] for r in runs}), 3)
+        for run in runs:
+            with self.subTest(run=run["run"]):
+                self.assertTrue(run["nominal"]["pass"])
+                self.assertTrue(all(run["nominal"]["checks"].values()))
+                self.assertEqual(run["commanded_height_m"], 10)
+                self.assertGreaterEqual(run["hover_s_from_boot_markers"], 30)
+                self.assertGreaterEqual(run["est_pos_relhome_hover_m"]["min"], 9)
+                self.assertLessEqual(run["est_pos_relhome_hover_m"]["max"], 11)
+                self.assertLessEqual(max(run["nominal"]["maximum_window_gap_s"].values()), 1)
+                self.assertEqual(run["tlog"]["arming_transitions"], [False, True, False])
+                self.assertGreater(manifest[f"runs/{run['run']}/telemetry.tlog"]["bytes"], 0)
 
     def test_p02_document_cannot_pass_actual_software_tests(self):
         current = read_json(ROOT / "data/acceptance/p02-bench.json")

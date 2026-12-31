@@ -1,0 +1,476 @@
+{
+  "formal_scope": "P02-E02 only",
+  "independent_runs": [
+    {
+      "run": "P02-E02-r03",
+      "tlog": {
+        "bytes": 1168977,
+        "selected_frame_count": 2490,
+        "bad_data_frames": 0,
+        "arming_transitions": [
+          false,
+          true,
+          false
+        ],
+        "landed_transitions": [
+          1,
+          3,
+          2,
+          4,
+          1
+        ],
+        "heartbeat_mode_transitions": [
+          0,
+          4,
+          9
+        ],
+        "parameter_count": 40,
+        "packed_flight_sw_version": 67568383
+      },
+      "nominal": {
+        "checks": {
+          "enter_within_60_boot_s": true,
+          "hover_at_least_30_boot_s": true,
+          "estimated_altitude_between_9_and_11_m": true,
+          "required_stream_intervals_at_most_1_s": true,
+          "selected_dataflash_fields_finite": true,
+          "land_and_auto_disarm_within_60_boot_s": true,
+          "readable_telemetry": true
+        },
+        "maximum_window_gap_s": {
+          "POS": 0.10079300000001012,
+          "SIM": 0.10079300000001012,
+          "CTUN": 0.10079300000001012,
+          "ANG": 0.10079300000001012,
+          "GLOBAL_POSITION_INT": 0.10000000000000853
+        },
+        "pass": true
+      },
+      "commanded_height_m": 10.0,
+      "phase_boot_s_from_last_gpi": {
+        "takeoff": 46.299,
+        "hover_start": 52.399,
+        "hover_end": 83.399,
+        "land": 83.399,
+        "disarmed": 105.999
+      },
+      "measurement_counts": {
+        "POS": 656,
+        "SIM": 656,
+        "CTUN": 656,
+        "ANG": 656
+      },
+      "sim_ground_alt_m_asl": 15.100000381469727,
+      "hover_s_from_boot_markers": 31.0,
+      "ctun_target_alt_origin_relative_hover_m": {
+        "samples": 310,
+        "mean": 9.974337264030211,
+        "sd": 0.09452976622402523,
+        "min": 9.061606407165527,
+        "max": 9.990019798278809,
+        "bias": -0.02566273596978874,
+        "rmse": 0.0979512772751024,
+        "max_abs_error": 0.9383935928344727
+      },
+      "ctun_est_minus_controller_target_hover_m": {
+        "samples": 310,
+        "mean": -0.002372990885088521,
+        "sd": 0.016464975371413792,
+        "min": -0.052684783935546875,
+        "max": 0.07079601287841797,
+        "bias": -0.002372990885088521,
+        "rmse": 0.01663509842838256,
+        "max_abs_error": 0.07079601287841797
+      },
+      "hover_attitude_tracking_error_deg": {
+        "roll": {
+          "samples": 310,
+          "mean": -0.0077799207500873074,
+          "sd": 0.007330360187137018,
+          "min": -0.025861814618110657,
+          "max": 0.013566821813583374,
+          "bias": -0.0077799207500873074,
+          "rmse": 0.010689309956718558,
+          "max_abs_error": 0.025861814618110657
+        },
+        "pitch": {
+          "samples": 310,
+          "mean": -0.005797746368954259,
+          "sd": 0.007511732161699651,
+          "min": -0.03503246605396271,
+          "max": 0.01312766969203949,
+          "bias": -0.005797746368954259,
+          "rmse": 0.009488940037108212,
+          "max_abs_error": 0.03503246605396271
+        },
+        "yaw": {
+          "samples": 310,
+          "mean": -0.0077930157156515635,
+          "sd": 0.004353765685276334,
+          "min": -0.020699826069176197,
+          "max": 0.000910244882106781,
+          "bias": -0.0077930157156515635,
+          "rmse": 0.008926722219643779,
+          "max_abs_error": 0.020699826069176197
+        }
+      },
+      "est_pos_relhome_hover_m": {
+        "samples": 310,
+        "mean": 9.981964249764719,
+        "sd": 0.08444952047676535,
+        "min": 9.142402648925781,
+        "max": 10.00964069366455,
+        "bias": -0.018035750235281256,
+        "rmse": 0.0863539796147522,
+        "max_abs_error": 0.8575973510742188
+      },
+      "truth_sim_relground_hover_m": {
+        "samples": 310,
+        "mean": 9.956870638939643,
+        "sd": 0.10330773552663242,
+        "min": 9.039999008178711,
+        "max": 10.0,
+        "bias": -0.04312936106035714,
+        "rmse": 0.11194922958696653,
+        "max_abs_error": 0.9600009918212891
+      },
+      "est_hover_roll_peak_abs_deg": 0.2958974838256836,
+      "est_hover_pitch_peak_abs_deg": 0.2916804552078247,
+      "truth_hover_roll_peak_abs_deg": 0.1,
+      "truth_hover_pitch_peak_abs_deg": 0.1,
+      "takeoff_to_first_est_ge_95pct_s_approx": 6.545687000000001,
+      "takeoff_to_first_truth_ge_95pct_s_approx": 6.645647000000004,
+      "land_command_to_disarm_s_approx": 22.599999999999994,
+      "last_truth_near_disarm_relground_m": 0.0,
+      "hover_est_minus_interpolated_truth_m": {
+        "samples": 310,
+        "mean": 0.02509361082507718,
+        "sd": 0.03064182348977147,
+        "min": -0.0008449554443359375,
+        "max": 0.11912727355957031,
+        "bias": 0.02509361082507718,
+        "rmse": 0.03960568962937953,
+        "max_abs_error": 0.11912727355957031
+      }
+    },
+    {
+      "run": "P02-E02-r04",
+      "tlog": {
+        "bytes": 1167881,
+        "selected_frame_count": 2488,
+        "bad_data_frames": 0,
+        "arming_transitions": [
+          false,
+          true,
+          false
+        ],
+        "landed_transitions": [
+          1,
+          3,
+          2,
+          4,
+          1
+        ],
+        "heartbeat_mode_transitions": [
+          0,
+          4,
+          9
+        ],
+        "parameter_count": 40,
+        "packed_flight_sw_version": 67568383
+      },
+      "nominal": {
+        "checks": {
+          "enter_within_60_boot_s": true,
+          "hover_at_least_30_boot_s": true,
+          "estimated_altitude_between_9_and_11_m": true,
+          "required_stream_intervals_at_most_1_s": true,
+          "selected_dataflash_fields_finite": true,
+          "land_and_auto_disarm_within_60_boot_s": true,
+          "readable_telemetry": true
+        },
+        "maximum_window_gap_s": {
+          "POS": 0.10079300000001012,
+          "SIM": 0.10079300000001012,
+          "CTUN": 0.10079300000001012,
+          "ANG": 0.10079300000001012,
+          "GLOBAL_POSITION_INT": 0.10200000000000387
+        },
+        "pass": true
+      },
+      "commanded_height_m": 10.0,
+      "phase_boot_s_from_last_gpi": {
+        "takeoff": 46.402,
+        "hover_start": 52.502,
+        "hover_end": 83.504,
+        "land": 83.504,
+        "disarmed": 106.004
+      },
+      "measurement_counts": {
+        "POS": 655,
+        "SIM": 655,
+        "CTUN": 656,
+        "ANG": 656
+      },
+      "sim_ground_alt_m_asl": 15.100000381469727,
+      "hover_s_from_boot_markers": 31.002000000000002,
+      "ctun_target_alt_origin_relative_hover_m": {
+        "samples": 310,
+        "mean": 9.974350381666614,
+        "sd": 0.09446293416305501,
+        "min": 9.062155723571777,
+        "max": 9.990019798278809,
+        "bias": -0.02564961833338586,
+        "rmse": 0.09788334307399818,
+        "max_abs_error": 0.9378442764282227
+      },
+      "ctun_est_minus_controller_target_hover_m": {
+        "samples": 310,
+        "mean": -0.001562460007206086,
+        "sd": 0.014839906914270817,
+        "min": -0.04645824432373047,
+        "max": 0.07151317596435547,
+        "bias": -0.001562460007206086,
+        "rmse": 0.014921934140664918,
+        "max_abs_error": 0.07151317596435547
+      },
+      "hover_attitude_tracking_error_deg": {
+        "roll": {
+          "samples": 310,
+          "mean": -0.0075287030108513375,
+          "sd": 0.007615767019863816,
+          "min": -0.035242922604084015,
+          "max": 0.015448212623596191,
+          "bias": -0.0075287030108513375,
+          "rmse": 0.010708934416012051,
+          "max_abs_error": 0.035242922604084015
+        },
+        "pitch": {
+          "samples": 310,
+          "mean": -0.005991573115029643,
+          "sd": 0.007371314371243072,
+          "min": -0.029672637581825256,
+          "max": 0.01772373914718628,
+          "bias": -0.005991573115029643,
+          "rmse": 0.009499222281452344,
+          "max_abs_error": 0.029672637581825256
+        },
+        "yaw": {
+          "samples": 310,
+          "mean": -0.007941328554722033,
+          "sd": 0.004193169341894659,
+          "min": -0.017624142579734325,
+          "max": 5.241855978965759e-05,
+          "bias": -0.007941328554722033,
+          "rmse": 0.008980387984037707,
+          "max_abs_error": 0.017624142579734325
+        }
+      },
+      "est_pos_relhome_hover_m": {
+        "samples": 310,
+        "mean": 9.982787922889955,
+        "sd": 0.08463098583951134,
+        "min": 9.143669128417969,
+        "max": 10.007047653198242,
+        "bias": -0.017212077110045243,
+        "rmse": 0.08636353028107226,
+        "max_abs_error": 0.8563308715820312
+      },
+      "truth_sim_relground_hover_m": {
+        "samples": 310,
+        "mean": 9.961354551007672,
+        "sd": 0.10114561091231855,
+        "min": 9.039999008178711,
+        "max": 10.0,
+        "bias": -0.03864544899232847,
+        "rmse": 0.10827698432559367,
+        "max_abs_error": 0.9600009918212891
+      },
+      "est_hover_roll_peak_abs_deg": 0.3007727563381195,
+      "est_hover_pitch_peak_abs_deg": 0.2866784334182739,
+      "truth_hover_roll_peak_abs_deg": 0.1,
+      "truth_hover_pitch_peak_abs_deg": 0.11,
+      "takeoff_to_first_est_ge_95pct_s_approx": 6.540148000000002,
+      "takeoff_to_first_truth_ge_95pct_s_approx": 6.640107999999998,
+      "land_command_to_disarm_s_approx": 22.5,
+      "last_truth_near_disarm_relground_m": 0.0,
+      "hover_est_minus_interpolated_truth_m": {
+        "samples": 310,
+        "mean": 0.021433371882284842,
+        "sd": 0.02609991858490099,
+        "min": -0.00089263916015625,
+        "max": 0.10526084899902344,
+        "bias": 0.021433371882284842,
+        "rmse": 0.03377269874296069,
+        "max_abs_error": 0.10526084899902344
+      }
+    },
+    {
+      "run": "P02-E02-r05",
+      "tlog": {
+        "bytes": 1167865,
+        "selected_frame_count": 2488,
+        "bad_data_frames": 0,
+        "arming_transitions": [
+          false,
+          true,
+          false
+        ],
+        "landed_transitions": [
+          1,
+          3,
+          2,
+          4,
+          1
+        ],
+        "heartbeat_mode_transitions": [
+          0,
+          4,
+          9
+        ],
+        "parameter_count": 40,
+        "packed_flight_sw_version": 67568383
+      },
+      "nominal": {
+        "checks": {
+          "enter_within_60_boot_s": true,
+          "hover_at_least_30_boot_s": true,
+          "estimated_altitude_between_9_and_11_m": true,
+          "required_stream_intervals_at_most_1_s": true,
+          "selected_dataflash_fields_finite": true,
+          "land_and_auto_disarm_within_60_boot_s": true,
+          "readable_telemetry": true
+        },
+        "maximum_window_gap_s": {
+          "POS": 0.10079300000001012,
+          "SIM": 0.10079300000001012,
+          "CTUN": 0.10079300000001012,
+          "ANG": 0.10079300000001012,
+          "GLOBAL_POSITION_INT": 0.10000000000000853
+        },
+        "pass": true
+      },
+      "commanded_height_m": 10.0,
+      "phase_boot_s_from_last_gpi": {
+        "takeoff": 46.304,
+        "hover_start": 52.404,
+        "hover_end": 83.404,
+        "land": 83.404,
+        "disarmed": 106.004
+      },
+      "measurement_counts": {
+        "POS": 655,
+        "SIM": 655,
+        "CTUN": 655,
+        "ANG": 655
+      },
+      "sim_ground_alt_m_asl": 15.100000381469727,
+      "hover_s_from_boot_markers": 30.999999999999993,
+      "ctun_target_alt_origin_relative_hover_m": {
+        "samples": 310,
+        "mean": 9.974337264030211,
+        "sd": 0.09452976622402523,
+        "min": 9.061606407165527,
+        "max": 9.990019798278809,
+        "bias": -0.02566273596978874,
+        "rmse": 0.0979512772751024,
+        "max_abs_error": 0.9383935928344727
+      },
+      "ctun_est_minus_controller_target_hover_m": {
+        "samples": 310,
+        "mean": -0.0023138907647901968,
+        "sd": 0.016467283784707337,
+        "min": -0.05278491973876953,
+        "max": 0.07059192657470703,
+        "bias": -0.0023138907647901968,
+        "rmse": 0.016629056669500725,
+        "max_abs_error": 0.07059192657470703
+      },
+      "hover_attitude_tracking_error_deg": {
+        "roll": {
+          "samples": 310,
+          "mean": -0.006781637115824607,
+          "sd": 0.007688449681201361,
+          "min": -0.026225045323371887,
+          "max": 0.014356501400470734,
+          "bias": -0.006781637115824607,
+          "rmse": 0.01025196861442207,
+          "max_abs_error": 0.026225045323371887
+        },
+        "pitch": {
+          "samples": 310,
+          "mean": -0.006099526632216669,
+          "sd": 0.007277479926050704,
+          "min": -0.02613113820552826,
+          "max": 0.015659362077713013,
+          "bias": -0.006099526632216669,
+          "rmse": 0.009495574717266532,
+          "max_abs_error": 0.02613113820552826
+        },
+        "yaw": {
+          "samples": 310,
+          "mean": -0.007850439281138542,
+          "sd": 0.004152193899070067,
+          "min": -0.018584413453936577,
+          "max": -0.00018521491438150406,
+          "bias": -0.007850439281138542,
+          "rmse": 0.008880884588953834,
+          "max_abs_error": 0.018584413453936577
+        }
+      },
+      "est_pos_relhome_hover_m": {
+        "samples": 310,
+        "mean": 9.982023380648705,
+        "sd": 0.08449069723063175,
+        "min": 9.14219856262207,
+        "max": 10.009571075439453,
+        "bias": -0.017976619351294687,
+        "rmse": 0.08638192381406905,
+        "max_abs_error": 0.8578014373779297
+      },
+      "truth_sim_relground_hover_m": {
+        "samples": 310,
+        "mean": 9.957193226968089,
+        "sd": 0.10342622604344968,
+        "min": 9.039999008178711,
+        "max": 10.0,
+        "bias": -0.04280677303191105,
+        "rmse": 0.11193482054747905,
+        "max_abs_error": 0.9600009918212891
+      },
+      "est_hover_roll_peak_abs_deg": 0.3038574159145355,
+      "est_hover_pitch_peak_abs_deg": 0.2896256446838379,
+      "truth_hover_roll_peak_abs_deg": 0.1,
+      "truth_hover_pitch_peak_abs_deg": 0.1,
+      "takeoff_to_first_est_ge_95pct_s_approx": 6.540686999999998,
+      "takeoff_to_first_truth_ge_95pct_s_approx": 6.640647000000001,
+      "land_command_to_disarm_s_approx": 22.60000000000001,
+      "last_truth_near_disarm_relground_m": 0.0,
+      "hover_est_minus_interpolated_truth_m": {
+        "samples": 310,
+        "mean": 0.02483015368061681,
+        "sd": 0.030789126630640665,
+        "min": -0.0008068084716796875,
+        "max": 0.11906051635742188,
+        "bias": 0.02483015368061681,
+        "rmse": 0.039553847480121,
+        "max_abs_error": 0.11906051635742188
+      }
+    }
+  ],
+  "repeatability": {
+    "est_pos_relhome_hover_m": {
+      "n": 3,
+      "mean_of_means_m": 9.982258517767793,
+      "population_sd_of_run_means_m": 0.0003751234933446461,
+      "range_of_run_means_m": 0.000823673125236013
+    },
+    "truth_sim_relground_hover_m": {
+      "n": 3,
+      "mean_of_means_m": 9.958472805638468,
+      "population_sd_of_run_means_m": 0.0020419529930468744,
+      "range_of_run_means_m": 0.004483912068028673
+    }
+  },
+  "method": "Hover errors use unweighted finite samples. Command/disarm markers are the most recent GLOBAL_POSITION_INT boot times; response approximations include the marker sampling lag. 95% is a reporting statistic, not an acceptance threshold."
+}

@@ -1,0 +1,111 @@
+{
+  "results": {
+    "P02-E02-r03": {
+      "independent_sample_count": 310,
+      "independent_hover_rmse_m": 0.0863539796147522,
+      "absolute_difference_m": 0.0
+    },
+    "P02-E02-r04": {
+      "independent_sample_count": 310,
+      "independent_hover_rmse_m": 0.08636353028107226,
+      "absolute_difference_m": 0.0
+    },
+    "P02-E02-r05": {
+      "independent_sample_count": 310,
+      "independent_hover_rmse_m": 0.08638192381406905,
+      "absolute_difference_m": 0.0
+    }
+  },
+  "resources": {
+    "P02-E01-r03": {
+      "rss_hwm_kib": {
+        "sitl": 9052,
+        "proxy": 75428
+      },
+      "last_sampled_cpu_s": {
+        "sitl": 2.95,
+        "proxy": 11.39
+      },
+      "sitl_exit": -2,
+      "proxy_exit": 1,
+      "duration_s": 25.794404198999473,
+      "first_heartbeat_and_position_wall_s": 16.5805,
+      "prearm_ready_wall_s": 24.7847,
+      "parameter_lines": 1370,
+      "netns_interfaces": [
+        "lo"
+      ],
+      "netns_ipv4_routes": [],
+      "proxy_logger_drained": true
+    },
+    "P02-E02-r03": {
+      "rss_hwm_kib": {
+        "sitl": 9324,
+        "proxy": 75392
+      },
+      "last_sampled_cpu_s": {
+        "sitl": 14.81,
+        "proxy": 39.97
+      },
+      "sitl_exit": -2,
+      "proxy_exit": 1,
+      "duration_s": 111.3456066460003,
+      "first_heartbeat_and_position_wall_s": 16.5647,
+      "prearm_ready_wall_s": 24.7694,
+      "parameter_lines": 1370,
+      "netns_interfaces": [
+        "lo"
+      ],
+      "netns_ipv4_routes": [],
+      "proxy_logger_drained": true
+    },
+    "P02-E02-r04": {
+      "rss_hwm_kib": {
+        "sitl": 9336,
+        "proxy": 75264
+      },
+      "last_sampled_cpu_s": {
+        "sitl": 14.98,
+        "proxy": 42.83
+      },
+      "sitl_exit": -2,
+      "proxy_exit": 1,
+      "duration_s": 111.24605251499997,
+      "first_heartbeat_and_position_wall_s": 16.5833,
+      "prearm_ready_wall_s": 24.7892,
+      "parameter_lines": 1370,
+      "netns_interfaces": [
+        "lo"
+      ],
+      "netns_ipv4_routes": [],
+      "proxy_logger_drained": true
+    },
+    "P02-E02-r05": {
+      "rss_hwm_kib": {
+        "sitl": 9208,
+        "proxy": 75356
+      },
+      "last_sampled_cpu_s": {
+        "sitl": 14.92,
+        "proxy": 40.19
+      },
+      "sitl_exit": -2,
+      "proxy_exit": 1,
+      "duration_s": 111.24067024000033,
+      "first_heartbeat_and_position_wall_s": 16.5796,
+      "prearm_ready_wall_s": 24.7834,
+      "parameter_lines": 1370,
+      "netns_interfaces": [
+        "lo"
+      ],
+      "netns_ipv4_routes": [],
+      "proxy_logger_drained": true
+    }
+  },
+  "identical_summary_and_csv_on_replay": true,
+  "missing_hover_marker_test": {
+    "exit": 1,
+    "reason": "missing hover_start in copied events"
+  },
+  "original_files_unchanged": true
+}

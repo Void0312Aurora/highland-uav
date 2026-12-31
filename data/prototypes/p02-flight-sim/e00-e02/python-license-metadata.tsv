@@ -1,0 +1,23 @@
+distribution	version	license_expression_or_classifiers	license_files
+contourpy	1.4.0	BSD-3-Clause	LICENSE
+cycler	0.12.1	License :: OSI Approved :: BSD License	LICENSE
+dronecan	1.0.27	License :: OSI Approved :: MIT License	LICENSE
+empy	3.3.4	LGPL (installed em.py __license__; wheel metadata contains placeholder %LICENSE)	—
+fastcrc	0.5.0	License :: OSI Approved :: MIT License	LICENSE
+fonttools	4.69.1	MIT	LICENSE; LICENSE.external
+future	1.0.0	License :: OSI Approved; License :: OSI Approved :: MIT License	LICENSE.txt
+kiwisolver	1.5.1	License :: OSI Approved :: BSD License	LICENSE
+lxml	6.2.1	BSD-3-Clause	LICENSE.txt; LICENSES.txt
+matplotlib	3.11.2	License :: OSI Approved :: Python Software Foundation License	—
+MAVProxy	1.8.74	License :: OSI Approved :: GNU General Public License v3 (GPLv3)	COPYING.txt
+numpy	2.6.0	BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0	LICENSE.txt; numpy/_core/src/common/pythoncapi-compat/COPYING; numpy/_core/src/highway/LICENSE; numpy/_core/src/multiarray/dragon4_LICENSE.txt; numpy/_core/src/npysort/x86-simd-sort/LICENSE.md; numpy/_core/src/umath/svml/LICENSE; numpy/fft/pocketfft/LICENSE.md; numpy/linalg/lapack_lite/LICENSE.txt; numpy/ma/LICENSE; numpy/random/LICENSE.md; numpy/random/src/distributions/LICENSE.md; numpy/random/src/mt19937/LICENSE.md; numpy/random/src/pcg64/LICENSE.md; numpy/random/src/philox/LICENSE.md; numpy/random/src/sfc64/LICENSE.md; numpy/random/src/splitmix64/LICENSE.md
+packaging	26.4	Apache-2.0 OR BSD-2-Clause	LICENSE; LICENSE.APACHE; LICENSE.BSD
+pexpect	4.9.0	License :: OSI Approved :: ISC License (ISCL)	LICENSE
+pillow	13.0.0	MIT-CMU	LICENSE
+ptyprocess	0.7.0	License :: OSI Approved :: ISC License (ISCL)	—
+pymavlink	2.4.50	License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)	COPYING
+pynmeagps	1.2.3	BSD-3-Clause	LICENSE
+pyparsing	3.3.4	MIT	LICENSE
+pyserial	3.5	License :: OSI Approved :: BSD License	—
+python-dateutil	4.0.0	BSD-3-Clause	AUTHORS.md; LICENSE
+tzdata	2026.6	Apache-2.0	LICENSE; licenses/LICENSE_APACHE
