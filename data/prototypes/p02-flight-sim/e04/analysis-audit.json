@@ -1,0 +1,68 @@
+{
+  "source_files_verified": {
+    "e00-e02": 93,
+    "e03": 147,
+    "e04": 161
+  },
+  "historical_replay": {
+    "e02_summary_byte_identical": true,
+    "e03_summary_byte_identical": true,
+    "e03_comparison_csv_identical_with_crlf_normalized": true
+  },
+  "e04_raw_bytes": 64667446,
+  "original_hashes_unchanged": true,
+  "byte_identical": [
+    "summary.json",
+    "event-timeline.csv"
+  ],
+  "negative_state_streams": {
+    "nonfinite": "rejected",
+    "regression": "rejected",
+    "missing_clock": "rejected"
+  },
+  "independent_dataflash_pos_rms": {
+    "P02-E04-N00-r01": {
+      "samples": 310,
+      "pos_rms_to_10_m": 0.08326822052069101,
+      "absolute_difference_m": 0.0
+    },
+    "P02-E04-F01-r01": {
+      "samples": 310,
+      "pos_rms_to_10_m": 0.08638650002558237,
+      "absolute_difference_m": 0.0
+    },
+    "P02-E04-R01-r01": {
+      "samples": 310,
+      "pos_rms_to_10_m": 0.08588838442420513,
+      "absolute_difference_m": 0.0
+    },
+    "P02-E04-F02-r01": {
+      "samples": 310,
+      "pos_rms_to_10_m": 0.0869899426532529,
+      "absolute_difference_m": 0.0
+    },
+    "P02-E04-R02-r01": {
+      "samples": 310,
+      "pos_rms_to_10_m": 0.0863539796147522,
+      "absolute_difference_m": 0.0
+    },
+    "P02-E04-F03-r01": {
+      "samples": 310,
+      "pos_rms_to_10_m": 0.08636953183749789,
+      "absolute_difference_m": 0.0
+    },
+    "P02-E04-R03-r01": {
+      "samples": 310,
+      "pos_rms_to_10_m": 0.08633608054674269,
+      "absolute_difference_m": 0.0
+    }
+  },
+  "independent_rms_tolerance_m": 1e-12,
+  "resources": {
+    "analysis_replay_and_checks_wall_s": 30.119579304999206,
+    "self_cpu_s": 0.7010532850000004,
+    "child_cpu_s": 60.234886,
+    "self_peak_rss_kib": 114456,
+    "largest_child_peak_rss_kib": 283544
+  }
+}

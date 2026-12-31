@@ -3,12 +3,16 @@
 set -euo pipefail
 umask 077
 base=$(realpath -- "$(dirname -- "${BASH_SOURCE[0]}")")
-[[ $# -ge 2 && "$1" =~ ^(e01|e02|e03)$ && "$2" =~ ^[a-zA-Z0-9][-_.a-zA-Z0-9]*$ ]]
+[[ $# -ge 2 && "$1" =~ ^(e01|e02|e03|e04)$ && "$2" =~ ^[a-zA-Z0-9][-_.a-zA-Z0-9]*$ ]]
 extra=()
 if [[ $1 == e03 ]]; then
   [[ $# -eq 3 && $3 =~ ^(0|2|4)$ ]]
   test -s "$base/evidence/e03-plan.md"
   extra=(--wind-mps "$3" --reference-params "$base/runs/P02-E02-r03/mav.parm" --fdm-layout "$base/evidence/e03-fdm-layout.json")
+elif [[ $1 == e04 ]]; then
+  [[ $# -eq 3 && $3 =~ ^(N00|F01|R01|F02|R02|F03|R03)$ ]]
+  test -s "$base/evidence/e04-plan.md"
+  extra=(--case "$3" --reference-params "$base/runs/P02-E02-r03/mav.parm")
 else
   [[ $# -eq 2 ]]
 fi

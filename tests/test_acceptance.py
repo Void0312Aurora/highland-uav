@@ -139,15 +139,36 @@ class AcceptanceTests(unittest.TestCase):
         self.assertFalse(bench_result["failed"])
         self.assertEqual(self.item(proposal, "ACC-P02-03")["status"], "pending")
         for rid in ("ACC-P02-03", "ACC-P02-HOST-01", "ACC-P02-HOST-02", "ACC-P02-HOST-03",
-                    "ACC-P02-SITL-01", "ACC-P02-SITL-02", "ACC-P02-GCS-01", "ACC-P02-ANALYSIS-02", "ACC-P02-05"):
+                    "ACC-P02-SITL-01", "ACC-P02-SITL-02", "ACC-P02-SITL-04",
+                    "ACC-P02-GCS-01", "ACC-P02-GCS-02", "ACC-P02-GCS-03",
+                    "ACC-P02-ANALYSIS-01", "ACC-P02-ANALYSIS-02", "ACC-P02-ANALYSIS-03", "ACC-P02-05"):
             with self.subTest(rid=rid):
                 self.assertNotIn(rid, bench_result["blocked"])
                 self.assertEqual(self.item(bench, rid)["status"], "pass")
         for rid in ("ACC-P02-04", "ACC-P02-06", "ACC-P02-07", "ACC-P02-SITL-03",
-                    "ACC-P02-ANALYSIS-01", "ACC-P02-MODEL-01", "ACC-S3-01", "ACC-M5-02"):
+                    "ACC-PRJ-04", "ACC-P02-MODEL-01", "ACC-S3-01", "ACC-M5-02"):
             with self.subTest(rid=rid):
                 self.assertIn(rid, bench_result["blocked"])
                 self.assertEqual(self.item(bench, rid)["status"], "pending")
+
+    def test_p02_bench_e04_faults_and_clean_recovery_bind_evidence(self):
+        base = ROOT / "data/prototypes/p02-flight-sim/e04"
+        runs = read_json(base / "summary.json")["runs"]
+        manifest = read_json(base / "raw-manifest.json")
+        self.assertEqual([r["case"] for r in runs], ["N00", "F01", "R01", "F02", "R02", "F03", "R03"])
+        self.assertEqual(len({manifest[f"runs/{r['run']}/logs/00000001.BIN"]["sha256"] for r in runs}), 7)
+        for i, r in enumerate(runs):
+            with self.subTest(case=r["case"]):
+                self.assertTrue(r["network_isolated"] and r["terminal_valid"])
+                self.assertGreaterEqual(r["hover"]["coverage_s"], 31)
+                if r["case"].startswith("R"):
+                    self.assertEqual(r["after_fault_run"], runs[i-1]["run"])
+                    self.assertTrue(r["paired_fault_confirmed"])
+                if r["case"].startswith("F"):
+                    self.assertTrue(r["input_confirmed"] and r["fault_writes_match_registered_sequence"])
+        self.assertEqual([runs[i]["auto_mode_reason"] for i in (1,3,5)], [3,6,None])
+        self.assertEqual(runs[5]["verdict"], "alert_only")
+        self.assertTrue(runs[5]["manual_land"])
 
     def test_p02_bench_e02_evidence_binds_three_independent_nominal_runs(self):
         evidence = ROOT / "data/prototypes/p02-flight-sim/e00-e02"

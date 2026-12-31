@@ -85,3 +85,25 @@ runs=(runs/P02-E02-r0{3,4,5} runs/P02-E03-W00-r01 runs/P02-E03-W02-r0{1,2,3} run
 venv-headless/bin/python analyze_e03.py analysis-e03 "${runs[@]}"
 venv-headless/bin/python audit_e03.py "$LAB" analysis-e03 audit-e03
 ```
+
+
+## E04：虚拟故障与洁净恢复（HEI）
+
+见 [运行前方案](../../../data/prototypes/p02-flight-sim/e04/plan.md) 和 [报告](../../../data/prototypes/p02-flight-sim/e04/README.md)。在同一 `$LAB` 内复用 E02 二进制、默认参数、Python 环境和 `runs/P02-E02-r03/mav.parm`；用项目已提交的原始文件索引核对旧输入。先确认无外部路线且 `sudo -n unshare --net` 的既有权限可用；不变更系统安全配置。只使用标准 SITL 内置模拟参数，RC 后端时钟为仅读本次实验自身创建的 SITL 子进程。以下为新实验目录示例，原 run ID 和输出不可覆盖。
+
+```bash
+cd "$LAB"
+CODE="$LAB/project/prototypes/p02-flight-sim/experiments"
+cp "$CODE"/{run_in_netns.sh,run_quad_smoke.py,run_e04_matrix.sh,e04_fault.py,e04_rc.py,e04_checks.py,analyze_e04.py,audit_e04.py} .
+# 对新实验先核查实际参数与边界，再登记方案；不要覆盖旧 evidence 或 run 目录。
+cp -n "$LAB/project/data/prototypes/p02-flight-sim/e04/plan.md" evidence/e04-plan.md
+[ -e evidence/e04-rc-layout.json ] || venv-headless/bin/python e04_rc.py ardupilot evidence/e04-rc-layout.json
+bash run_in_netns.sh e04 P02-E04-N00-r02 N00
+bash run_e04_matrix.sh 02
+export MPLCONFIGDIR="$LAB/analysis-mplconfig"
+venv-headless/bin/python audit_e04.py "$LAB" "$LAB/analysis-e04-r02" \
+  P02-E04-N00-r02 P02-E04-F01-r02 P02-E04-R01-r02 P02-E04-F02-r02 \
+  P02-E04-R02-r02 P02-E04-F03-r02 P02-E04-R03-r02
+```
+
+矩阵脚本先核实 N00 正常停止；每个故障后用新实例验证恢复，非零退出也保留。`SYSTEM_TIME.time_boot_ms` 是独立观测时钟；事件以接收时最近的独立时标标记，机载精确事件单列。`SIM_STATE` 不随 GNSS 测量失效而消失；轨迹估计只在近期 EKF 旗标有效时参与对照。检测限时未观察到保护、仅见参数应答或由脚本人工发 LAND 都不计为自动保护。数据和分析目录分开。

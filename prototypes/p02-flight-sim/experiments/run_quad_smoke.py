@@ -38,13 +38,15 @@ def stop(proc):
             continue
 
 
-def run(mode, source, output, wind=None):
+def run(mode, source, output, wind=None, fault=None):
     assert source.is_absolute() and output.is_absolute()
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     links = subprocess.check_output(['ip', '-j', 'link', 'show'], text=True)
     routes = subprocess.check_output(['ip', '-j', 'route', 'show'], text=True)
     if [x['ifname'] for x in json.loads(links)] != ['lo'] or json.loads(routes):
         raise RuntimeError('Run only in a dedicated network namespace with loopback and no route')
+    if fault is not None:
+        fault.verify_baseline(source)
     output.mkdir(mode=0o700, parents=False, exist_ok=False)
     firmware = source / 'build/sitl/bin/arducopter'
     defaults = source / 'Tools/autotest/default_params/copter.parm'
@@ -62,6 +64,10 @@ def run(mode, source, output, wind=None):
     isolated_home.mkdir(mode=0o700)
     child_env = dict(os.environ, HOME=str(isolated_home), XDG_CONFIG_HOME=str(isolated_home / 'config'),
                      PYTHONUNBUFFERED='1', XDG_DATA_HOME=str(isolated_home / 'data'), XDG_CACHE_HOME=str(isolated_home / 'cache'))
+    if fault is not None:
+        os.environ['MAVLINK20'] = child_env['MAVLINK20'] = '1'
+        mavutil.set_dialect('ardupilotmega')
+        fault.open(output)
     boot = None
     altitude = None
     heartbeat = None
@@ -105,6 +111,8 @@ def run(mode, source, output, wind=None):
                             pos_max_rss[key] = max(pos_max_rss[key], int(line.split()[1]))
             msg = link.recv_match(blocking=True, timeout=0.4)
             if msg is None:
+                if fault is not None:
+                    fault.check(armed)
                 return None
             k = msg.get_type()
             if k == 'HEARTBEAT' and msg.autopilot == M.MAV_AUTOPILOT_ARDUPILOTMEGA:
@@ -118,7 +126,7 @@ def run(mode, source, output, wind=None):
                 altitude = msg.relative_alt / 1000.0
                 if wind is not None:
                     wind.observe(boot, armed)
-                if not math.isfinite(altitude) or altitude > 2*ALT_M:
+                if (fault is None or not fault.active) and (not math.isfinite(altitude) or altitude > 2*ALT_M):
                     raise RuntimeError(f'Invalid altitude or virtual safety limit exceeded: {altitude}')
             elif k == 'SYS_STATUS':
                 mask = M.MAV_SYS_STATUS_PREARM_CHECK
@@ -137,6 +145,8 @@ def run(mode, source, output, wind=None):
                 params[str(msg.param_id).rstrip('\0')] = msg.param_value
             elif k == 'STATUSTEXT':
                 mark('status_text', f'{msg.severity}: {msg.text}')
+            if fault is not None:
+                fault.observe(msg, armed)
             return msg
 
         def wait(pred, seconds, label):
@@ -172,6 +182,9 @@ def run(mode, source, output, wind=None):
         try:
             sim = subprocess.Popen(command_sitl, stdin=subprocess.DEVNULL, stdout=slog, stderr=subprocess.STDOUT, env=child_env)
             time.sleep(1)
+            if fault is not None and fault.case == 'F01':
+                from e04_rc import RCFrameClock
+                fault.rc_sample = RCFrameClock(firmware, sim, source.parent/'evidence/e04-rc-layout.json')
             proxy = subprocess.Popen(command_proxy, stdin=subprocess.DEVNULL, stdout=plog, stderr=subprocess.STDOUT, env=child_env)
             wait(lambda _: heartbeat is not None and boot is not None, 45, 'firmware heartbeat and position')
             mark('heartbeat_and_position', f'{source_id}; rel_alt_m={altitude}')
@@ -200,6 +213,10 @@ def run(mode, source, output, wind=None):
             mark('prearm_ready', f'MAV_SYS_STATUS_PREARM_CHECK healthy; custom_mode={heartbeat.custom_mode}')
             (output / 'observed-parameters.json').write_text(json.dumps(params, sort_keys=True, indent=2)+'\n')
             (output / 'listeners.txt').write_text(subprocess.check_output(['ss','-lntup'], text=True))
+            if fault is not None:
+                fault.check_parameters(output, wait)
+                for mid in (M.MAVLINK_MSG_ID_SYSTEM_TIME, M.MAVLINK_MSG_ID_SIM_STATE):
+                    command(M.MAV_CMD_SET_MESSAGE_INTERVAL, f'e04_stream_{mid}', mid, 100_000)
             if mode == 'e01':
                 wait(lambda _: time.monotonic()-ready_since >= 20, 25, 'telemetry observation')
                 if armed:
@@ -227,6 +244,9 @@ def run(mode, source, output, wind=None):
                     wait(lambda _: wind.stable() and prearm and ekf_position_ok and not armed,
                          45, 'stable directly observed model wind and prearm checks')
                     mark('e03_wind_ready', f'FDM vector at prearm: {wind.latest}')
+                if fault is not None:
+                    wait(lambda _: fault.nominal_ready(), 15, 'E04 independent truth and healthy inputs')
+                    fault.event('T_ready')
                 command(M.MAV_CMD_COMPONENT_ARM_DISARM, 'arm', 1)
                 wait(lambda _: armed, 15, 'heartbeat armed')
                 mark('armed')
@@ -258,29 +278,37 @@ def run(mode, source, output, wind=None):
                 if landed != M.MAV_LANDED_STATE_IN_AIR:
                     raise RuntimeError(f'Missing in-air state before landing: {landed}')
                 mark('in_air_confirmed', str(landed))
-                land_boot = boot
-                change_mode(9, 'land')
+                if fault is not None and fault.name is not None:
+                    fault.exercise(link, source_id, wait, change_mode)
+                else:
+                    land_boot = boot
+                    change_mode(9, 'land')
 
-                def safely_landed(_):
-                    if boot-land_boot > 60_000:
-                        raise TimeoutError('No touchdown and automatic disarm within 60 simulation seconds')
-                    return not armed and landed == M.MAV_LANDED_STATE_ON_GROUND
+                    def safely_landed(_):
+                        if boot-land_boot > 60_000:
+                            raise TimeoutError('No touchdown and automatic disarm within 60 simulation seconds')
+                        return not armed and landed == M.MAV_LANDED_STATE_ON_GROUND
 
-                wait(safely_landed, 75, 'touchdown and automatic disarm')
-                mark('disarmed', f'landed_state={landed}; est relative_alt_m={altitude}')
+                    wait(safely_landed, 75, 'touchdown and automatic disarm')
+                    mark('disarmed', f'landed_state={landed}; est relative_alt_m={altitude}')
                 started = time.monotonic()
                 wait(lambda _: time.monotonic()-started>=3, 5, 'post landing telemetry')
             mark('observed', 'Online observations complete; verify original logs offline')
         except BaseException as exc:
             mark('error', repr(exc))
-            if armed and source_id:
+            if armed and source_id and (fault is None or fault.fallback_safe()):
                 try:
+                    if fault is not None:
+                        fault.event('manual_land', 'abort fallback')
                     command(M.MAV_CMD_DO_SET_MODE, 'fallback_land', M.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, 9)
                     wait(lambda _: not armed, 90, 'fallback auto-disarm')
                 except Exception as err:
                     mark('fallback_error', repr(err))
             raise
         finally:
+            if fault is not None:
+                fault.event('T_stop', 'shutdown initiated; boot time last observed')
+                fault.close()
             stop(sim)
             time.sleep(0.75)  # Drain/flush proxy logs with its upstream stream stopped.
             stop(proxy)
@@ -301,22 +329,31 @@ def run(mode, source, output, wind=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('mode', choices=['e01','e02','e03'])
+    p.add_argument('mode', choices=['e01','e02','e03','e04'])
     p.add_argument('source', type=Path)
     p.add_argument('output', type=Path)
     p.add_argument('--wind-mps', type=int)
     p.add_argument('--reference-params', type=Path)
     p.add_argument('--fdm-layout', type=Path)
+    p.add_argument('--case')
     a = p.parse_args()
+    fault = None
+    if a.mode == 'e04':
+        from e04_fault import FaultCase, CASES
+        if a.case not in CASES or a.reference_params is None or a.wind_mps is not None or a.fdm_layout is not None:
+            p.error('E04 requires a registered case and reference snapshot, without wind options')
+        fault = FaultCase(a.case, a.reference_params)
+    elif a.case is not None:
+        p.error('case is only supported in E04')
     extra = (a.wind_mps,a.reference_params,a.fdm_layout)
     if a.mode == 'e03' and all(x is not None for x in extra):
         from e03_wind import WindCase
         wind = WindCase(*extra)
-    elif a.mode != 'e03' and all(x is None for x in extra):
+    elif a.mode == 'e04' or (a.mode != 'e03' and all(x is None for x in extra)):
         wind = None
     else:
         p.error('exactly the three wind options are required for E03 only')
-    run(a.mode, a.source.resolve(strict=True), a.output.absolute(), wind)
+    run(a.mode, a.source.resolve(strict=True), a.output.absolute(), wind, fault)
 
 
 if __name__ == '__main__':

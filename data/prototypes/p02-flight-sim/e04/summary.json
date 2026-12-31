@@ -1,0 +1,3710 @@
+{
+  "runs": [
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.399,
+        "T_ready": 43.399,
+        "T_land": 105.499,
+        "T_disarm": 105.999,
+        "T_stop": 108.999
+      },
+      "case": "N00",
+      "run": "P02-E04-N00-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9344,
+          "proxy": 74824
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 14.76,
+          "proxy": 39.44
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 111.31359789099952
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.51592,
+          4,
+          2
+        ],
+        [
+          43.516753,
+          4,
+          2
+        ],
+        [
+          83.424117,
+          9,
+          2
+        ]
+      ],
+      "dataflash_errors": [],
+      "dataflash_arm": [
+        [
+          105.92428,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.516786,
+          57
+        ],
+        [
+          46.312301,
+          15
+        ],
+        [
+          47.261921,
+          28
+        ],
+        [
+          49.686784,
+          62
+        ],
+        [
+          104.614804,
+          17
+        ],
+        [
+          105.416983,
+          18
+        ],
+        [
+          105.92428,
+          11
+        ],
+        [
+          105.926779,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 105.416983,
+        "auto_disarm": 105.92428
+      },
+      "hover": {
+        "window_s": [
+          52.399,
+          83.399
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.100000381469727,
+          "max": 10.100000381469727,
+          "mean": 10.055980780500308,
+          "rmse": 0.12145299546615038
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.04250575420058473,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.239,
+          "max": 10.009,
+          "mean": 9.98364308681672,
+          "rmse": 0.07495840218332972
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.1389996185302742,
+          "mean": -0.07233769368358725,
+          "rmse": 0.08356181542819245
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986854016611,
+          "mean": 0.020943209628594445,
+          "rmse": 0.02279715331688162
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.10833198290923925,
+              "max": 0.06028454361521514,
+              "mean": -0.0016090316341237764,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.05811553166691297,
+              "max": 0.2861982397563305,
+              "mean": 0.1670017780231385,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.1107757799045555,
+              "max": 0.258844506069193,
+              "mean": 0.16861080965726227,
+              "rmse": 0.17368192410004957
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.10222616064711147,
+              "max": 0.10260614328054632,
+              "mean": -0.0021692037224964327,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.04115890670148196,
+              "max": 0.2874813815053673,
+              "mean": 0.1541975281236422,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.09398488374304317,
+              "max": 0.24618847903217014,
+              "mean": 0.15636673184613864,
+              "rmse": 0.16175308757158324
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.29520861997332604,
+              "max": -0.06848909491228139,
+              "mean": -0.22886481255538924,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.005430722012319152,
+              "max": 0.013590779112589468,
+              "mean": 0.004668754200280282,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.08147633943330362,
+              "max": 0.2964900816892601,
+              "mean": 0.23353356675566955,
+              "rmse": 0.23882709092144094
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.168671607971191,
+          "max": 10.00934886932373,
+          "mean": 9.982505370724585,
+          "rmse": 0.08326822052069101
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.0
+      },
+      "telemetry": {
+        "bytes": 1265037,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 2,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.299,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.099,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.099,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.699,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.699,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.499,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.299,
+            "command": 22,
+            "result": 0
+          },
+          {
+            "boot_s": 83.399,
+            "command": 176,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [],
+        "fault_parameter_echoes": [],
+        "bytes_per_wall_s": 11364.622327981433,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 299,
+            "average_hz": 5.008375209380235,
+            "max_internal_gap_s": 0.2,
+            "uncovered_edges_s": [
+              0.0,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 61,
+            "average_hz": 1.0217755443886098,
+            "max_internal_gap_s": 1.0,
+            "uncovered_edges_s": [
+              0.7,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "dataflash_detect": [],
+      "detection_text": null,
+      "auto_mode_reason": null,
+      "input_evidence": null,
+      "input_confirmed": false,
+      "manual_land": false,
+      "verdict": "nominal_pass",
+      "terminal_valid": true,
+      "network_isolated": true
+    },
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.409,
+        "T_ready": 43.409,
+        "T_req": 83.309,
+        "T_req_echo": 83.409,
+        "T_input": 83.609,
+        "T_action": 84.309,
+        "rc_health": 113.009,
+        "T_detect": 84.409,
+        "T_land": 112.509,
+        "T_disarm": 113.009,
+        "clear": 113.009,
+        "clear_echo": 113.009,
+        "clear_inputs_observed": 113.109,
+        "T_stop": 116.009
+      },
+      "case": "F01",
+      "run": "P02-E04-F01-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9304,
+          "proxy": 75220
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 15.64,
+          "proxy": 38.99
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 118.40432764900106
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.528415,
+          4,
+          2
+        ],
+        [
+          43.529248,
+          4,
+          2
+        ],
+        [
+          84.409556,
+          6,
+          3
+        ]
+      ],
+      "dataflash_errors": [
+        [
+          84.409556,
+          2,
+          2
+        ],
+        [
+          84.409556,
+          5,
+          1
+        ],
+        [
+          113.047263,
+          5,
+          0
+        ]
+      ],
+      "dataflash_arm": [
+        [
+          112.947303,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.529281,
+          57
+        ],
+        [
+          46.324796,
+          15
+        ],
+        [
+          47.281913,
+          28
+        ],
+        [
+          49.686784,
+          62
+        ],
+        [
+          111.639493,
+          17
+        ],
+        [
+          112.441672,
+          18
+        ],
+        [
+          112.947303,
+          11
+        ],
+        [
+          112.949802,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 112.441672,
+        "auto_disarm": 112.947303
+      },
+      "hover": {
+        "window_s": [
+          52.409,
+          83.409
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.09000015258789,
+          "max": 10.100000381469727,
+          "mean": 10.056141543618352,
+          "rmse": 0.12238792184185047
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.04226108455314864,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.227,
+          "max": 10.009,
+          "mean": 9.983437299035371,
+          "rmse": 0.07638654028673827
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.1369998474121097,
+          "mean": -0.07270424458298248,
+          "rmse": 0.08360528161414774
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986854016611,
+          "mean": 0.022243626248759814,
+          "rmse": 0.023951145589623784
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.13133830785977021,
+              "max": 0.06742794765148322,
+              "mean": -0.0017571011472892063,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.07382734131589593,
+              "max": 0.2878445287897151,
+              "mean": 0.16695782993461908,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.10868278049119617,
+              "max": 0.2583657454100692,
+              "mean": 0.1687149310819083,
+              "rmse": 0.17377675461793596
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.1164503764392068,
+              "max": 0.09827248163366578,
+              "mean": -0.0024161782320024365,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.04636389438016182,
+              "max": 0.2824225858883415,
+              "mean": 0.15418425714226563,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.0952410949366367,
+              "max": 0.24431232520162716,
+              "mean": 0.1566004353742681,
+              "rmse": 0.1619890515861622
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.2965538470747012,
+              "max": -0.07148427960567744,
+              "mean": -0.23125184719008682,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.00658945460036789,
+              "max": 0.012359174776048509,
+              "mean": 0.004209249318312315,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.0836460834258064,
+              "max": 0.3001991437141315,
+              "mean": 0.23546109650839916,
+              "rmse": 0.2406530519707586
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.142195701599121,
+          "max": 10.00957202911377,
+          "mean": 9.982014554546724,
+          "rmse": 0.08638650002558237
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.0
+      },
+      "telemetry": {
+        "bytes": 1362863,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 1,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.309,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.109,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.109,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.709,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.709,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.509,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.309,
+            "command": 22,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [
+          {
+            "boot_s": 83.409,
+            "param": "SIM_RC_FAIL",
+            "value": 1.0,
+            "type": 2
+          },
+          {
+            "boot_s": 113.009,
+            "param": "SIM_RC_FAIL",
+            "value": 0.0,
+            "type": 2
+          }
+        ],
+        "fault_parameter_echoes": [
+          {
+            "boot_s": 83.409,
+            "param": "SIM_RC_FAIL",
+            "value": 1.0,
+            "type": 2
+          },
+          {
+            "boot_s": 113.009,
+            "param": "SIM_RC_FAIL",
+            "value": 0.0,
+            "type": 2
+          }
+        ],
+        "bytes_per_wall_s": 11510.24651767868,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 668,
+            "average_hz": 10.014992503748125,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 668,
+            "average_hz": 10.014992503748125,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 668,
+            "average_hz": 10.014992503748125,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 334,
+            "average_hz": 5.007496251874063,
+            "max_internal_gap_s": 0.2,
+            "uncovered_edges_s": [
+              0.0,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 668,
+            "average_hz": 10.014992503748125,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 668,
+            "average_hz": 10.014992503748125,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 68,
+            "average_hz": 1.0194902548725637,
+            "max_internal_gap_s": 1.0,
+            "uncovered_edges_s": [
+              0.7,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 668,
+            "average_hz": 10.014992503748125,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 668,
+            "average_hz": 10.014992503748125,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 668,
+            "average_hz": 10.014992503748125,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 668,
+            "average_hz": 10.014992503748125,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "action_df_boot_s": 84.409556,
+      "dataflash_detect": [
+        [
+          84.409556,
+          5
+        ]
+      ],
+      "detection_text": "Radio Failsafe",
+      "auto_mode_reason": 3,
+      "detect_to_action_dataflash_s": 0.0,
+      "fault_window": {
+        "window_s": [
+          83.309,
+          113.009
+        ],
+        "hover_target_m": null,
+        "truth_alt_m": {
+          "samples": 298,
+          "min": 0.06999969482421875,
+          "max": 10.09000015258789,
+          "mean": 5.992651036921764,
+          "rmse": null
+        },
+        "truth_radius_m": {
+          "samples": 298,
+          "min": 0.015606342920557773,
+          "max": 0.05529487549022827,
+          "mean": 0.043074152538104385,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 298,
+          "min": -0.043,
+          "max": 9.999,
+          "mean": 5.857959731543624,
+          "rmse": null
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 298,
+          "min": -0.16200083923339825,
+          "max": -0.08999992370605447,
+          "mean": -0.13469130537813936,
+          "rmse": 0.13774269274066653
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 298,
+          "min": 0.0,
+          "max": 0.03990547996971565,
+          "mean": 0.022508577902258842,
+          "rmse": 0.02411401613889898
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 298,
+              "min": -0.09417002589225415,
+              "max": 0.1105830971998204,
+              "mean": -0.0006924456857313685,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 298,
+              "min": 0.024115688744495867,
+              "max": 0.22983055616606643,
+              "mean": 0.11409047450602305,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 298,
+              "min": 0.0762383338931343,
+              "max": 0.17286277308914,
+              "mean": 0.11478292019175441,
+              "rmse": 0.1152717812439745
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 298,
+              "min": -0.10700143671251564,
+              "max": 0.11497781700262115,
+              "mean": 0.001196022612122593,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 298,
+              "min": -0.0004733470338454265,
+              "max": 0.2217232283429671,
+              "mean": 0.103122019788478,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 298,
+              "min": 0.05912526157713429,
+              "max": 0.16532393178241858,
+              "mean": 0.1019259971763554,
+              "rmse": 0.10252388481710017
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 298,
+              "min": -0.20532901342679108,
+              "max": -0.1512584478524066,
+              "mean": -0.1871182655259428,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 298,
+              "min": -0.0010610965054556768,
+              "max": 0.013654241841943068,
+              "mean": 0.007070762390235085,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 298,
+              "min": 0.16199071108853977,
+              "max": 0.21489037363159977,
+              "mean": 0.19418902791617787,
+              "rmse": 0.19461470443972229
+            }
+          }
+        }
+      },
+      "event_intervals_s": {
+        "request_to_echo": 0.1,
+        "request_to_input": 0.3,
+        "input_to_detect": 0.8,
+        "detect_to_action_observed": null,
+        "action_to_land": 28.2,
+        "land_to_disarm": 0.5,
+        "disarm_to_stop": 3.0
+      },
+      "ekf_flag_transitions": [
+        [
+          83.309,
+          831
+        ]
+      ],
+      "ekf_pre_injection_flags": 831,
+      "gps_fix_transitions": [
+        [
+          83.309,
+          6
+        ]
+      ],
+      "fault_writes_match_registered_sequence": true,
+      "input_evidence": {
+        "samples": 11,
+        "frame_times_ms": [
+          83409
+        ]
+      },
+      "input_confirmed": true,
+      "manual_land": false,
+      "verdict": "automatic_protection",
+      "terminal_valid": true,
+      "network_isolated": true
+    },
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.402,
+        "T_ready": 43.404,
+        "T_land": 105.504,
+        "T_disarm": 106.004,
+        "T_stop": 109.002
+      },
+      "case": "R01",
+      "run": "P02-E04-R01-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9296,
+          "proxy": 75076
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 15.16,
+          "proxy": 41.31
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 111.26827252399744
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.520918,
+          4,
+          2
+        ],
+        [
+          43.521751,
+          4,
+          2
+        ],
+        [
+          83.524077,
+          9,
+          2
+        ]
+      ],
+      "dataflash_errors": [],
+      "dataflash_arm": [
+        [
+          106.02424,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.521784,
+          57
+        ],
+        [
+          46.422257,
+          15
+        ],
+        [
+          47.381873,
+          28
+        ],
+        [
+          49.786744,
+          62
+        ],
+        [
+          104.714764,
+          17
+        ],
+        [
+          105.516943,
+          18
+        ],
+        [
+          106.02424,
+          11
+        ],
+        [
+          106.026739,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 105.516943,
+        "auto_disarm": 106.02424
+      },
+      "hover": {
+        "window_s": [
+          52.502,
+          83.504
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.079999923706055,
+          "max": 10.100000381469727,
+          "mean": 10.056752483944418,
+          "rmse": 0.12292141347569388
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.04235923688931943,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.221,
+          "max": 10.011,
+          "mean": 9.983511254019293,
+          "rmse": 0.07697684121605204
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.1410000762939454,
+          "mean": -0.07324122992512475,
+          "rmse": 0.08387129411176368
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986854016611,
+          "mean": 0.022568222826280578,
+          "rmse": 0.02428262553140613
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.11256081049050934,
+              "max": 0.0673768879853734,
+              "mean": -0.0017211951456059954,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.0641186409573327,
+              "max": 0.3026328755185712,
+              "mean": 0.16714366328703223,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.1112676410699457,
+              "max": 0.2597224388415909,
+              "mean": 0.16886485843263824,
+              "rmse": 0.17396602679085563
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.1061533393269903,
+              "max": 0.10901106646333983,
+              "mean": -0.0016218152618026314,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.04562539018131411,
+              "max": 0.2796128701793804,
+              "mean": 0.15527960537471347,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.09507321835838917,
+              "max": 0.24695697995109403,
+              "mean": 0.1569014206365161,
+              "rmse": 0.1623123478985592
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.2949851714018461,
+              "max": -0.06749076671554882,
+              "mean": -0.22675430447677905,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.005539449335782298,
+              "max": 0.01373639504378497,
+              "mean": 0.004030337679601506,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.0812271617593338,
+              "max": 0.2963470003985769,
+              "mean": 0.23078464215638056,
+              "rmse": 0.2359790989940917
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.145503997802734,
+          "max": 10.010794639587402,
+          "mean": 9.982275928989534,
+          "rmse": 0.08588838442420513
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.002
+      },
+      "telemetry": {
+        "bytes": 1264929,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 2,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.302,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.702,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.702,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.504,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.402,
+            "command": 22,
+            "result": 0
+          },
+          {
+            "boot_s": 83.504,
+            "command": 176,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [],
+        "fault_parameter_echoes": [],
+        "bytes_per_wall_s": 11368.281103916575,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 298,
+            "average_hz": 4.999832220395288,
+            "max_internal_gap_s": 0.202,
+            "uncovered_edges_s": [
+              0.1,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 61,
+            "average_hz": 1.023455588738633,
+            "max_internal_gap_s": 1.002,
+            "uncovered_edges_s": [
+              0.6,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "dataflash_detect": [],
+      "detection_text": null,
+      "auto_mode_reason": null,
+      "input_evidence": null,
+      "input_confirmed": false,
+      "manual_land": false,
+      "verdict": "nominal_pass",
+      "terminal_valid": true,
+      "network_isolated": true,
+      "after_fault_run": "P02-E04-F01-r01",
+      "paired_fault_confirmed": true,
+      "restart_to_ready_boot_s": 43.404
+    },
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.409,
+        "T_ready": 43.409,
+        "T_req": 83.309,
+        "T_req_echo": 83.409,
+        "T_input": 83.709,
+        "T_action": 91.509,
+        "T_detect": 91.509,
+        "T_land": 117.509,
+        "T_disarm": 119.009,
+        "clear": 119.009,
+        "clear_echo": 119.009,
+        "clear_inputs_observed": 119.309,
+        "T_stop": 122.409
+      },
+      "case": "F02",
+      "run": "P02-E04-F02-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9304,
+          "proxy": 74956
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 17.06,
+          "proxy": 43.34
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 124.72378498699982
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.533413,
+          4,
+          2
+        ],
+        [
+          43.534246,
+          4,
+          2
+        ],
+        [
+          91.541702,
+          9,
+          6
+        ]
+      ],
+      "dataflash_errors": [
+        [
+          91.541702,
+          16,
+          2
+        ],
+        [
+          91.541702,
+          17,
+          1
+        ],
+        [
+          120.341844,
+          16,
+          0
+        ],
+        [
+          120.341844,
+          17,
+          0
+        ]
+      ],
+      "dataflash_arm": [
+        [
+          118.064422,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.534279,
+          57
+        ],
+        [
+          46.332293,
+          15
+        ],
+        [
+          47.279414,
+          28
+        ],
+        [
+          49.686784,
+          62
+        ],
+        [
+          116.754113,
+          17
+        ],
+        [
+          117.557125,
+          18
+        ],
+        [
+          118.064422,
+          11
+        ],
+        [
+          118.066921,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 117.557125,
+        "auto_disarm": 118.064422
+      },
+      "hover": {
+        "window_s": [
+          52.409,
+          83.409
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.09000015258789,
+          "max": 10.100000381469727,
+          "mean": 10.059485622540931,
+          "rmse": 0.12304297379245169
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.043273538245404405,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.225,
+          "max": 10.005,
+          "mean": 9.983987138263666,
+          "rmse": 0.07672571937011563
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.13499984741210902,
+          "mean": -0.07549848427726505,
+          "rmse": 0.08472107328119732
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986854016611,
+          "mean": 0.022298054204067035,
+          "rmse": 0.024136313676976662
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.10528208333131038,
+              "max": 0.07253640221223047,
+              "mean": -0.0017975537195991877,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.06500666560103353,
+              "max": 0.2871235703063086,
+              "mean": 0.16654841057650366,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.11289589747010657,
+              "max": 0.26029549646540595,
+              "mean": 0.16834596429610285,
+              "rmse": 0.17342573520562965
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.09741934831764888,
+              "max": 0.10553135188548278,
+              "mean": -0.0015779580580726712,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.046627490323335394,
+              "max": 0.2907539492523026,
+              "mean": 0.15450490247511509,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.09926512523203884,
+              "max": 0.2512264839268884,
+              "mean": 0.15608286053318773,
+              "rmse": 0.16155202495359564
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.2927938279366092,
+              "max": -0.06927357282094777,
+              "mean": -0.22446332939316835,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.006985389210645424,
+              "max": 0.013660471721518061,
+              "mean": 0.004197007530885246,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.08118529016508111,
+              "max": 0.2954850654600047,
+              "mean": 0.22866033692405358,
+              "rmse": 0.23406161067001324
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.13893985748291,
+          "max": 10.005228042602539,
+          "mean": 9.982494757252354,
+          "rmse": 0.0869899426532529
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.0
+      },
+      "telemetry": {
+        "bytes": 1431187,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 1,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.309,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.109,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.109,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.709,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.709,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.509,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.309,
+            "command": 22,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [
+          {
+            "boot_s": 83.409,
+            "param": "SIM_GPS1_ENABLE",
+            "value": 0.0,
+            "type": 2
+          },
+          {
+            "boot_s": 119.009,
+            "param": "SIM_GPS1_ENABLE",
+            "value": 1.0,
+            "type": 2
+          }
+        ],
+        "fault_parameter_echoes": [
+          {
+            "boot_s": 83.409,
+            "param": "SIM_GPS1_ENABLE",
+            "value": 0.0,
+            "type": 2
+          },
+          {
+            "boot_s": 119.009,
+            "param": "SIM_GPS1_ENABLE",
+            "value": 1.0,
+            "type": 2
+          }
+        ],
+        "bytes_per_wall_s": 11474.852211622469,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 728,
+            "average_hz": 10.013755158184319,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 728,
+            "average_hz": 10.013755158184319,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 728,
+            "average_hz": 10.013755158184319,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 364,
+            "average_hz": 5.006877579092159,
+            "max_internal_gap_s": 0.2,
+            "uncovered_edges_s": [
+              0.0,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 728,
+            "average_hz": 10.013755158184319,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 728,
+            "average_hz": 10.013755158184319,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 74,
+            "average_hz": 1.0178817056396148,
+            "max_internal_gap_s": 1.0,
+            "uncovered_edges_s": [
+              0.7,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 728,
+            "average_hz": 10.013755158184319,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 728,
+            "average_hz": 10.013755158184319,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 728,
+            "average_hz": 10.013755158184319,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 728,
+            "average_hz": 10.013755158184319,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "action_df_boot_s": 91.541702,
+      "dataflash_detect": [
+        [
+          91.541702,
+          17
+        ]
+      ],
+      "detection_text": "EKF Failsafe: changed to Land Mode",
+      "auto_mode_reason": 6,
+      "detect_to_action_dataflash_s": 0.0,
+      "fault_window": {
+        "window_s": [
+          83.309,
+          119.009
+        ],
+        "hover_target_m": null,
+        "truth_alt_m": {
+          "samples": 358,
+          "min": 0.06999969482421875,
+          "max": 10.09000015258789,
+          "mean": 6.438435839541132,
+          "rmse": null
+        },
+        "truth_radius_m": {
+          "samples": 358,
+          "min": 0.03510986866150607,
+          "max": 9.081690930825667,
+          "mean": 4.129488358392279,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 74,
+          "min": 9.999,
+          "max": 9.999,
+          "mean": 9.999,
+          "rmse": null
+        },
+        "estimate_position_samples_excluded": 284,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 74,
+          "min": -0.09100015258789007,
+          "max": -0.09100015258789007,
+          "mean": -0.09100015258789007,
+          "rmse": 0.09100015258789007
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 74,
+          "min": 0.022238985391276826,
+          "max": 0.686910634136325,
+          "mean": 0.22562622081105527,
+          "rmse": 0.30106658108062584
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 358,
+              "min": -0.5741484763956222,
+              "max": 0.014691441752479875,
+              "mean": -0.3369499895192477,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 358,
+              "min": -0.21466594872326464,
+              "max": 0.26229284446555035,
+              "mean": -0.004410633257354186,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 358,
+              "min": 0.053358251549146196,
+              "max": 0.5561665543249023,
+              "mean": 0.3325393562618935,
+              "rmse": 0.3560887306056488
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 358,
+              "min": -0.41330507200250594,
+              "max": 0.014351393047327122,
+              "mean": -0.26548441078990526,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 358,
+              "min": -0.14873054414777465,
+              "max": 0.2245803018088687,
+              "mean": -0.0009163862604630741,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 358,
+              "min": 0.07653512445562252,
+              "max": 0.3914632993080421,
+              "mean": 0.26456802452944217,
+              "rmse": 0.27701389284512157
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 358,
+              "min": -0.2501780098686518,
+              "max": -0.17115242768691336,
+              "mean": -0.20519472118933174,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 358,
+              "min": -0.08279377887053595,
+              "max": 0.014706346105702916,
+              "mean": 0.0038415669656824756,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 358,
+              "min": 0.09579913940111459,
+              "max": 0.25570442748364214,
+              "mean": 0.2090362881550142,
+              "rmse": 0.211061302711614
+            }
+          }
+        }
+      },
+      "event_intervals_s": {
+        "request_to_echo": 0.1,
+        "request_to_input": 0.4,
+        "input_to_detect": 7.8,
+        "detect_to_action_observed": 0.0,
+        "action_to_land": 26.0,
+        "land_to_disarm": 1.5,
+        "disarm_to_stop": 3.4
+      },
+      "ekf_flag_transitions": [
+        [
+          83.309,
+          831
+        ],
+        [
+          90.709,
+          37
+        ],
+        [
+          98.709,
+          167
+        ],
+        [
+          118.109,
+          1024
+        ],
+        [
+          118.209,
+          167
+        ]
+      ],
+      "ekf_pre_injection_flags": 831,
+      "gps_fix_transitions": [
+        [
+          83.309,
+          6
+        ],
+        [
+          83.709,
+          1
+        ]
+      ],
+      "fault_writes_match_registered_sequence": true,
+      "input_evidence": {
+        "dataflash_first_no_3d_fix_s": 83.782307,
+        "dataflash_xkf4_logged_test_ratios": {
+          "SP": {
+            "samples": 714,
+            "min": 0.0,
+            "max": 0.07,
+            "mean": 0.0025210084033613447,
+            "rmse": null
+          },
+          "SV": {
+            "samples": 714,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "rmse": null
+          },
+          "SM": {
+            "samples": 714,
+            "min": 0.0,
+            "max": 0.01,
+            "mean": 0.004257703081232493,
+            "rmse": null
+          }
+        },
+        "mavlink_ekf_report_fields": {
+          "velocity_variance": {
+            "samples": 358,
+            "min": 0.0,
+            "max": 0.007676857523620129,
+            "mean": 0.00324451245690108,
+            "rmse": null
+          },
+          "pos_horiz_variance": {
+            "samples": 358,
+            "min": 0.0,
+            "max": 0.07368902117013931,
+            "mean": 0.008283376698790684,
+            "rmse": null
+          },
+          "pos_vert_variance": {
+            "samples": 358,
+            "min": 1.2420805433066562e-06,
+            "max": 0.001872051041573286,
+            "mean": 0.0003482174674900307,
+            "rmse": null
+          },
+          "compass_variance": {
+            "samples": 358,
+            "min": 0.0010843066265806556,
+            "max": 0.011067553423345089,
+            "mean": 0.009403390903220975,
+            "rmse": null
+          }
+        },
+        "dead_reckoning_text": []
+      },
+      "input_confirmed": true,
+      "manual_land": false,
+      "verdict": "automatic_protection",
+      "terminal_valid": true,
+      "network_isolated": true
+    },
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.399,
+        "T_ready": 43.399,
+        "T_land": 105.499,
+        "T_disarm": 105.999,
+        "T_stop": 108.999
+      },
+      "case": "R02",
+      "run": "P02-E04-R02-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9344,
+          "proxy": 74996
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 14.82,
+          "proxy": 39.03
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 111.2317990219999
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.528415,
+          4,
+          2
+        ],
+        [
+          43.529248,
+          4,
+          2
+        ],
+        [
+          83.41662,
+          9,
+          2
+        ]
+      ],
+      "dataflash_errors": [],
+      "dataflash_arm": [
+        [
+          105.921781,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.529281,
+          57
+        ],
+        [
+          46.317299,
+          15
+        ],
+        [
+          47.281913,
+          28
+        ],
+        [
+          49.686784,
+          62
+        ],
+        [
+          104.612305,
+          17
+        ],
+        [
+          105.414484,
+          18
+        ],
+        [
+          105.921781,
+          11
+        ],
+        [
+          105.92428,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 105.414484,
+        "auto_disarm": 105.921781
+      },
+      "hover": {
+        "window_s": [
+          52.399,
+          83.399
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.069999694824219,
+          "max": 10.100000381469727,
+          "mean": 10.055434138061916,
+          "rmse": 0.12346039568218334
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.04324103121426161,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.214,
+          "max": 10.01,
+          "mean": 9.983154340836013,
+          "rmse": 0.07783784364649998
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.14400030517578166,
+          "mean": -0.07227979722590283,
+          "rmse": 0.08327830163571087
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986854016611,
+          "mean": 0.022679843511388624,
+          "rmse": 0.024371769889901775
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.10916263129586931,
+              "max": 0.059598609861624706,
+              "mean": -0.0017392150605459987,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.06984005830534232,
+              "max": 0.2974821391520147,
+              "mean": 0.16690990442506695,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.10799134389965138,
+              "max": 0.25710279449062656,
+              "mean": 0.16864911948561295,
+              "rmse": 0.1737241820379251
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.097847482450711,
+              "max": 0.10976327439622054,
+              "mean": -0.0014799170418094934,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.052482376504637926,
+              "max": 0.2917215415977701,
+              "mean": 0.1547517379631318,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.09823489641667421,
+              "max": 0.25190026474623295,
+              "mean": 0.1562316550049413,
+              "rmse": 0.16172068382672172
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.29330886688871044,
+              "max": -0.06844144367064997,
+              "mean": -0.22337532418672087,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.008434063829219199,
+              "max": 0.01295251827847694,
+              "mean": 0.004209436455703411,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.0801959966277536,
+              "max": 0.2934802265132541,
+              "mean": 0.2275847606424243,
+              "rmse": 0.23303077110695586
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.142402648925781,
+          "max": 10.00964069366455,
+          "mean": 9.981964249764719,
+          "rmse": 0.0863539796147522
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.0
+      },
+      "telemetry": {
+        "bytes": 1263675,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 2,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.299,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.099,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.099,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.499,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.699,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.699,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.499,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.299,
+            "command": 22,
+            "result": 0
+          },
+          {
+            "boot_s": 83.399,
+            "command": 176,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [],
+        "fault_parameter_echoes": [],
+        "bytes_per_wall_s": 11360.735069564638,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 299,
+            "average_hz": 5.008375209380235,
+            "max_internal_gap_s": 0.2,
+            "uncovered_edges_s": [
+              0.0,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 61,
+            "average_hz": 1.0217755443886098,
+            "max_internal_gap_s": 1.0,
+            "uncovered_edges_s": [
+              0.7,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 598,
+            "average_hz": 10.01675041876047,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "dataflash_detect": [],
+      "detection_text": null,
+      "auto_mode_reason": null,
+      "input_evidence": null,
+      "input_confirmed": false,
+      "manual_land": false,
+      "verdict": "nominal_pass",
+      "terminal_valid": true,
+      "network_isolated": true,
+      "after_fault_run": "P02-E04-F02-r01",
+      "paired_fault_confirmed": true,
+      "restart_to_ready_boot_s": 43.399
+    },
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.409,
+        "T_ready": 43.409,
+        "T_req": 83.309,
+        "T_req_echo": 83.409,
+        "T_input": 83.509,
+        "T_detect": 93.509,
+        "manual_land": 93.509,
+        "T_land": 115.709,
+        "T_disarm": 117.009,
+        "clear": 117.009,
+        "clear_echo": 117.009,
+        "clear_inputs_observed": 117.109,
+        "T_stop": 120.109
+      },
+      "case": "F03",
+      "run": "P02-E04-F03-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9328,
+          "proxy": 74816
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 16.39,
+          "proxy": 41.74
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 122.41496405200087
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.528415,
+          4,
+          2
+        ],
+        [
+          43.529248,
+          4,
+          2
+        ],
+        [
+          93.55423,
+          9,
+          2
+        ]
+      ],
+      "dataflash_errors": [
+        [
+          93.544234,
+          6,
+          1
+        ]
+      ],
+      "dataflash_arm": [
+        [
+          116.254313,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.529281,
+          57
+        ],
+        [
+          46.319798,
+          15
+        ],
+        [
+          47.281913,
+          28
+        ],
+        [
+          49.686784,
+          62
+        ],
+        [
+          114.944837,
+          17
+        ],
+        [
+          115.747016,
+          18
+        ],
+        [
+          116.254313,
+          11
+        ],
+        [
+          116.256812,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 115.747016,
+        "auto_disarm": 116.254313
+      },
+      "hover": {
+        "window_s": [
+          52.409,
+          83.409
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.09000015258789,
+          "max": 10.100000381469727,
+          "mean": 10.056045078387982,
+          "rmse": 0.1223209071101259
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.04332083320207666,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.227,
+          "max": 10.01,
+          "mean": 9.983405144694533,
+          "rmse": 0.07636578500199588
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.1369998474121097,
+          "mean": -0.07263993369344708,
+          "rmse": 0.08356438649776046
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986854016611,
+          "mean": 0.022529555890840595,
+          "rmse": 0.024377220202836045
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.11391801710335847,
+              "max": 0.06734743946468434,
+              "mean": -0.0015058767006676454,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.06579483207865598,
+              "max": 0.29459571721702316,
+              "mean": 0.1669356378679518,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.10941406763469042,
+              "max": 0.25735041552846594,
+              "mean": 0.16844151456861944,
+              "rmse": 0.17353095768424573
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.09810029283149403,
+              "max": 0.11657049171906383,
+              "mean": -0.001356192738506173,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.05370682465054824,
+              "max": 0.2990149563317272,
+              "mean": 0.15471187554010835,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.09902401755330541,
+              "max": 0.24456060303652694,
+              "mean": 0.15606806827861452,
+              "rmse": 0.16155132120306795
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.3005479602744248,
+              "max": -0.07260099552465468,
+              "mean": -0.2287341364592741,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.009521578855215327,
+              "max": 0.013716272165901882,
+              "mean": 0.003923912210974022,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.08392475214239495,
+              "max": 0.2988680388959792,
+              "mean": 0.2326580486702481,
+              "rmse": 0.23799933793308556
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.142338752746582,
+          "max": 10.009629249572754,
+          "mean": 9.982007783459078,
+          "rmse": 0.08636953183749789
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.0
+      },
+      "telemetry": {
+        "bytes": 1407336,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 2,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.309,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.109,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.109,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.509,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.709,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.709,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.509,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.309,
+            "command": 22,
+            "result": 0
+          },
+          {
+            "boot_s": 93.509,
+            "command": 176,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [
+          {
+            "boot_s": 83.409,
+            "param": "SIM_BATT_VOLTAGE",
+            "value": 10.0,
+            "type": 9
+          },
+          {
+            "boot_s": 117.009,
+            "param": "SIM_BATT_VOLTAGE",
+            "value": 12.600000381469727,
+            "type": 9
+          }
+        ],
+        "fault_parameter_echoes": [
+          {
+            "boot_s": 83.409,
+            "param": "SIM_BATT_VOLTAGE",
+            "value": 10.0,
+            "type": 9
+          },
+          {
+            "boot_s": 117.009,
+            "param": "SIM_BATT_VOLTAGE",
+            "value": 12.600000381469727,
+            "type": 9
+          }
+        ],
+        "bytes_per_wall_s": 11496.437636514562,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 708,
+            "average_hz": 10.014144271570014,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 708,
+            "average_hz": 10.014144271570014,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 708,
+            "average_hz": 10.014144271570014,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 354,
+            "average_hz": 5.007072135785007,
+            "max_internal_gap_s": 0.2,
+            "uncovered_edges_s": [
+              0.0,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 708,
+            "average_hz": 10.014144271570014,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 708,
+            "average_hz": 10.014144271570014,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 72,
+            "average_hz": 1.0183875530410182,
+            "max_internal_gap_s": 1.0,
+            "uncovered_edges_s": [
+              0.7,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 708,
+            "average_hz": 10.014144271570014,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 708,
+            "average_hz": 10.014144271570014,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 708,
+            "average_hz": 10.014144271570014,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 708,
+            "average_hz": 10.014144271570014,
+            "max_internal_gap_s": 0.1,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "dataflash_detect": [
+        [
+          93.544234,
+          6
+        ]
+      ],
+      "detection_text": "Battery 1 is low 10.00V used 388 mAh",
+      "auto_mode_reason": null,
+      "fault_window": {
+        "window_s": [
+          83.309,
+          117.009
+        ],
+        "hover_target_m": null,
+        "truth_alt_m": {
+          "samples": 338,
+          "min": 0.06999969482421875,
+          "max": 10.100000381469727,
+          "mean": 6.21372790872698,
+          "rmse": null
+        },
+        "truth_radius_m": {
+          "samples": 338,
+          "min": 0.015606342920557773,
+          "max": 0.05529487549022827,
+          "mean": 0.040842216711780406,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 338,
+          "min": -0.042,
+          "max": 10.011,
+          "mean": 6.083494082840237,
+          "rmse": null
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 338,
+          "min": -0.16600030517578124,
+          "max": -0.07900022888183678,
+          "mean": -0.13023382588674334,
+          "rmse": 0.133462889890074
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 338,
+          "min": 0.0,
+          "max": 0.03510986854016611,
+          "mean": 0.020165512932994654,
+          "rmse": 0.022031648433727007
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 338,
+              "min": -0.0855640542391042,
+              "max": 0.06757747143138965,
+              "mean": -0.0008601189324385409,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 338,
+              "min": 0.028569967596755924,
+              "max": 0.17854153177031676,
+              "mean": 0.11328902475732922,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 338,
+              "min": 0.08791768806830166,
+              "max": 0.13906587316295288,
+              "mean": 0.11414914368976775,
+              "rmse": 0.11444897359924443
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 338,
+              "min": -0.1136065498050353,
+              "max": 0.11247536642481806,
+              "mean": 0.00026058801997993575,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 338,
+              "min": -0.008264466363465948,
+              "max": 0.21180610049301268,
+              "mean": 0.10209016427386165,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 338,
+              "min": 0.07696941843214022,
+              "max": 0.14031589783266438,
+              "mean": 0.10182957625388171,
+              "rmse": 0.10225655906462819
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 338,
+              "min": -0.20063544616737586,
+              "max": -0.1401211707402529,
+              "mean": -0.16788830962313972,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 338,
+              "min": -0.03404607509886695,
+              "max": 0.01857220149292373,
+              "mean": 0.0068891324697901045,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 338,
+              "min": 0.1428849994507813,
+              "max": 0.19821232233373812,
+              "mean": 0.17477744209292984,
+              "rmse": 0.17530723308929785
+            }
+          }
+        }
+      },
+      "event_intervals_s": {
+        "request_to_echo": 0.1,
+        "request_to_input": 0.2,
+        "input_to_detect": 10.0,
+        "detect_to_action_observed": null,
+        "action_to_land": null,
+        "land_to_disarm": 1.3,
+        "disarm_to_stop": 3.1
+      },
+      "ekf_flag_transitions": [
+        [
+          83.309,
+          831
+        ]
+      ],
+      "ekf_pre_injection_flags": 831,
+      "gps_fix_transitions": [
+        [
+          83.309,
+          6
+        ]
+      ],
+      "fault_writes_match_registered_sequence": true,
+      "input_evidence": {
+        "first_dataflash_below_10p5_s": 83.444109,
+        "monitored_v": {
+          "samples": 337,
+          "min": 10.0,
+          "max": 12.600000381469727,
+          "mean": 10.007715134663115,
+          "rmse": null
+        },
+        "monitored_amp": {
+          "samples": 337,
+          "min": 1.1436916680634263e-13,
+          "max": 37.764892578125,
+          "mean": 32.17024683386905,
+          "rmse": null
+        },
+        "used_mah": {
+          "samples": 337,
+          "min": 287.8938903808594,
+          "max": 588.2867431640625,
+          "mean": 450.5467468623945,
+          "rmse": null
+        },
+        "remaining_pct": {
+          "samples": 337,
+          "min": 82,
+          "max": 91,
+          "mean": 85.8753709198813,
+          "rmse": null
+        },
+        "all_logged_low_through_alert": true,
+        "dataflash_low_alert_s": 93.544234,
+        "dataflash_first_low_sample_to_alert_s": 10.100125
+      },
+      "input_confirmed": true,
+      "manual_land": true,
+      "verdict": "alert_only",
+      "terminal_valid": true,
+      "network_isolated": true
+    },
+    {
+      "boot_events": {
+        "param_baseline_verified": 23.402,
+        "T_ready": 43.404,
+        "T_land": 105.504,
+        "T_disarm": 106.004,
+        "T_stop": 109.002
+      },
+      "case": "R03",
+      "run": "P02-E04-R03-r01",
+      "process": {
+        "rss_hwm_kib": {
+          "sitl": 9324,
+          "proxy": 74940
+        },
+        "last_sampled_cpu_s": {
+          "sitl": 14.82,
+          "proxy": 39.55
+        },
+        "sitl_exit": -2,
+        "proxy_exit": 1,
+        "duration_s": 111.33134408000114
+      },
+      "completed": true,
+      "errors": [],
+      "dataflash_modes": [
+        [
+          43.518419,
+          4,
+          2
+        ],
+        [
+          43.519252,
+          4,
+          2
+        ],
+        [
+          83.519079,
+          9,
+          2
+        ]
+      ],
+      "dataflash_errors": [],
+      "dataflash_arm": [
+        [
+          106.029238,
+          0,
+          0,
+          13
+        ]
+      ],
+      "dataflash_events": [
+        [
+          45.519285,
+          57
+        ],
+        [
+          46.41476,
+          15
+        ],
+        [
+          47.379374,
+          28
+        ],
+        [
+          49.786744,
+          62
+        ],
+        [
+          104.719762,
+          17
+        ],
+        [
+          105.521941,
+          18
+        ],
+        [
+          106.029238,
+          11
+        ],
+        [
+          106.031737,
+          56
+        ]
+      ],
+      "terminal_df_boot_s": {
+        "land": 105.521941,
+        "auto_disarm": 106.029238
+      },
+      "hover": {
+        "window_s": [
+          52.502,
+          83.504
+        ],
+        "hover_target_m": 10,
+        "truth_alt_m": {
+          "samples": 311,
+          "min": 9.09000015258789,
+          "max": 10.100000381469727,
+          "mean": 10.060096556734042,
+          "rmse": 0.12307301851895824
+        },
+        "truth_radius_m": {
+          "samples": 311,
+          "min": 0.01111949259687748,
+          "max": 0.06242537154998439,
+          "mean": 0.04309720672876009,
+          "rmse": null
+        },
+        "estimate_alt_m_valid_horiz_flags": {
+          "samples": 311,
+          "min": 9.221,
+          "max": 10.007,
+          "mean": 9.984102893890675,
+          "rmse": 0.07707844586342055
+        },
+        "estimate_position_samples_excluded": 0,
+        "cohort_alt_est_minus_truth_m": {
+          "samples": 311,
+          "min": -0.10100038146972601,
+          "max": 0.13099984741210946,
+          "mean": -0.07599366284336667,
+          "rmse": 0.0847592414295818
+        },
+        "cohort_horiz_est_minus_truth_m": {
+          "samples": 311,
+          "min": 0.0,
+          "max": 0.03510986854016611,
+          "mean": 0.022327937038188795,
+          "rmse": 0.024143306811110554
+        },
+        "euler": {
+          "roll_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.10414995946606093,
+              "max": 0.08952097492436299,
+              "mean": -0.0018722198537151858,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.06024286211900087,
+              "max": 0.28654756657977964,
+              "mean": 0.16706121894629658,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.10986556048110545,
+              "max": 0.25942355803444334,
+              "mean": 0.16893343880001177,
+              "rmse": 0.17406262133506095
+            }
+          },
+          "pitch_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.10104781294304543,
+              "max": 0.12730259987521825,
+              "mean": -0.001086159155311902,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": 0.06441399327808287,
+              "max": 0.28177635927940836,
+              "mean": 0.15546801973667587,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.10377200120998262,
+              "max": 0.2506850346876595,
+              "mean": 0.15655417889198775,
+              "rmse": 0.16199189842875567
+            }
+          },
+          "yaw_deg": {
+            "truth": {
+              "samples": 311,
+              "min": -0.29518263323796823,
+              "max": -0.06839413260445573,
+              "mean": -0.22664931071466113,
+              "rmse": null
+            },
+            "estimate": {
+              "samples": 311,
+              "min": -0.0055404481842473464,
+              "max": 0.012856316164584903,
+              "mean": 0.0042490601769184,
+              "rmse": null
+            },
+            "estimate_minus_truth": {
+              "samples": 311,
+              "min": 0.08090231255962163,
+              "max": 0.29674509570651486,
+              "mean": 0.23089837089157952,
+              "rmse": 0.23633961231098288
+            }
+          }
+        },
+        "dataflash_pos_alt_m": {
+          "samples": 310,
+          "min": 9.143775939941406,
+          "max": 10.007078170776367,
+          "mean": 9.982789682572887,
+          "rmse": 0.08633608054674269
+        },
+        "reach_time_boot_s": 6.1,
+        "coverage_s": 31.002
+      },
+      "telemetry": {
+        "bytes": 1264899,
+        "bad_data_frames": 0,
+        "acks": {
+          "410/4": 9,
+          "512/0": 1,
+          "511/0": 4,
+          "176/0": 2,
+          "400/0": 1,
+          "22/0": 1
+        },
+        "ack_events": [
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": null,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 15.302,
+            "command": 512,
+            "result": 0
+          },
+          {
+            "boot_s": 16.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 18.104,
+            "command": 410,
+            "result": 4
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.502,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 23.702,
+            "command": 176,
+            "result": 0
+          },
+          {
+            "boot_s": 23.702,
+            "command": 511,
+            "result": 0
+          },
+          {
+            "boot_s": 43.504,
+            "command": 400,
+            "result": 0
+          },
+          {
+            "boot_s": 46.402,
+            "command": 22,
+            "result": 0
+          },
+          {
+            "boot_s": 83.504,
+            "command": 176,
+            "result": 0
+          }
+        ],
+        "fault_parameter_writes": [],
+        "fault_parameter_echoes": [],
+        "bytes_per_wall_s": 11361.571266857798,
+        "flight_streams": {
+          "ATTITUDE": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "BATTERY_STATUS": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EKF_STATUS_REPORT": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "EXTENDED_SYS_STATE": {
+            "samples": 298,
+            "average_hz": 4.999832220395288,
+            "max_internal_gap_s": 0.202,
+            "uncovered_edges_s": [
+              0.1,
+              0.1
+            ]
+          },
+          "GLOBAL_POSITION_INT": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "GPS_RAW_INT": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "HEARTBEAT": {
+            "samples": 61,
+            "average_hz": 1.023455588738633,
+            "max_internal_gap_s": 1.002,
+            "uncovered_edges_s": [
+              0.6,
+              0.0
+            ]
+          },
+          "RC_CHANNELS": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SIM_STATE": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYSTEM_TIME": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "SYS_STATUS": {
+            "samples": 597,
+            "average_hz": 10.016442401261703,
+            "max_internal_gap_s": 0.102,
+            "uncovered_edges_s": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "tlog_link_survived_to_shutdown": true,
+      "dataflash_detect": [],
+      "detection_text": null,
+      "auto_mode_reason": null,
+      "input_evidence": null,
+      "input_confirmed": false,
+      "manual_land": false,
+      "verdict": "nominal_pass",
+      "terminal_valid": true,
+      "network_isolated": true,
+      "after_fault_run": "P02-E04-F03-r01",
+      "paired_fault_confirmed": true,
+      "restart_to_ready_boot_s": 43.404
+    }
+  ]
+}
